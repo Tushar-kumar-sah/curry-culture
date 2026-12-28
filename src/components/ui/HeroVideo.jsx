@@ -1,25 +1,25 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { LeafAccent } from './MotionPrimitives';
+import { EASE_EDITORIAL } from './MotionPrimitives';
 
 const DEFAULT_SLIDES = [
-  '/images/butter-chicken.jpg',
-  '/images/hero-biryani.jpg',
-  '/images/catering-buffet.jpg',
+  '/images/hero-butter-full.jpg',
+  '/images/hero-biryani-full.jpg',
+  '/images/hero-catering-full.jpg',
 ];
 
 const SLIDE_DECKS = {
-  '/videos/hero-menu.mp4': ['/images/butter-chicken.jpg', '/images/hero-biryani.jpg', '/images/catering-buffet.jpg'],
-  '/videos/hero-catering.mp4': ['/images/catering-buffet.jpg', '/images/butter-chicken.jpg', '/images/hero-biryani.jpg'],
-  '/videos/hero-about.mp4': ['/images/catering-buffet.jpg', '/images/hero-biryani.jpg', '/images/butter-chicken.jpg'],
-  '/videos/hero-gallery.mp4': ['/images/hero-biryani.jpg', '/images/butter-chicken.jpg', '/images/catering-buffet.jpg'],
-  '/videos/hero-contact.mp4': ['/images/catering-buffet.jpg', '/images/hero-biryani.jpg', '/images/butter-chicken.jpg'],
+  '/videos/hero-menu.mp4': ['/images/hero-butter-full.jpg', '/images/hero-biryani-full.jpg', '/images/lamb-seekh-kebab.jpg'],
+  '/videos/hero-catering.mp4': ['/images/hero-catering-full.jpg', '/images/hero-biryani-full.jpg', '/images/hero-butter-full.jpg'],
+  '/videos/hero-about.mp4': ['/images/hero-catering-full.jpg', '/images/hero-biryani-full.jpg', '/images/lamb-seekh-kebab.jpg'],
+  '/videos/hero-gallery.mp4': ['/images/hero-biryani-full.jpg', '/images/hero-butter-full.jpg', '/images/palak-paneer.jpg'],
+  '/videos/hero-contact.mp4': ['/images/hero-catering-full.jpg', '/images/hero-butter-full.jpg', '/images/hero-biryani-full.jpg'],
 };
 
 /**
- * Smooth image-slider background (replaces looping video).
+ * Smooth image-slider background with slow Ken Burns drift.
  */
 export function BackgroundVideo({
   src,
@@ -31,7 +31,8 @@ export function BackgroundVideo({
 }) {
   const imageList = slides?.length
     ? slides
-    : SLIDE_DECKS[src] || (poster ? [poster, ...DEFAULT_SLIDES.filter((s) => s !== poster)] : DEFAULT_SLIDES);
+    : SLIDE_DECKS[src] ||
+      (poster ? [poster, ...DEFAULT_SLIDES.filter((s) => s !== poster)] : DEFAULT_SLIDES);
 
   const [index, setIndex] = useState(0);
 
@@ -53,17 +54,19 @@ export function BackgroundVideo({
           src={current}
           alt=""
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 1.06 }}
+          loading="lazy"
+          decoding="async"
+          initial={{ opacity: 0, scale: 1.07 }}
           animate={{ opacity: 1, scale: 1.0 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.0, ease: EASE_EDITORIAL }}
           className={`absolute inset-0 w-full h-full object-cover ${className}`}
           style={{ objectPosition }}
         />
       </AnimatePresence>
 
       {showControl && imageList.length > 1 && (
-        <div className="absolute bottom-3 left-3 z-30 flex items-center gap-1.5 bg-[#120E0C]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+        <div className="absolute bottom-4 left-5 z-30 flex items-center gap-2">
           {imageList.map((img, i) => (
             <button
               key={img + i}
@@ -73,10 +76,14 @@ export function BackgroundVideo({
                 setIndex(i);
               }}
               aria-label={`Slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                i === index ? 'w-5 bg-[#F3C969]' : 'w-1.5 bg-white/60 hover:bg-white'
-              }`}
-            />
+              className="py-1.5 cursor-pointer"
+            >
+              <span
+                className={`block h-[1.5px] transition-all duration-400 ${
+                  i === index ? 'w-7 bg-[#D6B87A]' : 'w-3 bg-[#F6F1E9]/45 hover:bg-[#F6F1E9]'
+                }`}
+              />
+            </button>
           ))}
         </div>
       )}
@@ -85,8 +92,7 @@ export function BackgroundVideo({
 }
 
 /**
- * Full-bleed page hero header with smooth auto-advancing image slider
- * used at the top of every dedicated route page (/menu, /catering, /about, /gallery, /contact).
+ * Full-bleed editorial page hero for sub-pages (/menu, /catering, /about, /gallery, /contact).
  */
 export function FullPageHero({
   videoSrc,
@@ -103,194 +109,115 @@ export function FullPageHero({
 }) {
   const imageList = slides?.length
     ? slides
-    : SLIDE_DECKS[videoSrc] || (poster ? [poster, ...DEFAULT_SLIDES.filter((s) => s !== poster)] : DEFAULT_SLIDES);
+    : SLIDE_DECKS[videoSrc] ||
+      (poster ? [poster, ...DEFAULT_SLIDES.filter((s) => s !== poster)] : DEFAULT_SLIDES);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused || imageList.length <= 1) return;
+    if (imageList.length <= 1) return;
     const id = setInterval(() => {
       setIndex((i) => (i + 1) % imageList.length);
-    }, 4500);
+    }, 4800);
     return () => clearInterval(id);
-  }, [paused, imageList.length]);
-
-  const prev = () => setIndex((i) => (i - 1 + imageList.length) % imageList.length);
-  const next = () => setIndex((i) => (i + 1) % imageList.length);
+  }, [imageList.length]);
 
   return (
-    <section
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      className="relative w-full min-h-[340px] sm:min-h-[390px] lg:min-h-[430px] pt-20 sm:pt-24 flex items-center overflow-hidden bg-[#120E0C] group/pghero"
-    >
+    <section className="relative w-full min-h-[380px] sm:min-h-[430px] lg:min-h-[470px] pt-24 flex items-end overflow-hidden bg-[#120D0A]">
       <AnimatePresence mode="sync">
         <motion.img
           key={imageList[index]}
           src={imageList[index]}
-          alt={`${pageLabel} slide ${index + 1}`}
-          initial={{ opacity: 0, scale: 1.07 }}
+          alt={`${pageLabel} showcase`}
+          fetchPriority={index === 0 ? 'high' : 'auto'}
+          decoding="async"
+          initial={{ opacity: 0, scale: 1.06 }}
           animate={{ opacity: 1, scale: 1.0 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.0, ease: EASE_EDITORIAL }}
           className="absolute inset-0 w-full h-full object-cover"
           style={{ objectPosition }}
         />
       </AnimatePresence>
 
-      {/* Rich cinematic left-weighted gradient */}
       <div
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(95deg, rgba(16,11,9,0.92) 0%, rgba(16,11,9,0.72) 48%, rgba(16,11,9,0.28) 100%)',
+            'linear-gradient(92deg, rgba(14,9,6,0.90) 0%, rgba(14,9,6,0.65) 48%, rgba(14,9,6,0.28) 100%)',
         }}
       />
-      <div className="absolute inset-x-0 bottom-0 h-20 z-10 pointer-events-none bg-gradient-to-t from-black/50 to-transparent" />
-      <div className="absolute bottom-0 inset-x-0 h-[2.5px] z-20 gold-shimmer opacity-90" />
+      <div
+        className="absolute inset-0 z-10 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(14,9,6,0.45) 0%, transparent 45%, rgba(14,9,6,0.72) 100%)',
+        }}
+      />
 
-      {/* Prev / Next Controls */}
-      {imageList.length > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous slide"
-            className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-black/45 hover:bg-[#C4161C] text-white border border-white/20 backdrop-blur-md items-center justify-center opacity-0 group-hover/pghero:opacity-100 transition-all cursor-pointer"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next slide"
-            className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-black/45 hover:bg-[#C4161C] text-white border border-white/20 backdrop-blur-md items-center justify-center opacity-0 group-hover/pghero:opacity-100 transition-all cursor-pointer"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </>
-      )}
-
-      {/* Slide Dots */}
-      {imageList.length > 1 && (
-        <div className="absolute bottom-5 right-5 z-30 flex items-center gap-1.5 bg-[#120E0C]/55 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20">
-          {imageList.map((img, i) => (
-            <button
-              key={img + i}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                i === index ? 'w-6 bg-gradient-to-r from-[#EF2323] to-[#F3C969]' : 'w-1.5 bg-white/60 hover:bg-white'
-              }`}
-            />
-          ))}
-        </div>
-      )}
-
-      <div className="relative z-20 w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-xs font-medium text-stone-300">
-          <Link to="/" className="hover:text-[#F3C969] transition-colors">
+      <div className="relative z-20 w-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pb-14 sm:pb-16 pt-12">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-stone-300/80"
+        >
+          <Link to="/" className="hover:text-[#D6B87A] transition-colors">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-500" />
-          <span className="text-[#F3C969] font-semibold">{pageLabel}</span>
+          <ChevronRight className="w-3 h-3 text-stone-500" />
+          <span className="text-[#D6B87A]">{pageLabel}</span>
         </nav>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-3xl"
-        >
-          {eyebrow && (
-            <div className="mb-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-[11px] font-bold uppercase tracking-wider text-[#F3D87D]">
-                <LeafAccent className="w-5 h-2.5" />
-                {eyebrow}
-              </span>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.72, ease: EASE_EDITORIAL }}
+            className="max-w-2xl"
+          >
+            {eyebrow && (
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-7 h-px bg-[#B58E46]" aria-hidden="true" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#D6B87A]">
+                  {eyebrow}
+                </span>
+              </div>
+            )}
+
+            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[4rem] font-normal text-[#F6F1E9] leading-[1.02] tracking-[-0.015em]">
+              {titlePrefix}{' '}
+              <span className="italic text-[#E7CFA0]">{titleHighlight}</span>{' '}
+              {titleSuffix}
+            </h1>
+
+            {subtitle && (
+              <p className="mt-4 text-sm sm:text-[15px] text-[#E6DED3]/88 leading-relaxed max-w-xl">
+                {subtitle}
+              </p>
+            )}
+
+            {children && <div className="mt-7 flex flex-wrap items-center gap-3">{children}</div>}
+          </motion.div>
+
+          {imageList.length > 1 && (
+            <div className="flex items-center gap-2 shrink-0">
+              {imageList.map((img, i) => (
+                <button
+                  key={img + i}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`Slide ${i + 1}`}
+                  className="py-2 cursor-pointer"
+                >
+                  <span
+                    className={`block h-[1.5px] transition-all duration-400 ${
+                      i === index ? 'w-8 bg-[#D6B87A]' : 'w-3 bg-[#F6F1E9]/38 hover:bg-[#F6F1E9]'
+                    }`}
+                  />
+                </button>
+              ))}
             </div>
           )}
-
-          <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-white leading-[1.06] tracking-tight drop-shadow">
-            {titlePrefix}{' '}
-            <span className="italic font-semibold text-[#F3C969]">{titleHighlight}</span>{' '}
-            {titleSuffix}
-          </h1>
-
-          {subtitle && (
-            <p className="mt-4 text-sm sm:text-base lg:text-[1.05rem] text-stone-200 leading-relaxed max-w-2xl">
-              {subtitle}
-            </p>
-          )}
-
-          {children && <div className="mt-6 flex flex-wrap items-center gap-3">{children}</div>}
-        </motion.div>
+        </div>
       </div>
     </section>
-  );
-}
-
-/**
- * Compact rounded hero banner variant with image slider.
- */
-export function PageHeroBanner({
-  videoSrc,
-  poster,
-  slides,
-  eyebrow,
-  titlePrefix,
-  titleHighlight,
-  titleSuffix = '',
-  subtitle,
-  objectPosition = 'center',
-  heightClass = 'min-h-[210px] sm:min-h-[250px] lg:min-h-[280px]',
-  children,
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_22px_55px_rgba(18,14,12,0.18)] border border-[#D4AF37]/30 mb-10 sm:mb-12 flex items-center ${heightClass}`}
-    >
-      <BackgroundVideo
-        src={videoSrc}
-        poster={poster}
-        slides={slides}
-        objectPosition={objectPosition}
-        showControl
-      />
-      <div
-        className="absolute inset-0 z-10 pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(95deg, rgba(16,11,9,0.90) 0%, rgba(16,11,9,0.68) 52%, rgba(16,11,9,0.28) 100%)',
-        }}
-      />
-      <div className="absolute bottom-0 inset-x-0 h-[2px] z-20 gold-shimmer opacity-80" />
-      <div className="relative z-20 w-full px-6 sm:px-10 lg:px-12 py-10 sm:py-12 max-w-3xl">
-        {eyebrow && (
-          <div className="mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-[11px] font-bold uppercase tracking-wider text-[#F3D87D]">
-              <LeafAccent className="w-5 h-2.5" />
-              {eyebrow}
-            </span>
-          </div>
-        )}
-        <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-[1.1] tracking-tight drop-shadow">
-          {titlePrefix}{' '}
-          <span className="italic text-[#F3C969] font-semibold">{titleHighlight}</span>{' '}
-          {titleSuffix}
-        </h2>
-        {subtitle && (
-          <p className="mt-3 text-sm sm:text-base text-stone-200/95 leading-relaxed max-w-2xl">
-            {subtitle}
-          </p>
-        )}
-        {children && <div className="mt-5 flex flex-wrap items-center gap-3">{children}</div>}
-      </div>
-    </motion.div>
   );
 }

@@ -1,14 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  CheckCircle2,
-  Users,
-  CalendarDays,
-  Sparkles,
-  Phone,
-  ArrowRight,
-  Utensils,
-} from 'lucide-react';
+import { Phone, ArrowRight, Check } from 'lucide-react';
 import { FullPageHero } from '../components/ui/HeroVideo';
 import { SectionHeading, Reveal } from '../components/ui/MotionPrimitives';
 import { RESTAURANT_INFO } from '../data/restaurantData';
@@ -31,8 +23,7 @@ const PACKAGES = [
     name: 'Signature Celebration Feast',
     pricePerGuest: 28,
     tag: 'Most Popular',
-    featured: true,
-    image: '/images/catering-buffet.jpg',
+    image: '/images/hero-catering-full.jpg',
     includes: [
       'Chicken Momo & Paneer Tikka Skewers',
       'Chicken Biryani & Butter Chicken Trays',
@@ -44,9 +35,9 @@ const PACKAGES = [
     name: 'Royal Wedding & Gala',
     pricePerGuest: 38,
     tag: 'Full Service',
-    image: '/images/tandoori-chicken.jpg',
+    image: '/images/lamb-seekh-kebab.jpg',
     includes: [
-      'Full Tandoori & Kebab Live Platter Display',
+      'Full Tandoori & Kebab Platter Display',
       'TCC Special Biryani & Lamb Goan Curry',
       '3 Vegetarian Specialties & Assorted Naan',
       'Brass Chafing Setup, Labels & Staffing Option',
@@ -80,84 +71,92 @@ export default function CateringPage({ onSubmitCatering }) {
   };
 
   return (
-    <div className="bg-[#FDFBF7] min-h-screen">
+    <div className="bg-[#F6F1E9] min-h-screen">
       <FullPageHero
         videoSrc="/videos/hero-catering.mp4"
-        poster="/images/catering-buffet.jpg"
+        poster="/images/hero-catering-full.jpg"
         pageLabel="Catering"
         eyebrow="Ocean City & Eastern Shore Events"
-        badgeText="Banquet Reel"
         titlePrefix="Catering for"
         titleHighlight="Every Occasion"
-        subtitle="Corporate lunches, weddings, birthdays, and coastal family feasts — delivered hot in brass-inspired chafing trays with custom spice levels."
+        subtitle="Corporate lunches, boardwalk weddings, and private celebrations — served hot in brass chafing trays with tailored spice levels."
       >
         <a
           href="#quote-form"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white text-sm font-bold shadow-lg"
+          className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#8C1D22] hover:bg-[#A8242A] text-[#F6F1E9] text-[11px] uppercase tracking-[0.2em] font-medium transition-colors"
         >
-          Request a Quote <ArrowRight className="w-4 h-4" />
+          Request a Quote <ArrowRight className="w-3.5 h-3.5" />
         </a>
         <a
           href={RESTAURANT_INFO.phoneHref}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-semibold border border-white/25 backdrop-blur-md"
+          className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#F6F1E9]/35 hover:border-[#D6B87A] text-[#F6F1E9] text-[11px] uppercase tracking-[0.2em] font-medium transition-colors"
         >
-          <Phone className="w-4 h-4 text-[#F3C969]" /> {RESTAURANT_INFO.phone}
+          <Phone className="w-3.5 h-3.5 text-[#D6B87A]" /> {RESTAURANT_INFO.phone}
         </a>
       </FullPageHero>
 
-      {/* Catering Packages */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+      {/* Editorial Package Tiers */}
+      <section className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
         <SectionHeading
+          eyebrow="Banquet Menus"
           prefix="Curated Catering"
           highlight="Packages"
-          subtitle="Flexible menus tailored for vegetarian, vegan, gluten-free, and halal guest preferences."
+          subtitle="Flexible spreads adapted for vegetarian, vegan, gluten-free, and halal guest preferences."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-9 items-stretch">
           {PACKAGES.map((p, idx) => {
             const isSel = selectedPkg === p.name;
             return (
-              <Reveal key={p.name} delay={idx * 0.08}>
+              <Reveal key={p.name} delay={idx * 0.06} className="flex flex-col">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#E8E0D2]">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#120D0A]/80 text-[#D6B87A] text-[10px] uppercase tracking-[0.2em]">
+                    {p.tag}
+                  </span>
+                </div>
+
                 <div
-                  className={`h-full rounded-[26px] overflow-hidden bg-white border flex flex-col transition-all ${
-                    p.featured || isSel
-                      ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/30 shadow-[0_20px_50px_rgba(26,20,18,0.12)]'
-                      : 'border-[#ECE2D4] shadow-sm'
+                  className={`pt-6 pb-6 border-b flex flex-col flex-1 transition-colors ${
+                    isSel ? 'border-[#8C1D22]' : 'border-[#18120F]/14'
                   }`}
                 >
-                  <div className="relative h-48 overflow-hidden">
-                    <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#16100D]/85 text-[#E8C96A] text-[10px] font-bold uppercase tracking-wider">
-                      {p.tag}
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-serif-display text-2xl sm:text-[1.75rem] text-[#18120F]">
+                      {p.name}
+                    </h3>
+                    <span className="font-serif-display text-2xl text-[#8C1D22] tabular-nums shrink-0">
+                      ${p.pricePerGuest}
+                      <span className="font-sans text-[11px] text-[#75685D]"> /guest</span>
                     </span>
-                    <div className="absolute bottom-3 left-4 text-white">
-                      <span className="text-3xl font-extrabold">${p.pricePerGuest}</span>
-                      <span className="text-xs text-white/80"> / guest</span>
-                    </div>
                   </div>
-                  <div className="p-6 flex flex-col flex-1">
-                    <h3 className="font-serif-display text-2xl font-bold text-[#1A1412]">{p.name}</h3>
-                    <ul className="mt-4 space-y-2.5 text-sm text-[#4E4239] flex-1">
-                      {p.includes.map((inc) => (
-                        <li key={inc} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#4D8C22] shrink-0 mt-0.5" />
-                          <span>{inc}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href="#quote-form"
-                      onClick={() => setSelectedPkg(p.name)}
-                      className={`mt-6 w-full py-3 rounded-full text-center text-sm font-bold transition-all ${
-                        isSel
-                          ? 'bg-[#C4161C] text-white shadow-md'
-                          : 'bg-[#16100D] hover:bg-[#C4161C] text-white'
-                      }`}
-                    >
-                      {isSel ? 'Selected Package ✓' : 'Select Package'}
-                    </a>
-                  </div>
+
+                  <ul className="mt-5 space-y-2.5 text-sm text-[#4A3F37] flex-1">
+                    {p.includes.map((inc) => (
+                      <li key={inc} className="flex items-start gap-2.5">
+                        <Check className="w-3.5 h-3.5 text-[#8A6A2E] shrink-0 mt-1" />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href="#quote-form"
+                    onClick={() => setSelectedPkg(p.name)}
+                    className={`mt-7 w-full py-3.5 text-center text-[11px] uppercase tracking-[0.2em] font-medium transition-colors ${
+                      isSel
+                        ? 'bg-[#8C1D22] text-[#F6F1E9]'
+                        : 'border border-[#18120F]/25 text-[#18120F] hover:bg-[#18120F] hover:text-[#F6F1E9]'
+                    }`}
+                  >
+                    {isSel ? 'Selected Package' : 'Select Package'}
+                  </a>
                 </div>
               </Reveal>
             );
@@ -165,157 +164,168 @@ export default function CateringPage({ onSubmitCatering }) {
         </div>
       </section>
 
-      {/* Live Quote Calculator + Booking Form */}
-      <section id="quote-form" className="py-14 sm:py-18 bg-[#F8F3EA] border-t border-[#ECE2D4]">
-        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-[32px] border border-[#ECE2D4] shadow-[0_20px_50px_rgba(26,20,18,0.1)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            {/* Left Summary Panel */}
-            <div className="lg:col-span-5 bg-dark-luxury text-white p-7 sm:p-9 flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#E8C96A] text-xs font-bold mb-4">
-                  <Sparkles className="w-3.5 h-3.5" /> Instant Quote Estimator
-                </div>
-                <h2 className="font-serif-display text-3xl font-bold leading-tight">
-                  Plan Your Event Menu
-                </h2>
-                <p className="mt-2.5 text-sm text-stone-300 leading-relaxed">
-                  Adjust guest count and package to preview your estimated spread — submissions go straight to our Admin Catering Console.
-                </p>
+      {/* Full-Width Split Estimator & Form */}
+      <section
+        id="quote-form"
+        className="grid grid-cols-1 lg:grid-cols-12 border-t border-[#18120F]/12"
+      >
+        <div className="lg:col-span-5 bg-[#120D0A] text-[#F6F1E9] px-6 sm:px-12 lg:px-16 py-16 sm:py-22 flex flex-col justify-between">
+          <div>
+            <span className="text-[11px] uppercase tracking-[0.26em] text-[#D6B87A]">
+              Instant Quote Estimator
+            </span>
+            <h2 className="font-serif-display text-4xl sm:text-5xl font-normal leading-[1.05] mt-3">
+              Plan your <span className="italic text-[#D6B87A]">event spread</span>
+            </h2>
+            <p className="mt-4 text-sm text-stone-300/85 leading-relaxed max-w-sm">
+              Adjust your guest count and selected package for an instant estimate. Inquiries go live to our Admin Catering console.
+            </p>
 
-                <div className="mt-6 space-y-3 text-sm bg-white/8 rounded-2xl p-4 border border-white/10">
-                  <div className="flex justify-between">
-                    <span className="text-stone-300">Package</span>
-                    <strong className="text-right text-[#E8C96A]">{selectedPkg}</strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-stone-300 inline-flex items-center gap-1"><Users className="w-3.5 h-3.5" /> Guests</span>
-                    <strong>{guests}</strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-stone-300 inline-flex items-center gap-1"><CalendarDays className="w-3.5 h-3.5" /> Event Date</span>
-                    <strong>{date}</strong>
-                  </div>
-                  <div className="pt-3 border-t border-white/15 flex justify-between items-baseline">
-                    <span className="text-stone-200 font-semibold">Estimated Total</span>
-                    <span className="font-serif-display text-3xl font-extrabold text-[#F3C969]">
-                      ${estimate.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
+            <div className="mt-10 divide-y divide-[#F6F1E9]/12 border-y border-[#F6F1E9]/12 text-sm">
+              <div className="py-3.5 flex justify-between gap-4">
+                <span className="text-stone-400">Package</span>
+                <span className="text-[#D6B87A] text-right">{selectedPkg}</span>
               </div>
-
-              <div className="mt-6 flex items-center gap-2 text-xs text-stone-300">
-                <Utensils className="w-4 h-4 text-[#C4161C]" />
-                <span>Serving Ocean City, Bethany Beach, Berlin & Salisbury.</span>
+              <div className="py-3.5 flex justify-between gap-4">
+                <span className="text-stone-400">Guests</span>
+                <span className="tabular-nums">{guests}</span>
               </div>
-            </div>
-
-            {/* Right Form */}
-            <div className="lg:col-span-7 p-7 sm:p-9">
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="h-full flex flex-col items-center justify-center text-center py-10 space-y-4"
-                >
-                  <AnimatedCheckmark size={76} />
-                  <h3 className="font-serif-display text-3xl font-bold text-[#1A1412]">
-                    Catering Inquiry Received!
-                  </h3>
-                  <p className="text-sm text-[#5C4E43] max-w-md">
-                    Your inquiry for <strong>{guests} guests</strong> on <strong>{date}</strong> is now live in the Admin Dashboard Catering pipeline.
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="px-6 py-2.5 rounded-full bg-[#C4161C] text-white text-xs font-bold cursor-pointer"
-                  >
-                    Submit Another Inquiry
-                  </button>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs font-bold text-[#4E4239] block mb-1">Event Type</label>
-                      <select
-                        value={eventType}
-                        onChange={(e) => setEventType(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#FAF6EE] border border-[#E4D8C7] text-sm"
-                      >
-                        {['Family Gathering', 'Corporate Event', 'Wedding / Gala', 'Birthday Party', 'Beach Celebration'].map((t) => (
-                          <option key={t}>{t}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-[#4E4239] block mb-1">Event Date</label>
-                      <input
-                        type="date"
-                        required
-                        value={date}
-                        onChange={(e) => setDate(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#FAF6EE] border border-[#E4D8C7] text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex justify-between text-xs font-bold text-[#4E4239] mb-1.5">
-                      <span>Estimated Guest Count</span>
-                      <span className="text-[#C4161C]">{guests} Guests</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={15}
-                      max={300}
-                      step={5}
-                      value={guests}
-                      onChange={(e) => setGuests(Number(e.target.value))}
-                      className="w-full accent-[#C4161C]"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      required
-                      placeholder="Your Name / Company"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF6EE] border border-[#E4D8C7] text-sm"
-                    />
-                    <input
-                      required
-                      placeholder="Phone Number"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF6EE] border border-[#E4D8C7] text-sm"
-                    />
-                  </div>
-                  <input
-                    required
-                    type="email"
-                    placeholder="Email Address"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6EE] border border-[#E4D8C7] text-sm"
-                  />
-                  <textarea
-                    rows={3}
-                    placeholder="Dietary needs, spice preferences, or venue details..."
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6EE] border border-[#E4D8C7] text-sm resize-none"
-                  />
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white font-bold text-sm shadow-lg cursor-pointer"
-                  >
-                    Request Custom Catering Proposal (${estimate.toLocaleString()} est.)
-                  </button>
-                </form>
-              )}
+              <div className="py-3.5 flex justify-between gap-4">
+                <span className="text-stone-400">Event Date</span>
+                <span className="tabular-nums">{date}</span>
+              </div>
+              <div className="py-5 flex items-baseline justify-between gap-4">
+                <span className="text-xs uppercase tracking-[0.2em] text-stone-300">
+                  Estimated Total
+                </span>
+                <span className="font-serif-display text-4xl text-[#D6B87A] tabular-nums">
+                  ${estimate.toLocaleString()}
+                </span>
+              </div>
             </div>
           </div>
+
+          <p className="mt-10 text-xs text-stone-400 tracking-wide">
+            Serving Ocean City, Bethany Beach, Berlin &amp; Salisbury.
+          </p>
+        </div>
+
+        <div className="lg:col-span-7 bg-[#EDE5D8] px-6 sm:px-12 lg:px-16 py-16 sm:py-22">
+          {submitted ? (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4"
+            >
+              <AnimatedCheckmark size={72} />
+              <h3 className="font-serif-display text-4xl text-[#18120F]">
+                Inquiry Received
+              </h3>
+              <p className="text-sm text-[#4A3F37] max-w-md">
+                Your inquiry for <strong>{guests} guests</strong> on <strong>{date}</strong> is now live in the Admin Catering pipeline.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="mt-2 px-6 py-3 bg-[#18120F] text-[#F6F1E9] text-[11px] uppercase tracking-[0.2em] font-medium cursor-pointer"
+              >
+                Submit Another Inquiry
+              </button>
+            </motion.div>
+          ) : (
+            <form onSubmit={handleSubmit} className="max-w-xl space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label className="text-[10px] uppercase tracking-[0.22em] text-[#75685D] block mb-2">
+                    Event Type
+                  </label>
+                  <select
+                    value={eventType}
+                    onChange={(e) => setEventType(e.target.value)}
+                    className="w-full py-3 bg-transparent border-b border-[#18120F]/25 text-sm text-[#18120F] focus:outline-none focus:border-[#8C1D22]"
+                  >
+                    {[
+                      'Family Gathering',
+                      'Corporate Event',
+                      'Wedding / Gala',
+                      'Birthday Party',
+                      'Beach Celebration',
+                    ].map((t) => (
+                      <option key={t}>{t}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="text-[10px] uppercase tracking-[0.22em] text-[#75685D] block mb-2">
+                    Event Date
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="w-full py-3 bg-transparent border-b border-[#18120F]/25 text-sm text-[#18120F] focus:outline-none focus:border-[#8C1D22]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex justify-between text-[10px] uppercase tracking-[0.22em] text-[#75685D] mb-2">
+                  <span>Estimated Guest Count</span>
+                  <span className="text-[#8C1D22] font-semibold tabular-nums">
+                    {guests} Guests
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={15}
+                  max={300}
+                  step={5}
+                  value={guests}
+                  onChange={(e) => setGuests(Number(e.target.value))}
+                  className="w-full accent-[#8C1D22]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <input
+                  required
+                  placeholder="Your Name / Company"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full py-3 bg-transparent border-b border-[#18120F]/25 text-sm text-[#18120F] placeholder-[#8A7C70] focus:outline-none focus:border-[#8C1D22]"
+                />
+                <input
+                  required
+                  placeholder="Phone Number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full py-3 bg-transparent border-b border-[#18120F]/25 text-sm text-[#18120F] placeholder-[#8A7C70] focus:outline-none focus:border-[#8C1D22]"
+                />
+              </div>
+              <input
+                required
+                type="email"
+                placeholder="Email Address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full py-3 bg-transparent border-b border-[#18120F]/25 text-sm text-[#18120F] placeholder-[#8A7C70] focus:outline-none focus:border-[#8C1D22]"
+              />
+              <textarea
+                rows={3}
+                placeholder="Dietary needs, spice preferences, or venue details..."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                className="w-full py-3 bg-transparent border-b border-[#18120F]/25 text-sm text-[#18120F] placeholder-[#8A7C70] focus:outline-none focus:border-[#8C1D22] resize-none"
+              />
+              <button
+                type="submit"
+                className="w-full py-4 bg-[#8C1D22] hover:bg-[#A8242A] text-[#F6F1E9] text-[11px] uppercase tracking-[0.22em] font-medium transition-colors cursor-pointer"
+              >
+                Request Catering Proposal (${estimate.toLocaleString()} est.)
+              </button>
+            </form>
+          )}
         </div>
       </section>
     </div>

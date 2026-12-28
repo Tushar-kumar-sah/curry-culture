@@ -1,8 +1,15 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { Star, Quote } from 'lucide-react';
+import { Star, ArrowLeft, ArrowRight } from 'lucide-react';
 import { REVIEWS, RESTAURANT_INFO } from '../data/restaurantData';
-import { LeafAccent } from './ui/MotionPrimitives';
+import { EASE_EDITORIAL } from './ui/MotionPrimitives';
+
+const DISH_PHOTOS = [
+  '/images/chicken-momo.jpg',
+  '/images/goat-biryani.jpg',
+  '/images/lasooni-gobi.jpg',
+  '/images/hero-catering-full.jpg',
+];
 
 export default function RotatingReviewShowcase() {
   const sectionRef = useRef(null);
@@ -12,142 +19,147 @@ export default function RotatingReviewShowcase() {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
+  const imgY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
-  // Smooth scroll-linked Ken Burns zoom + arch parallax (no plate spinning)
-  const archScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.14, 1.04, 1.0]);
-  const archY = useTransform(scrollYProgress, [0, 1], [32, -26]);
-  const herbFloatTop = useTransform(scrollYProgress, [0, 1], [-24, 30]);
-  const herbFloatBot = useTransform(scrollYProgress, [0, 1], [28, -26]);
+  const prev = () => setActiveIdx((i) => (i - 1 + REVIEWS.length) % REVIEWS.length);
+  const next = () => setActiveIdx((i) => (i + 1) % REVIEWS.length);
 
   const current = REVIEWS[activeIdx];
-  const plateImages = [
-    '/images/butter-chicken.jpg',
-    '/images/hero-biryani-full.jpg',
-    '/images/palak-paneer.jpg',
-    '/images/paneer-tikka.jpg',
-  ];
+  const photo = DISH_PHOTOS[activeIdx % DISH_PHOTOS.length];
 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden py-18 sm:py-26 bg-gradient-to-b from-[#FDFBF7] via-[#F9F4EA] to-[#FDFBF7]"
+      className="bg-[#EDE5D8] border-y border-[#18120F]/10 py-20 sm:py-28 overflow-hidden"
     >
-      {/* Floating Parallax Botanical Leaves */}
-      <motion.div
-        style={{ y: herbFloatTop }}
-        className="pointer-events-none absolute top-10 right-6 sm:right-14 opacity-80"
-      >
-        <LeafAccent className="w-16 sm:w-22 h-8 sm:h-10 rotate-12" flip />
-      </motion.div>
-      <motion.div
-        style={{ y: herbFloatBot }}
-        className="pointer-events-none absolute bottom-10 left-4 sm:left-12 opacity-75"
-      >
-        <LeafAccent className="w-14 sm:w-20 h-7 sm:h-9 -rotate-12" />
-      </motion.div>
-
-      <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Luxury Arch-Framed Ken Burns Dish Showcase */}
-          <div className="lg:col-span-6 flex items-center justify-center relative">
-            <div className="absolute w-[280px] h-[340px] sm:w-[370px] sm:h-[430px] rounded-t-[200px] rounded-b-[32px] bg-[#D4AF37]/14 blur-2xl pointer-events-none" />
-            <motion.div
-              style={{ y: archY }}
-              className="relative w-[270px] h-[335px] sm:w-[350px] sm:h-[420px] lg:w-[390px] lg:h-[465px] rounded-t-[210px] rounded-b-[32px] p-2.5 bg-white shadow-[0_32px_70px_rgba(26,20,18,0.16)] ring-1 ring-[#E7DAC6]"
-            >
-              <div className="w-full h-full rounded-t-[200px] rounded-b-[24px] overflow-hidden bg-[#1A1412] relative">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={plateImages[activeIdx % plateImages.length]}
-                    src={plateImages[activeIdx % plateImages.length]}
-                    alt={current.dish}
-                    style={{ scale: archScale }}
-                    initial={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
-                    animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-                    exit={{ opacity: 0, filter: 'blur(6px)' }}
-                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-full h-full object-cover"
-                  />
-                </AnimatePresence>
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left: Clean Architectural Food Portrait */}
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#18120F]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={photo}
+                  src={photo}
+                  alt={current.dish}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ y: imgY }}
+                  initial={{ opacity: 0, scale: 1.08 }}
+                  animate={{ opacity: 1, scale: 1.02 }}
+                  exit={{ opacity: 0, scale: 1.0 }}
+                  transition={{ duration: 0.72, ease: EASE_EDITORIAL }}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </AnimatePresence>
+              <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#120D0A]/80 via-[#120D0A]/25 to-transparent">
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#D6B87A]">
+                  Featured in review
+                </span>
+                <p className="font-serif-display italic text-xl text-[#F6F1E9] mt-0.5">
+                  {current.dish}
+                </p>
               </div>
-            </motion.div>
-
-            {/* Floating Rating Pill */}
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute bottom-2 right-6 sm:right-14 bg-white px-4 py-2 rounded-full shadow-xl border border-[#E7DAC6] flex items-center gap-1.5"
-            >
-              <Star className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />
-              <span className="font-extrabold text-sm text-[#1A1412]">{RESTAURANT_INFO.rating}</span>
-              <span className="text-[11px] text-[#7A6B5F]">({RESTAURANT_INFO.reviewCount}+)</span>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Right: Editorial Review Switcher */}
-          <div className="lg:col-span-6 space-y-5">
-            <span className="font-script text-3xl sm:text-4xl text-[#C4161C] block">
-              Guest Stories
-            </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#1A1412] leading-tight">
-              Let’s See What{' '}
-              <span className="italic text-[#C4161C]">Ocean City</span> Says
-            </h2>
-
-            <div className="relative bg-white rounded-[28px] p-6 sm:p-8 border border-[#ECE2D4] shadow-[0_14px_40px_rgba(26,20,18,0.08)] min-h-[210px] flex flex-col justify-between">
-              <Quote className="w-10 h-10 text-[#D4AF37]/30 absolute top-5 right-6" />
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -16, filter: 'blur(4px)' }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <div className="flex gap-0.5 mb-3">
-                    {[...Array(current.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />
-                    ))}
-                  </div>
-                  <p className="font-serif-display italic text-base sm:text-lg text-[#2C221C] leading-relaxed">
-                    “{current.comment}”
-                  </p>
-                  <div className="mt-5 pt-4 border-t border-[#F2E9DD] flex items-center justify-between gap-2">
-                    <div>
-                      <div className="font-bold text-sm text-[#1A1412]">{current.name}</div>
-                      <div className="text-xs text-[#7A6B5F]">{current.source} • {current.date}</div>
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-[#FDF3E3] text-[#8F6512] text-[11px] font-bold">
-                      {current.dish}
-                    </span>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+          {/* Right: Editorial Quote Slider (Swipeable on Mobile) */}
+          <div className="lg:col-span-7 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#18120F]/14">
+              <div className="flex items-center gap-3">
+                <span className="w-7 h-px bg-[#B58E46]" aria-hidden="true" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6A2E]">
+                  Voices of Ocean City
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs text-[#4A3F37] tabular-nums">
+                <Star className="w-3.5 h-3.5 fill-[#B58E46] text-[#B58E46]" />
+                <span className="font-semibold text-[#18120F]">{RESTAURANT_INFO.rating}</span>
+                <span>({RESTAURANT_INFO.reviewCount}+ reviews)</span>
+              </div>
             </div>
 
-            {/* Circular Selector Dots / Guest Avatars */}
-            <div className="flex items-center gap-3 pt-1">
-              {REVIEWS.map((r, i) => {
-                const isAct = i === activeIdx;
-                return (
+            <motion.div
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.12}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -55) next();
+                if (info.offset.x > 55) prev();
+              }}
+              className="py-10 sm:py-14 min-h-[250px] flex flex-col justify-center cursor-grab active:cursor-grabbing"
+            >
+              <AnimatePresence mode="wait">
+                <motion.blockquote
+                  key={current.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
+                >
+                  <div className="flex gap-1 mb-6">
+                    {[...Array(current.rating)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-[#B58E46] text-[#B58E46]" />
+                    ))}
+                  </div>
+                  <p className="font-serif-display italic text-2xl sm:text-3xl lg:text-[2.35rem] font-normal text-[#18120F] leading-[1.28] tracking-[-0.01em]">
+                    “{current.comment}”
+                  </p>
+                  <footer className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <cite className="not-italic font-medium text-sm uppercase tracking-[0.2em] text-[#18120F]">
+                      {current.name}
+                    </cite>
+                    <span className="text-xs text-[#75685D]">
+                      {current.source} · {current.date}
+                    </span>
+                  </footer>
+                </motion.blockquote>
+              </AnimatePresence>
+            </motion.div>
+
+            {/* Controls & Hairline Index */}
+            <div className="pt-6 border-t border-[#18120F]/14 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                {REVIEWS.map((r, i) => (
                   <button
                     key={r.id}
                     type="button"
                     onClick={() => setActiveIdx(i)}
-                    className={`transition-all duration-300 cursor-pointer rounded-full flex items-center justify-center font-bold text-xs ${
-                      isAct
-                        ? 'w-12 h-12 bg-[#C4161C] text-white ring-4 ring-[#C4161C]/20 shadow-lg scale-105'
-                        : 'w-10 h-10 bg-white text-[#5C4E43] border border-[#E4D8C7] hover:border-[#C4161C]'
-                    }`}
+                    aria-label={`Read review ${i + 1} by ${r.name}`}
+                    className={`py-2 cursor-pointer transition-all`}
                   >
-                    {r.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}
+                    <span
+                      className={`block h-[2px] transition-all duration-400 ${
+                        i === activeIdx
+                          ? 'w-10 bg-[#8C1D22]'
+                          : 'w-4 bg-[#18120F]/22 hover:bg-[#18120F]/55'
+                      }`}
+                    />
                   </button>
-                );
-              })}
-              <span className="text-xs text-[#7A6B5F] ml-2 font-medium">
-                Tap to reveal guest story & dish
-              </span>
+                ))}
+                <span className="text-xs text-[#75685D] tabular-nums ml-2">
+                  {String(activeIdx + 1).padStart(2, '0')} / {String(REVIEWS.length).padStart(2, '0')}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={prev}
+                  aria-label="Previous guest review"
+                  className="w-10 h-10 border border-[#18120F]/22 hover:bg-[#18120F] hover:text-[#F6F1E9] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" strokeWidth={1.6} />
+                </button>
+                <button
+                  type="button"
+                  onClick={next}
+                  aria-label="Next guest review"
+                  className="w-10 h-10 border border-[#18120F]/22 hover:bg-[#18120F] hover:text-[#F6F1E9] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} />
+                </button>
+              </div>
             </div>
           </div>
         </div>

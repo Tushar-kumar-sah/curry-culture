@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -34,6 +34,15 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
   const [selectedAddons, setSelectedAddons] = useState([]);
   const [notes, setNotes] = useState('');
 
+  useEffect(() => {
+    if (dish) {
+      setSpice(dish.spiceDefault || 'Medium');
+      setQty(1);
+      setSelectedAddons([]);
+      setNotes('');
+    }
+  }, [dish?.id]);
+
   if (!dish) return null;
 
   const addonsTotal = selectedAddons.reduce((sum, a) => sum + a.price, 0);
@@ -56,12 +65,12 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
       >
         <PaperUnfoldCard
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-2xl max-h-[92vh] bg-[#FDFBF7] rounded-[28px] overflow-hidden shadow-2xl flex flex-col"
+          className="w-full max-w-2xl max-h-[92vh] bg-[#F6F1E9] border border-[#18120F]/12 overflow-hidden shadow-2xl flex flex-col"
         >
           <button
             onClick={onClose}
             aria-label="Close dish details"
-            className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/95 shadow-lg flex items-center justify-center text-[#1A1412] hover:bg-[#C4161C] hover:text-white transition-colors cursor-pointer"
+            className="absolute top-4 right-4 z-20 w-9 h-9 bg-[#120D0A]/75 backdrop-blur-sm flex items-center justify-center text-[#F6F1E9] hover:bg-[#8C1D22] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -94,9 +103,9 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
 
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between gap-4">
-              <span className="text-2xl font-extrabold text-[#C4161C]">${dish.price.toFixed(2)}</span>
+              <span className="text-2xl font-extrabold text-[#8C1D22]">${dish.price.toFixed(2)}</span>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#665B53] bg-[#F4ECDF] px-3 py-1 rounded-full">
-                <Clock className="w-3.5 h-3.5 text-[#C4161C]" /> Prep {dish.prepTime}
+                <Clock className="w-3.5 h-3.5 text-[#8C1D22]" /> Prep {dish.prepTime}
               </span>
             </div>
 
@@ -114,8 +123,8 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
                     onClick={() => setSpice(lvl)}
                     className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                       spice === lvl
-                        ? 'bg-[#C4161C] text-white border-[#C4161C] shadow-md'
-                        : 'bg-white text-[#3F342D] border-[#E4D8C7] hover:border-[#C4161C]'
+                        ? 'bg-[#8C1D22] text-white border-[#8C1D22] shadow-md'
+                        : 'bg-white text-[#3F342D] border-[#E4D8C7] hover:border-[#8C1D22]'
                     }`}
                   >
                     {lvl}
@@ -138,12 +147,12 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
                       onClick={() => toggleAddon(addon)}
                       className={`flex items-center justify-between p-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
                         checked
-                          ? 'bg-[#FDF4F4] border-[#C4161C] text-[#1A1412]'
-                          : 'bg-white border-[#E6DAC8] text-[#4E4239] hover:border-[#C4161C]/50'
+                          ? 'bg-[#FDF4F4] border-[#8C1D22] text-[#1A1412]'
+                          : 'bg-white border-[#E6DAC8] text-[#4E4239] hover:border-[#8C1D22]/50'
                       }`}
                     >
                       <span>{addon.name}</span>
-                      <span className="text-[#C4161C] font-bold">+${addon.price.toFixed(2)}</span>
+                      <span className="text-[#8C1D22] font-bold">+${addon.price.toFixed(2)}</span>
                     </button>
                   );
                 })}
@@ -158,7 +167,7 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g., No cilantro, extra mint chutney, gluten-free prep..."
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E4D8C7] text-sm focus:outline-none focus:ring-2 focus:ring-[#C4161C]/30"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E4D8C7] text-sm focus:outline-none focus:ring-2 focus:ring-[#8C1D22]/30"
               />
             </div>
           </div>
@@ -186,15 +195,14 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
               </motion.button>
             </div>
             <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => {
                 onAddToCart({ dish, qty, spice, addons: selectedAddons, notes });
                 onClose();
               }}
-              className="flex-1 py-3.5 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white font-bold text-sm shadow-[0_10px_24px_rgba(196,22,28,0.3)] hover:shadow-[0_14px_30px_rgba(196,22,28,0.4)] cursor-pointer transition-all"
+              className="flex-1 py-3.5 bg-[#8C1D22] hover:bg-[#A8242A] text-[#F6F1E9] text-[12px] uppercase tracking-[0.2em] font-medium cursor-pointer transition-colors"
             >
-              Add to Order • ${totalPrice.toFixed(2)}
+              Add to Order · ${totalPrice.toFixed(2)}
             </motion.button>
           </div>
         </PaperUnfoldCard>
@@ -303,10 +311,10 @@ export function CartCheckoutDrawer({
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-[#FDFBF7] h-full shadow-2xl flex flex-col"
+            className="w-full max-w-md bg-[#F6F1E9] h-full shadow-2xl flex flex-col"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#9F1217] to-[#740C10] text-white px-5 py-4 flex items-center justify-between shrink-0">
+            <div className="bg-gradient-to-r from-[#691418] to-[#740C10] text-white px-5 py-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="w-5 h-5 text-[#E8C96A]" />
                 <div>
@@ -333,7 +341,7 @@ export function CartCheckoutDrawer({
                     </p>
                   </div>
                   <div className="bg-white rounded-2xl p-4 border border-[#EAE0D2] text-left text-xs space-y-2">
-                    <div className="flex justify-between"><span className="text-[#7A6B5F]">Order ID</span><strong className="text-[#C4161C]">#{confirmedOrder.id}</strong></div>
+                    <div className="flex justify-between"><span className="text-[#7A6B5F]">Order ID</span><strong className="text-[#8C1D22]">#{confirmedOrder.id}</strong></div>
                     <div className="flex justify-between"><span className="text-[#7A6B5F]">Mode</span><strong className="text-[#1A1412]">{confirmedOrder.type}</strong></div>
                     <div className="flex justify-between"><span className="text-[#7A6B5F]">Total Paid</span><strong className="text-[#1A1412]">${confirmedOrder.total.toFixed(2)}</strong></div>
                     <div className="flex justify-between"><span className="text-[#7A6B5F]">Estimated Ready</span><strong className="text-[#4D8C22]">25–35 mins</strong></div>
@@ -343,7 +351,7 @@ export function CartCheckoutDrawer({
                       handleClose();
                       onOpenTracking();
                     }}
-                    className="w-full py-3.5 rounded-full bg-[#C4161C] text-white font-bold text-sm shadow-lg cursor-pointer"
+                    className="w-full py-3.5 rounded-full bg-[#8C1D22] text-white font-bold text-sm shadow-lg cursor-pointer"
                   >
                     Track Your Order Live →
                   </button>
@@ -355,7 +363,7 @@ export function CartCheckoutDrawer({
                   <p className="text-xs text-[#7A6B5F]">Add authentic curries, biryanis, or warm naan from our menu.</p>
                   <button
                     onClick={handleClose}
-                    className="mt-2 px-6 py-2.5 rounded-full bg-[#C4161C] text-white text-xs font-bold cursor-pointer"
+                    className="mt-2 px-6 py-2.5 rounded-full bg-[#8C1D22] text-white text-xs font-bold cursor-pointer"
                   >
                     Browse Menu
                   </button>
@@ -369,7 +377,7 @@ export function CartCheckoutDrawer({
                         key={m}
                         onClick={() => onChangeFulfillment(m)}
                         className={`py-2 rounded-full text-xs font-bold capitalize transition-all cursor-pointer ${
-                          fulfillmentMode === m ? 'bg-white text-[#C4161C] shadow-sm' : 'text-[#5C4E43]'
+                          fulfillmentMode === m ? 'bg-white text-[#8C1D22] shadow-sm' : 'text-[#5C4E43]'
                         }`}
                       >
                         {m}
@@ -387,12 +395,12 @@ export function CartCheckoutDrawer({
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between gap-2">
                               <h4 className="font-bold text-sm text-[#1A1412] truncate">{item.name}</h4>
-                              <button onClick={() => onRemoveItem(item.cartKey)} className="text-stone-400 hover:text-[#C4161C] cursor-pointer">
+                              <button onClick={() => onRemoveItem(item.cartKey)} className="text-stone-400 hover:text-[#8C1D22] cursor-pointer">
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             </div>
                             <div className="text-[11px] text-[#7A6B5F]">
-                              Spice: <strong className="text-[#C4161C]">{item.spice}</strong>
+                              Spice: <strong className="text-[#8C1D22]">{item.spice}</strong>
                               {item.addons.length > 0 && ` • +${item.addons.map((a) => a.name).join(', ')}`}
                             </div>
                             <div className="mt-2 flex items-center justify-between">
@@ -412,7 +420,7 @@ export function CartCheckoutDrawer({
                   {/* Promo Input */}
                   <div className="bg-white rounded-2xl p-3.5 border border-[#ECE2D4]">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[#1A1412] mb-2">
-                      <Tag className="w-3.5 h-3.5 text-[#C4161C]" /> Have a Promo Code?
+                      <Tag className="w-3.5 h-3.5 text-[#8C1D22]" /> Have a Promo Code?
                     </div>
                     <div className="flex gap-2">
                       <input
@@ -423,13 +431,13 @@ export function CartCheckoutDrawer({
                       />
                       <button
                         onClick={applyPromo}
-                        className="px-4 py-2 rounded-xl bg-[#16100D] text-white text-xs font-bold cursor-pointer hover:bg-[#C4161C]"
+                        className="px-4 py-2 rounded-xl bg-[#16100D] text-white text-xs font-bold cursor-pointer hover:bg-[#8C1D22]"
                       >
                         Apply
                       </button>
                     </div>
                     {promoMsg && (
-                      <p className={`mt-1.5 text-[11px] font-semibold ${appliedPromo ? 'text-[#4D8C22]' : 'text-[#C4161C]'}`}>
+                      <p className={`mt-1.5 text-[11px] font-semibold ${appliedPromo ? 'text-[#4D8C22]' : 'text-[#8C1D22]'}`}>
                         {promoMsg}
                       </p>
                     )}
@@ -473,12 +481,12 @@ export function CartCheckoutDrawer({
                         onClick={() => setPaymentMethod(pm)}
                         className={`w-full flex items-center justify-between p-3 rounded-xl border text-xs font-bold cursor-pointer ${
                           paymentMethod === pm
-                            ? 'border-[#C4161C] bg-red-50/40 text-[#1A1412]'
+                            ? 'border-[#8C1D22] bg-red-50/40 text-[#1A1412]'
                             : 'border-[#ECE2D4] text-[#5C4E43]'
                         }`}
                       >
-                        <span className="inline-flex items-center gap-2"><CreditCard className="w-4 h-4 text-[#C4161C]" /> {pm}</span>
-                        <span className={`w-4 h-4 rounded-full border-2 ${paymentMethod === pm ? 'border-[#C4161C] bg-[#C4161C]' : 'border-stone-300'}`} />
+                        <span className="inline-flex items-center gap-2"><CreditCard className="w-4 h-4 text-[#8C1D22]" /> {pm}</span>
+                        <span className={`w-4 h-4 rounded-full border-2 ${paymentMethod === pm ? 'border-[#8C1D22] bg-[#8C1D22]' : 'border-stone-300'}`} />
                       </button>
                     ))}
                   </div>
@@ -498,7 +506,7 @@ export function CartCheckoutDrawer({
                     <div className="flex justify-between"><span className="text-[#7A6B5F]">Delivery Fee</span><span className="font-semibold">${deliveryFee.toFixed(2)}</span></div>
                   )}
                   <div className="flex justify-between"><span className="text-[#7A6B5F]">MD Tax (6%)</span><span className="font-semibold">${tax.toFixed(2)}</span></div>
-                  <div className="flex justify-between pt-2 border-t border-[#ECE2D4] text-base font-extrabold text-[#C4161C]">
+                  <div className="flex justify-between pt-2 border-t border-[#ECE2D4] text-base font-extrabold text-[#8C1D22]">
                     <span>Total</span>
                     <span>${total.toFixed(2)}</span>
                   </div>
@@ -506,7 +514,7 @@ export function CartCheckoutDrawer({
                 {step === 'cart' ? (
                   <button
                     onClick={() => setStep('checkout')}
-                    className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white font-bold text-sm shadow-lg cursor-pointer"
+                    className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#8C1D22] to-[#691418] text-white font-bold text-sm shadow-lg cursor-pointer"
                   >
                     Proceed to Checkout →
                   </button>
@@ -521,7 +529,7 @@ export function CartCheckoutDrawer({
                     <button
                       type="submit"
                       form="checkout-form"
-                      className="flex-1 py-3.5 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white font-bold text-sm shadow-lg cursor-pointer"
+                      className="flex-1 py-3.5 rounded-full bg-gradient-to-r from-[#8C1D22] to-[#691418] text-white font-bold text-sm shadow-lg cursor-pointer"
                     >
                       Pay ${total.toFixed(2)} (Demo)
                     </button>
@@ -557,9 +565,9 @@ export function OrderTrackingModal({ isOpen, onClose, order }) {
         initial={{ scale: 0.94, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-[#FDFBF7] rounded-[28px] overflow-hidden shadow-2xl"
+        className="w-full max-w-lg bg-[#F6F1E9] rounded-[28px] overflow-hidden shadow-2xl"
       >
-        <div className="bg-gradient-to-r from-[#9F1217] to-[#740C10] text-white p-5 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#691418] to-[#740C10] text-white p-5 flex items-center justify-between">
           <div>
             <div className="text-[11px] uppercase tracking-widest text-[#E8C96A] font-bold">Live Order Tracker</div>
             <h3 className="font-serif-display text-2xl font-bold">#{order.id}</h3>
@@ -577,20 +585,20 @@ export function OrderTrackingModal({ isOpen, onClose, order }) {
                 cx="180"
                 cy="62"
                 r="10"
-                fill="#D4AF37"
+                fill="#B58E46"
                 stroke="#120E0C"
                 strokeWidth="3"
                 animate={{ scale: [1, 1.25, 1] }}
                 transition={{ duration: 1.8, repeat: Infinity }}
               />
-              <circle cx="315" cy="35" r="9" fill="#C4161C" />
+              <circle cx="315" cy="35" r="9" fill="#8C1D22" />
             </svg>
             <div className="absolute top-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold text-[#1A1412] shadow flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5 text-[#C4161C]" />
+              <Navigation className="w-3.5 h-3.5 text-[#8C1D22]" />
               {order.status === 'Completed' ? 'Arrived!' : 'Ocean City Route • Live Sync'}
             </div>
             <div className="absolute bottom-2 right-3 text-[10px] font-semibold bg-white/90 px-2.5 py-1 rounded-full text-[#4E4239] flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-[#C4161C]" /> {order.tableOrAddress}
+              <MapPin className="w-3 h-3 text-[#8C1D22]" /> {order.tableOrAddress}
             </div>
           </div>
 
@@ -642,7 +650,7 @@ export function ReservationModal({ isOpen, onClose }) {
     <div onClick={onClose} className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
       <PaperUnfoldCard
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-[#FDFBF7] rounded-[28px] overflow-hidden shadow-2xl"
+        className="w-full max-w-md bg-[#F6F1E9] rounded-[28px] overflow-hidden shadow-2xl"
       >
         <div className="bg-dark-luxury text-white p-5 flex items-center justify-between">
           <div>
@@ -662,7 +670,7 @@ export function ReservationModal({ isOpen, onClose }) {
               </p>
               <button
                 onClick={() => { setConfirmed(false); onClose(); }}
-                className="mt-2 px-6 py-2.5 rounded-full bg-[#C4161C] text-white text-xs font-bold cursor-pointer"
+                className="mt-2 px-6 py-2.5 rounded-full bg-[#8C1D22] text-white text-xs font-bold cursor-pointer"
               >
                 Done
               </button>
@@ -698,7 +706,7 @@ export function ReservationModal({ isOpen, onClose }) {
                       key={t}
                       onClick={() => setTime(t)}
                       className={`py-2 rounded-lg text-[11px] font-bold border cursor-pointer ${
-                        time === t ? 'bg-[#C4161C] text-white border-[#C4161C]' : 'bg-white text-[#4E4239] border-[#E4D8C7]'
+                        time === t ? 'bg-[#8C1D22] text-white border-[#8C1D22]' : 'bg-white text-[#4E4239] border-[#E4D8C7]'
                       }`}
                     >
                       {t}
@@ -713,7 +721,7 @@ export function ReservationModal({ isOpen, onClose }) {
               <button
                 type="submit"
                 disabled={isWednesday}
-                className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white font-bold text-sm shadow-lg disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#8C1D22] to-[#691418] text-white font-bold text-sm shadow-lg disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <CalendarDays className="w-4 h-4" /> Confirm Reservation
               </button>
@@ -743,7 +751,7 @@ export function CateringModal({ isOpen, onClose, onSubmitCatering }) {
     <div onClick={onClose} className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
       <PaperUnfoldCard
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-[#FDFBF7] rounded-[28px] overflow-hidden shadow-2xl"
+        className="w-full max-w-lg bg-[#F6F1E9] rounded-[28px] overflow-hidden shadow-2xl"
       >
         <div className="bg-dark-luxury text-white p-5 flex items-center justify-between">
           <div>
@@ -761,7 +769,7 @@ export function CateringModal({ isOpen, onClose, onSubmitCatering }) {
               <p className="text-sm text-[#5C4E43]">
                 Added to our live Catering Dashboard! Our Ocean City events lead will reach out with a tailored tasting menu.
               </p>
-              <button onClick={() => { setDone(false); onClose(); }} className="px-6 py-2.5 rounded-full bg-[#C4161C] text-white text-xs font-bold cursor-pointer">
+              <button onClick={() => { setDone(false); onClose(); }} className="px-6 py-2.5 rounded-full bg-[#8C1D22] text-white text-xs font-bold cursor-pointer">
                 Close
               </button>
             </div>
@@ -791,15 +799,15 @@ export function CateringModal({ isOpen, onClose, onSubmitCatering }) {
               <div>
                 <div className="flex justify-between text-xs font-bold text-[#4E4239] mb-1">
                   <span>Guest Count</span>
-                  <span className="text-[#C4161C]">{guests} Guests (~${estimate.toLocaleString()} est.)</span>
+                  <span className="text-[#8C1D22]">{guests} Guests (~${estimate.toLocaleString()} est.)</span>
                 </div>
-                <input type="range" min={15} max={250} step={5} value={guests} onChange={(e) => setGuests(Number(e.target.value))} className="w-full accent-[#C4161C]" />
+                <input type="range" min={15} max={250} step={5} value={guests} onChange={(e) => setGuests(Number(e.target.value))} className="w-full accent-[#8C1D22]" />
               </div>
 
               <input required placeholder="Your Name or Company" value={name} onChange={(e) => setName(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E4D8C7] text-sm" />
               <input type="email" required placeholder="Email Address" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E4D8C7] text-sm" />
 
-              <button type="submit" className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white font-bold text-sm shadow-lg cursor-pointer">
+              <button type="submit" className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#8C1D22] to-[#691418] text-white font-bold text-sm shadow-lg cursor-pointer">
                 Request Catering Quote (${estimate.toLocaleString()} est.)
               </button>
             </form>
@@ -830,7 +838,7 @@ export function SearchModal({ isOpen, onClose, menuItems, onSelectDish }) {
         className="w-full max-w-xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#ECE2D4]"
       >
         <div className="flex items-center gap-3 px-5 py-4 border-b border-[#ECE2D4]">
-          <Search className="w-5 h-5 text-[#C4161C]" />
+          <Search className="w-5 h-5 text-[#8C1D22]" />
           <input
             autoFocus
             value={q}
@@ -857,7 +865,7 @@ export function SearchModal({ isOpen, onClose, menuItems, onSelectDish }) {
                   <div className="text-xs text-[#7A6B5F] capitalize">{d.category} • {d.spiceDefault}</div>
                 </div>
               </div>
-              <span className="font-extrabold text-sm text-[#C4161C]">${d.price.toFixed(2)}</span>
+              <span className="font-extrabold text-sm text-[#8C1D22]">${d.price.toFixed(2)}</span>
             </button>
           ))}
         </div>
@@ -880,7 +888,7 @@ export function SignInModal({ isOpen, onClose, user, onSignIn, onSignOut }) {
         initial={{ scale: 0.94, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm bg-[#FDFBF7] rounded-[28px] overflow-hidden shadow-2xl"
+        className="w-full max-w-sm bg-[#F6F1E9] rounded-[28px] overflow-hidden shadow-2xl"
       >
         <div className="bg-dark-luxury text-white p-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -893,7 +901,7 @@ export function SignInModal({ isOpen, onClose, user, onSignIn, onSignOut }) {
         <div className="p-6">
           {user ? (
             <div className="text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#D4AF37] text-[#120E0C] text-xl font-extrabold flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-[#B58E46] text-[#120E0C] text-xl font-extrabold flex items-center justify-center mx-auto">
                 {user.name.split(' ').map((n) => n[0]).join('')}
               </div>
               <div>
@@ -905,7 +913,7 @@ export function SignInModal({ isOpen, onClose, user, onSignIn, onSignOut }) {
               </div>
               <button
                 onClick={() => { onSignOut(); onClose(); }}
-                className="w-full py-2.5 rounded-full border border-[#C4161C] text-[#C4161C] text-xs font-bold cursor-pointer"
+                className="w-full py-2.5 rounded-full border border-[#8C1D22] text-[#8C1D22] text-xs font-bold cursor-pointer"
               >
                 Sign Out
               </button>
@@ -914,7 +922,7 @@ export function SignInModal({ isOpen, onClose, user, onSignIn, onSignOut }) {
             <form onSubmit={(e) => { e.preventDefault(); onSignIn({ name, email }); onClose(); }} className="space-y-3.5">
               <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Full Name" className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E4D8C7] text-sm" />
               <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E4D8C7] text-sm" />
-              <button type="submit" className="w-full py-3 rounded-full bg-[#C4161C] text-white font-bold text-sm shadow cursor-pointer">
+              <button type="submit" className="w-full py-3 rounded-full bg-[#8C1D22] text-white font-bold text-sm shadow cursor-pointer">
                 Sign In to Demo Account
               </button>
             </form>
