@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
@@ -97,13 +97,28 @@ export default function OrbitalCategoryExplorer({
     ? (catDishes.reduce((sum, d) => sum + d.rating, 0) / catDishes.length).toFixed(1)
     : '4.8';
 
+  const centerBowl = (idx, behavior = 'smooth') => {
+    const container = stripRef.current;
+    const btn = container?.children?.[idx];
+    if (!container || !btn) return;
+    const targetLeft = btn.offsetLeft - container.clientWidth / 2 + btn.clientWidth / 2;
+    try {
+      container.scrollTo({ left: Math.max(0, targetLeft), behavior });
+    } catch {
+      container.scrollLeft = Math.max(0, targetLeft);
+    }
+  };
+
+  useEffect(() => {
+    centerBowl(activeIdx, 'auto');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const selectCategory = (nextIdx) => {
     const wrapped = (nextIdx + categories.length) % categories.length;
     if (wrapped === activeIdx) return;
     setActive([wrapped, wrapped > activeIdx ? 1 : -1]);
-    // Smoothly keep the selected bowl centered in the strip on mobile/smaller screens
-    const btn = stripRef.current?.children?.[wrapped];
-    btn?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    centerBowl(wrapped, 'smooth');
   };
 
   return (
@@ -113,7 +128,7 @@ export default function OrbitalCategoryExplorer({
         aria-hidden="true"
         animate={{ borderColor: meta.arcColor }}
         transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute -top-[36%] -left-[24%] sm:-left-[12%] w-[600px] h-[600px] sm:w-[880px] sm:h-[880px] rounded-full border-[48px] sm:border-[72px] opacity-75"
+        className="pointer-events-none absolute -top-[18%] sm:-top-[36%] -left-[35%] sm:-left-[12%] w-[520px] h-[520px] sm:w-[880px] sm:h-[880px] rounded-full border-[34px] sm:border-[72px] opacity-35 sm:opacity-75"
       />
       <motion.div
         aria-hidden="true"
@@ -374,7 +389,7 @@ export default function OrbitalCategoryExplorer({
                   key={cat.id}
                   type="button"
                   onClick={() => selectCategory(idx)}
-                  className="snap-center shrink-0 relative w-[108px] sm:w-[126px] flex flex-col items-center py-3 px-2 rounded-2xl cursor-pointer group focus:outline-none"
+                  className="snap-center shrink-0 relative w-[92px] sm:w-[122px] flex flex-col items-center py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-2xl cursor-pointer group focus:outline-none"
                 >
                   {active && (
                     <motion.span
@@ -384,7 +399,7 @@ export default function OrbitalCategoryExplorer({
                     />
                   )}
                   <span
-                    className={`relative z-10 w-20 h-20 sm:w-22 sm:h-22 rounded-full p-1 bg-white shadow-md ring-1 overflow-hidden transition-all duration-300 ${
+                    className={`relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 bg-white shadow-md ring-1 overflow-hidden transition-all duration-300 ${
                       active
                         ? 'ring-[#C4161C] scale-105'
                         : 'ring-[#ECE2D4] group-hover:ring-[#D4AF37]'

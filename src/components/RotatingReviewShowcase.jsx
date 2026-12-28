@@ -53,7 +53,7 @@ export default function RotatingReviewShowcase() {
             <div className="absolute w-[280px] h-[340px] sm:w-[370px] sm:h-[430px] rounded-t-[200px] rounded-b-[32px] bg-[#D4AF37]/14 blur-2xl pointer-events-none" />
             <motion.div
               style={{ y: archY }}
-              className="relative w-[270px] h-[335px] sm:w-[350px] sm:h-[420px] lg:w-[390px] lg:h-[465px] rounded-t-[210px] rounded-b-[32px] p-2.5 bg-white shadow-[0_32px_70px_rgba(26,20,18,0.16)] ring-1 ring-[#E7DAC6]"
+              className="relative w-[250px] h-[310px] sm:w-[350px] sm:h-[420px] lg:w-[390px] lg:h-[465px] rounded-t-[210px] rounded-b-[32px] p-2.5 bg-white shadow-[0_32px_70px_rgba(26,20,18,0.16)] ring-1 ring-[#E7DAC6]"
             >
               <div className="w-full h-full rounded-t-[200px] rounded-b-[24px] overflow-hidden bg-[#F6F0E4] relative">
                 <AnimatePresence initial={false} mode="wait">
@@ -76,7 +76,7 @@ export default function RotatingReviewShowcase() {
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute bottom-2 right-6 sm:right-14 bg-white px-4 py-2 rounded-full shadow-xl border border-[#E7DAC6] flex items-center gap-1.5"
+              className="absolute bottom-2 right-3 sm:right-14 bg-white px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-xl border border-[#E7DAC6] flex items-center gap-1.5"
             >
               <Star className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />
               <span className="font-extrabold text-sm text-[#1A1412]">{RESTAURANT_INFO.rating}</span>
@@ -127,7 +127,7 @@ export default function RotatingReviewShowcase() {
             </div>
 
             {/* Circular Selector Dots / Guest Avatars */}
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               {REVIEWS.map((r, i) => {
                 const isAct = i === activeIdx;
                 return (

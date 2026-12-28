@@ -65,7 +65,7 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
       >
         <PaperUnfoldCard
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-2xl max-h-[92vh] bg-[#FDFBF7] rounded-[28px] overflow-hidden shadow-2xl flex flex-col"
+          className="w-full max-w-2xl max-h-[92dvh] bg-[#FDFBF7] rounded-[28px] overflow-hidden shadow-2xl flex flex-col"
         >
           <button
             onClick={onClose}

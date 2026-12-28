@@ -252,7 +252,7 @@ export default function CurryBotSection({
               <p className="text-lg sm:text-xl font-bold text-stone-100 tracking-tight mb-0.5">
                 Meet
               </p>
-              <h2 className="font-manrope text-5xl sm:text-6xl font-extrabold tracking-tight leading-none flex items-baseline gap-1">
+              <h2 className="font-manrope text-4xl sm:text-6xl font-extrabold tracking-tight leading-none flex items-baseline gap-1">
                 <span className="text-white">Curry</span>
                 <span className="text-[#EF2323] drop-shadow-[0_0_24px_rgba(239,35,35,0.45)]">Bot</span>
                 <Sparkles className="w-7 h-7 text-[#EF2323] ml-1 self-start -mt-1" />
@@ -453,7 +453,7 @@ export default function CurryBotSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, delay: 0.15 }}
-          className="mt-10 rounded-[26px] bg-gradient-to-r from-[#FFFDF9]/95 via-[#F7EFE1]/95 to-[#FFFDF9]/95 text-[#1A1412] p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.35)] border border-[#E7DAC6] grid grid-cols-2 lg:grid-cols-4 gap-5 divide-y-0 lg:divide-x divide-[#DECDB4]"
+          className="mt-10 rounded-[26px] bg-gradient-to-r from-[#FFFDF9]/95 via-[#F7EFE1]/95 to-[#FFFDF9]/95 text-[#1A1412] p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.35)] border border-[#E7DAC6] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 divide-y-0 lg:divide-x divide-[#DECDB4]"
         >
           {[
             { icon: Zap, title: 'Instant Ordering', sub: 'Add dishes in one tap' },

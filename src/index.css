@@ -28,10 +28,12 @@
     font-family: var(--font-sans);
     background-color: var(--color-cream);
     color: var(--color-ink);
+    overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
+    max-width: 100%;
   }
 
   h1, h2, h3, .font-editorial {

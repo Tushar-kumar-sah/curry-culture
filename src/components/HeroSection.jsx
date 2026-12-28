@@ -149,7 +149,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
         mouseX.set(0);
         mouseY.set(0);
       }}
-      className="relative overflow-hidden bg-[#120C09] min-h-[600px] sm:min-h-[670px] lg:min-h-[730px] pt-20 sm:pt-24 flex items-center"
+      className="relative overflow-hidden bg-[#120C09] min-h-[540px] sm:min-h-[650px] lg:min-h-[730px] pt-20 sm:pt-24 pb-10 sm:pb-0 flex items-center"
     >
       {/* 1. Full-Bleed Edge-to-Edge Auto-Sliding Ken Burns Images */}
       <motion.div
@@ -242,7 +242,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
       )}
 
       {/* 4. Main Content Stage */}
-      <div className="relative z-20 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-16 lg:py-20">
+      <div className="relative z-20 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-16 lg:py-20">
         <div className="max-w-3xl">
           {/* Left Editorial Headline */}
           <motion.div style={{ y: textScrollY, opacity: textOpacity }}>
@@ -270,12 +270,12 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
                 exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
                 transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="font-script text-4xl sm:text-5xl md:text-[3.5rem] text-[#F8E28E] leading-none mb-1 drop-shadow">
+                <p className="font-script text-3xl sm:text-5xl md:text-[3.5rem] text-[#F8E28E] leading-none mb-1 drop-shadow">
                   {slide.titleLine1}
                 </p>
 
-                <h1 className="font-serif-display font-extrabold tracking-tight leading-[0.98] drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
-                  <span className="block text-[3.1rem] sm:text-[4.2rem] lg:text-[5rem] text-white">
+                <h1 className="font-serif-display font-extrabold tracking-tight leading-[1.0] drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
+                  <span className="block text-[2.35rem] sm:text-[3.9rem] lg:text-[5rem] text-white">
                     {slide.titleLine2}{' '}
                     <span className="italic font-semibold text-[#EF3B2D]">{slide.titleLine3}</span>
                   </span>
@@ -288,12 +288,12 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
             </AnimatePresence>
 
             {/* Primary CTA Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
               <motion.button
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={onOrderOnline}
-                className="relative overflow-hidden inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#DC2626] via-[#C4161C] to-[#991B1B] text-white font-bold text-sm sm:text-[15px] shadow-[0_12px_32px_rgba(220,38,38,0.45)] hover:shadow-[0_16px_42px_rgba(220,38,38,0.6)] transition-all cursor-pointer group"
+                className="relative overflow-hidden inline-flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#DC2626] via-[#C4161C] to-[#991B1B] text-white font-bold text-xs sm:text-[15px] shadow-[0_12px_32px_rgba(220,38,38,0.45)] hover:shadow-[0_16px_42px_rgba(220,38,38,0.6)] transition-all cursor-pointer group"
               >
                 <span className="relative z-10">{slide.ctaLabel}</span>
                 <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -304,7 +304,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={onReserveTable}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/12 hover:bg-white text-white hover:text-[#1A1412] font-semibold text-sm sm:text-[15px] border border-white/35 backdrop-blur-md shadow-lg transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/12 hover:bg-white text-white hover:text-[#1A1412] font-semibold text-xs sm:text-[15px] border border-white/35 backdrop-blur-md shadow-lg transition-all cursor-pointer"
               >
                 <CalendarDays className="w-4 h-4 text-[#F3C969]" />
                 <span>Reserve a Table</span>
@@ -312,17 +312,17 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
             </div>
 
             {/* Clean Single-Row Proof Strip */}
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs text-stone-200 font-medium">
-              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
-                <Star className="w-3.5 h-3.5 fill-[#F3C969] text-[#F3C969]" />
+            <div className="mt-6 sm:mt-8 pb-6 sm:pb-0 flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs text-stone-200 font-medium">
+              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-white/15">
+                <Star className="w-3.5 h-3.5 fill-[#F3C969] text-[#F3C969] shrink-0" />
                 <strong className="text-white">{RESTAURANT_INFO.rating}</strong> ({RESTAURANT_INFO.reviewCount}+ Reviews)
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
-                <MapPin className="w-3.5 h-3.5 text-[#EF4444]" />
+              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-white/15">
+                <MapPin className="w-3.5 h-3.5 text-[#EF4444] shrink-0" />
                 13707 Coastal Hwy, OC MD
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
-                <Flame className="w-3.5 h-3.5 text-[#F59E0B]" />
+              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-white/15">
+                <Flame className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
                 Clay Oven Fresh Daily
               </span>
             </div>
@@ -331,7 +331,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
       </div>
 
       {/* Subtle Minimal Bottom Slide Dots */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+      <div className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
         {HERO_SLIDES.map((s, i) => {
           const isAct = i === activeSlide;
           return (

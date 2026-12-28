@@ -302,7 +302,7 @@ function AppShell() {
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#16100D] text-white border border-[#D4AF37]/50 shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap"
+            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#16100D] text-white border border-[#D4AF37]/50 shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 text-center leading-snug"
           >
             <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
             {toast}

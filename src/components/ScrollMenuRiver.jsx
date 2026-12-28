@@ -127,7 +127,7 @@ function AlternatingCourseRow({ dish, meta, onOpenFoodModal, onQuickAdd }) {
           <button
             type="button"
             onClick={() => onOpenFoodModal(dish)}
-            className="relative block w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-full p-2.5 bg-gradient-to-br from-[#F3C969]/35 via-[#1C1613] to-[#C4161C]/35 ring-1 ring-[#D4AF37]/40 shadow-[0_32px_70px_rgba(0,0,0,0.62)] overflow-hidden group cursor-pointer"
+            className="relative block w-56 h-56 sm:w-76 sm:h-76 lg:w-[360px] lg:h-[360px] rounded-full p-2.5 bg-gradient-to-br from-[#F3C969]/35 via-[#1C1613] to-[#C4161C]/35 ring-1 ring-[#D4AF37]/40 shadow-[0_32px_70px_rgba(0,0,0,0.62)] overflow-hidden group cursor-pointer"
             aria-label={`Inspect ${dish.name}`}
           >
             <img
@@ -166,7 +166,7 @@ function AlternatingCourseRow({ dish, meta, onOpenFoodModal, onQuickAdd }) {
             <button
               type="button"
               onClick={() => onOpenFoodModal(dish)}
-              className="hover:text-[#F3C969] transition-colors cursor-pointer text-left"
+              className="hover:text-[#F3C969] transition-colors cursor-pointer text-center md:text-left"
             >
               {dish.name}
             </button>

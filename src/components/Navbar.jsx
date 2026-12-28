@@ -78,7 +78,7 @@ export default function Navbar({
         >
           <span
             className={`inline-flex items-center justify-center rounded-full bg-[#FDFBF7] shadow-[0_6px_22px_rgba(0,0,0,0.35)] ring-1 ring-[#D4AF37]/55 transition-all duration-300 group-hover:scale-[1.04] ${
-              scrolled ? 'h-11 w-11 p-1' : 'h-13 w-13 sm:h-14 sm:w-14 p-1.5'
+              solidHeader ? 'h-10 w-10 sm:h-11 sm:w-11 p-1' : 'h-11 w-11 sm:h-13 sm:w-13 p-1.5'
             }`}
           >
             <img
@@ -141,7 +141,7 @@ export default function Navbar({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.98 }}
                         transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[440px]"
+                        className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[min(440px,calc(100vw-2rem))]"
                       >
                         <div className="bg-[#18110D]/98 backdrop-blur-xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] border border-[#D4AF37]/30 p-4 grid grid-cols-2 gap-1.5">
                           {MENU_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => (
@@ -274,7 +274,7 @@ export default function Navbar({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden bg-[#140E0B]/98 backdrop-blur-xl border-t border-[#D4AF37]/25"
+            className="lg:hidden overflow-hidden max-h-[calc(100dvh-64px)] overflow-y-auto bg-[#140E0B]/98 backdrop-blur-xl border-t border-[#D4AF37]/25"
           >
             <div className="px-5 py-4 space-y-1">
               {navItems.map((item) => (

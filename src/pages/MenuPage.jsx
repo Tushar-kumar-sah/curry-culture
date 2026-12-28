@@ -171,7 +171,7 @@ export default function MenuPage({
                   }}
                   whileHover={isSoldOut ? undefined : { y: -8 }}
                   onClick={() => !isSoldOut && onOpenFoodModal(dish)}
-                  className={`relative group bg-white rounded-[28px] overflow-hidden border border-[#ECE2D4] shadow-[0_10px_30px_rgba(26,20,18,0.06)] p-4 flex flex-col transition-shadow ${
+                  className={`relative group bg-white rounded-[28px] overflow-hidden border border-[#ECE2D4] shadow-[0_10px_30px_rgba(26,20,18,0.06)] p-3.5 sm:p-4 flex flex-col transition-shadow ${
                     isSoldOut
                       ? 'opacity-60 grayscale cursor-not-allowed'
                       : 'hover:shadow-[0_22px_48px_rgba(26,20,18,0.14)] cursor-pointer'
@@ -184,7 +184,7 @@ export default function MenuPage({
 
                   {/* Crisp Elevated Dish Image (smooth zoom, zero spin) */}
                   <div className="relative flex justify-center pt-1 pb-3">
-                    <div className="relative w-44 h-44 rounded-full p-2 bg-gradient-to-br from-[#FBF6EC] to-[#EFE5D5] shadow-[0_14px_30px_rgba(26,20,18,0.13)] ring-1 ring-[#E7DAC6] group-hover:ring-[#D4AF37] overflow-hidden transition-all duration-300">
+                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-2 bg-gradient-to-br from-[#FBF6EC] to-[#EFE5D5] shadow-[0_14px_30px_rgba(26,20,18,0.13)] ring-1 ring-[#E7DAC6] group-hover:ring-[#D4AF37] overflow-hidden transition-all duration-300">
                       <img
                         src={dish.image}
                         alt={dish.name}

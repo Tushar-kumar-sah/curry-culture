@@ -64,7 +64,7 @@ function FloatingPlateTrio({ menuItems, onOpenFoodModal }) {
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2.5 bg-white shadow-[0_24px_55px_rgba(26,20,18,0.14)] ring-1 ring-[#ECE2D4] group-hover:ring-[#D4AF37] overflow-hidden transition-all"
+                  className="relative w-52 h-52 sm:w-64 sm:h-64 rounded-full p-2.5 bg-white shadow-[0_24px_55px_rgba(26,20,18,0.14)] ring-1 ring-[#ECE2D4] group-hover:ring-[#D4AF37] overflow-hidden transition-all"
                 >
                   <img
                     src={dish.image}
@@ -222,7 +222,7 @@ export default function HomePage({
                 <div className="hidden sm:block w-px h-20 bg-[#E6DAC8]" />
                 <ul className="space-y-2 text-sm text-[#352B25] font-medium">
                   {['Family Gatherings', 'Corporate Events', 'Birthdays & Celebrations', 'Special Occasions'].map((item) => (
-                    <li key={item} className="flex items-center gap-2 whitespace-nowrap">
+                    <li key={item} className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#4D8C22] shrink-0" />
                       <span>{item}</span>
                     </li>

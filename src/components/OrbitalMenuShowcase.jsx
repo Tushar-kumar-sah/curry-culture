@@ -141,7 +141,7 @@ export default function OrbitalMenuShowcase({
         aria-hidden="true"
         animate={{ borderColor: meta.arcColor }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute -top-[42%] -left-[22%] sm:-left-[10%] w-[640px] h-[640px] sm:w-[920px] sm:h-[920px] rounded-full border-[52px] sm:border-[76px] opacity-80"
+        className="pointer-events-none absolute -top-[22%] sm:-top-[42%] -left-[34%] sm:-left-[10%] w-[520px] h-[520px] sm:w-[920px] sm:h-[920px] rounded-full border-[34px] sm:border-[76px] opacity-40 sm:opacity-80"
       />
       <motion.div
         aria-hidden="true"
@@ -182,7 +182,7 @@ export default function OrbitalMenuShowcase({
                   scale: 0.76,
                 }}
                 transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[345px] lg:h-[345px] rounded-full p-2.5 bg-white shadow-[0_28px_65px_rgba(26,20,18,0.18)] ring-2 ring-[#E7DAC6] hover:ring-[#D4AF37] overflow-hidden cursor-pointer group transition-colors"
+                className="relative w-56 h-56 sm:w-76 sm:h-76 lg:w-[345px] lg:h-[345px] rounded-full p-2.5 bg-white shadow-[0_28px_65px_rgba(26,20,18,0.18)] ring-2 ring-[#E7DAC6] hover:ring-[#D4AF37] overflow-hidden cursor-pointer group transition-colors"
                 aria-label={`Customize ${dish.name}`}
               >
                 <img
@@ -280,7 +280,7 @@ export default function OrbitalMenuShowcase({
                 <ChevronLeft className="w-4 h-4" />
               </button>
 
-              <div className="flex-1 grid grid-cols-5 gap-1.5 sm:gap-2">
+              <div className="flex-1 flex sm:grid sm:grid-cols-5 gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1">
                 {slides.map((s, idx) => {
                   const active = idx === activeIdx;
                   return (
@@ -288,7 +288,7 @@ export default function OrbitalMenuShowcase({
                       key={s.dish.id}
                       type="button"
                       onClick={() => selectSlide(idx)}
-                      className="relative flex flex-col items-center py-2.5 px-1 rounded-2xl cursor-pointer group focus:outline-none"
+                      className="relative shrink-0 w-[72px] sm:w-auto snap-center flex flex-col items-center py-2.5 px-1 rounded-2xl cursor-pointer group focus:outline-none"
                     >
                       {active && (
                         <motion.span
