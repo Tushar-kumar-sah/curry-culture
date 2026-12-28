@@ -21,7 +21,7 @@ export default function RotatingReviewShowcase() {
 
   const current = REVIEWS[activeIdx];
   const plateImages = [
-    '/images/butter-chicken.jpg',
+    '/images/hero-butter-full.jpg',
     '/images/hero-biryani-full.jpg',
     '/images/palak-paneer.jpg',
     '/images/paneer-tikka.jpg',
@@ -55,17 +55,17 @@ export default function RotatingReviewShowcase() {
               style={{ y: archY }}
               className="relative w-[270px] h-[335px] sm:w-[350px] sm:h-[420px] lg:w-[390px] lg:h-[465px] rounded-t-[210px] rounded-b-[32px] p-2.5 bg-white shadow-[0_32px_70px_rgba(26,20,18,0.16)] ring-1 ring-[#E7DAC6]"
             >
-              <div className="w-full h-full rounded-t-[200px] rounded-b-[24px] overflow-hidden bg-[#1A1412] relative">
-                <AnimatePresence mode="wait">
+              <div className="w-full h-full rounded-t-[200px] rounded-b-[24px] overflow-hidden bg-[#F6F0E4] relative">
+                <AnimatePresence initial={false} mode="wait">
                   <motion.img
                     key={plateImages[activeIdx % plateImages.length]}
                     src={plateImages[activeIdx % plateImages.length]}
                     alt={current.dish}
                     style={{ scale: archScale }}
-                    initial={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
-                    animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-                    exit={{ opacity: 0, filter: 'blur(6px)' }}
-                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ opacity: 0, scale: 1.05 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     className="w-full h-full object-cover"
                   />
                 </AnimatePresence>
@@ -97,7 +97,7 @@ export default function RotatingReviewShowcase() {
             <div className="relative bg-white rounded-[28px] p-6 sm:p-8 border border-[#ECE2D4] shadow-[0_14px_40px_rgba(26,20,18,0.08)] min-h-[210px] flex flex-col justify-between">
               <Quote className="w-10 h-10 text-[#D4AF37]/30 absolute top-5 right-6" />
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.div
                   key={current.id}
                   initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}

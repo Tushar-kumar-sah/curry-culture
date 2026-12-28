@@ -181,8 +181,7 @@ export default function AdminDashboardModal({
       };
 
   return (
-    <AnimatePresence>
-      <Wrapper {...wrapperProps}>
+    <Wrapper {...wrapperProps}>
         <Inner {...innerProps}>
           {/* Mobile sidebar overlay */}
           {sidebarOpen && (
@@ -996,6 +995,5 @@ export default function AdminDashboardModal({
           </div>
         </Inner>
       </Wrapper>
-    </AnimatePresence>
   );
 }

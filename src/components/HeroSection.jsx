@@ -246,7 +246,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
         <div className="max-w-3xl">
           {/* Left Editorial Headline */}
           <motion.div style={{ y: textScrollY, opacity: textOpacity }}>
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={`badge-${slide.id}`}
                 initial={{ opacity: 0, y: 12 }}
@@ -262,7 +262,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
               </motion.div>
             </AnimatePresence>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={`head-${slide.id}`}
                 initial={{ opacity: 0, y: 26, filter: 'blur(6px)' }}

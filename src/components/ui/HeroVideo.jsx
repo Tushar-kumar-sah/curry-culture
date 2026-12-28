@@ -12,10 +12,10 @@ const DEFAULT_SLIDES = [
 
 const SLIDE_DECKS = {
   '/videos/hero-menu.mp4': ['/images/butter-chicken.jpg', '/images/hero-biryani.jpg', '/images/catering-buffet.jpg'],
-  '/videos/hero-catering.mp4': ['/images/catering-buffet.jpg', '/images/butter-chicken.jpg', '/images/hero-biryani.jpg'],
-  '/videos/hero-about.mp4': ['/images/catering-buffet.jpg', '/images/hero-biryani.jpg', '/images/butter-chicken.jpg'],
-  '/videos/hero-gallery.mp4': ['/images/hero-biryani.jpg', '/images/butter-chicken.jpg', '/images/catering-buffet.jpg'],
-  '/videos/hero-contact.mp4': ['/images/catering-buffet.jpg', '/images/hero-biryani.jpg', '/images/butter-chicken.jpg'],
+  '/videos/hero-catering.mp4': ['/images/hero-catering-full.jpg', '/images/hero-butter-full.jpg', '/images/hero-biryani-full.jpg'],
+  '/videos/hero-about.mp4': ['/images/hero-catering-full.jpg', '/images/hero-biryani-full.jpg', '/images/lamb-seekh-kebab.jpg'],
+  '/videos/hero-gallery.mp4': ['/images/hero-biryani-full.jpg', '/images/hero-butter-full.jpg', '/images/hero-catering-full.jpg'],
+  '/videos/hero-contact.mp4': ['/images/hero-catering-full.jpg', '/images/hero-biryani-full.jpg', '/images/hero-butter-full.jpg'],
 };
 
 /**

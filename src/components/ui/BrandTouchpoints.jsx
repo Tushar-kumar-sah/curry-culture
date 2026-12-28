@@ -1,61 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Utensils } from 'lucide-react';
 
 /**
- * Brief (~0.85s) lightweight culinary brand splash shown once on initial load.
+ * Non-blocking splash disabled so the page never flashes dark or appears blank on load.
  */
 export function BrandLoader() {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    if (mq?.matches) {
-      setVisible(false);
-      return;
-    }
-    const timer = setTimeout(() => setVisible(false), 850);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          key="brand-loader"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
-          className="fixed inset-0 z-[100] bg-[#120C09] flex flex-col items-center justify-center gap-4 pointer-events-none"
-          aria-hidden="true"
-        >
-          <div className="relative flex items-center justify-center w-24 h-24">
-            <motion.span
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1.0, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 rounded-full border-2 border-[#D4AF37]/20 border-t-[#F3C969] border-r-[#DC2626]"
-            />
-            <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="w-18 h-18 rounded-full bg-[#FDFBF7] p-2 shadow-2xl flex items-center justify-center"
-            >
-              <img src="/images/logo-transparent.png" alt="" className="w-full h-full object-contain" />
-            </motion.div>
-          </div>
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
-            className="flex items-center gap-2 text-[#F3C969] text-xs font-semibold tracking-[0.22em] uppercase"
-          >
-            <Utensils className="w-3.5 h-3.5 animate-pulse" />
-            <span>The Curry Culture</span>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+  return null;
 }
 
 /**

@@ -9,6 +9,7 @@ import {
 } from 'react-router-dom';
 import { MotionConfig, motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
+import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AdminDashboardModal from './components/AdminDashboardModal';
@@ -40,7 +41,11 @@ import {
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    try {
+      window.scrollTo(0, 0);
+    } catch {
+      // ignore scroll errors in restricted webviews
+    }
   }, [pathname]);
   return null;
 }
@@ -161,7 +166,7 @@ function AppShell() {
 
   const addCateringBooking = ({ title, date, guests, total }) => {
     setCateringBookings((prev) => [
-      { id: `CAT-${Date.now()}`, title, date, guests, total, status: 'Upcoming', image: '/images/catering-buffet.jpg' },
+      { id: `CAT-${Date.now()}`, title, date, guests, total, status: 'Upcoming', image: '/images/hero-catering-full.jpg' },
       ...prev,
     ]);
     showToast('Catering inquiry added to live Admin Dashboard!');
@@ -194,6 +199,7 @@ function AppShell() {
       )}
 
       <main className="flex-1">
+        <ErrorBoundary key={location.pathname}>
         {isAdminRoute ? (
           <Routes location={location}>
             <Route
@@ -215,13 +221,11 @@ function AppShell() {
             />
           </Routes>
         ) : (
-        <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0.92 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <Routes location={location}>
               <Route
@@ -275,8 +279,8 @@ function AppShell() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </motion.div>
-        </AnimatePresence>
         )}
+        </ErrorBoundary>
       </main>
 
       {!isAdminRoute && (
@@ -360,11 +364,13 @@ function AppShell() {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrandLoader />
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </MotionConfig>
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <BrandLoader />
+        <BrowserRouter>
+          <AppShell />
+        </BrowserRouter>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }

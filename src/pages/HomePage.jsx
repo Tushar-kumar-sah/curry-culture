@@ -2,8 +2,6 @@ import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
-  ChevronLeft,
-  ChevronRight,
   CheckCircle2,
   ArrowRight,
   Utensils,
@@ -15,11 +13,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
-import SignaturePlateShowcase from '../components/SignaturePlateShowcase';
+import OrbitalCategoryExplorer from '../components/OrbitalCategoryExplorer';
+import ScrollMenuRiver from '../components/ScrollMenuRiver';
 import RotatingReviewShowcase from '../components/RotatingReviewShowcase';
 import { BackgroundVideo } from '../components/ui/HeroVideo';
 import { SectionHeading, Reveal } from '../components/ui/MotionPrimitives';
-import { MENU_CATEGORIES } from '../data/restaurantData';
 
 function FloatingPlateTrio({ menuItems, onOpenFoodModal }) {
   const ref = useRef(null);
@@ -50,9 +48,9 @@ function FloatingPlateTrio({ menuItems, onOpenFoodModal }) {
               key={dish.id}
               type="button"
               style={{ y: offsets[i] }}
-              initial={{ opacity: 0, clipPath: 'inset(14% 0% 0% 0%)' }}
-              whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-              viewport={{ once: true, amount: 0.2 }}
+              initial={{ opacity: 0.9, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -12 }}
               onClick={() => onOpenFoodModal(dish)}
@@ -107,12 +105,6 @@ export default function HomePage({
   onReserveTable,
 }) {
   const navigate = useNavigate();
-  const catRef = useRef(null);
-
-  const scrollCarousel = (ref, dir) => {
-    if (!ref.current) return;
-    ref.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
-  };
 
   const marqueeItems = [
     'SAFFRON DUM BIRYANI',
@@ -138,7 +130,7 @@ export default function HomePage({
       title: 'Our Story & Craft',
       desc: 'Discover our Coastal Highway heritage, clay tandoor craft & 4.9★ food ratings.',
       icon: Heart,
-      image: '/images/goat-curry.jpg',
+      image: '/images/lamb-goan-curry.jpg',
       badge: 'Heritage',
     },
     {
@@ -154,7 +146,7 @@ export default function HomePage({
       title: 'Visit & Contact',
       desc: 'Find hours (Closed Wednesdays), directions on Coastal Hwy & table reservations.',
       icon: MapPin,
-      image: '/images/tandoori-chicken.jpg',
+      image: '/images/lamb-seekh-kebab.jpg',
       badge: 'Ocean City, MD',
     },
   ];
@@ -179,69 +171,19 @@ export default function HomePage({
         </div>
       </div>
 
-      {/* 3. Explore Our Menu — Circular Floating Bowls Strip */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18 pb-10">
-        <SectionHeading
-          prefix="Explore Our"
-          highlight="Menu"
-          subtitle="Tap any rotating bowl category to jump straight to our freshly prepared Ocean City dishes."
-        />
+      {/* 3. Explore Our Menu — Interactive Orbital Arc Category Switcher */}
+      <OrbitalCategoryExplorer
+        menuItems={menuItems}
+        onNavigateCategory={(catId) => navigate(`/menu?category=${catId}`)}
+        onOpenFoodModal={onOpenFoodModal}
+      />
 
-        <div className="relative">
-          <button
-            onClick={() => scrollCarousel(catRef, -1)}
-            aria-label="Scroll categories left"
-            className="hidden md:flex absolute -left-3 top-[40%] -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-lg border border-[#E7DAC6] items-center justify-center text-[#1A1412] hover:bg-[#B91C1C] hover:text-white transition-all cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          <div
-            ref={catRef}
-            className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar py-4 px-2 snap-x snap-mandatory"
-          >
-            {MENU_CATEGORIES.filter((c) => c.id !== 'all').map((cat, idx) => (
-              <motion.button
-                key={cat.id}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6, scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={() => navigate(`/menu?category=${cat.id}`)}
-                className="snap-start shrink-0 w-[116px] sm:w-[132px] flex flex-col items-center group cursor-pointer"
-              >
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1.5 bg-white shadow-[0_12px_28px_rgba(26,20,18,0.12)] group-hover:shadow-[0_18px_36px_rgba(196,22,28,0.24)] ring-1 ring-[#ECE2D4] group-hover:ring-2 group-hover:ring-[#C4161C] overflow-hidden transition-all duration-300">
-                  <img
-                    src={cat.image}
-                    alt={cat.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover rounded-full group-hover:scale-112 transition-transform duration-500"
-                  />
-                </div>
-                <span className="mt-3 text-xs sm:text-[13px] font-semibold text-center leading-snug text-[#241C18] group-hover:text-[#C4161C] transition-colors">
-                  {cat.name}
-                </span>
-              </motion.button>
-            ))}
-          </div>
-
-          <button
-            onClick={() => scrollCarousel(catRef, 1)}
-            aria-label="Scroll categories right"
-            className="hidden md:flex absolute -right-3 top-[40%] -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-lg border border-[#E7DAC6] items-center justify-center text-[#1A1412] hover:bg-[#B91C1C] hover:text-white transition-all cursor-pointer"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
-      </section>
-
-      {/* 4. Full-Bleed Color-Morphing Rotating Dish Spotlight (Signature Reference Animation!) */}
-      <SignaturePlateShowcase
+      {/* 4. Video 1 Alternating Scroll-Parallax Rotating Dish Courses (Previous Luxury Design) */}
+      <ScrollMenuRiver
         menuItems={menuItems}
         onOpenFoodModal={onOpenFoodModal}
         onQuickAdd={onQuickAdd}
+        onExploreAll={() => navigate('/menu')}
       />
 
       {/* 5. Floating Overhead Plate Trio with Scroll-Linked Staggered Parallax */}
@@ -255,7 +197,7 @@ export default function HomePage({
               <div className="lg:col-span-4 relative h-56 sm:h-64 lg:h-full min-h-[240px] overflow-hidden">
                 <BackgroundVideo
                   src="/videos/hero-catering.mp4"
-                  poster="/images/catering-buffet.jpg"
+                  poster="/images/hero-catering-full.jpg"
                   objectPosition="center"
                   showControl
                 />

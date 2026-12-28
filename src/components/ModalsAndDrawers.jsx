@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -33,6 +33,15 @@ export function FoodDetailModal({ dish, onClose, onAddToCart }) {
   const [qty, setQty] = useState(1);
   const [selectedAddons, setSelectedAddons] = useState([]);
   const [notes, setNotes] = useState('');
+
+  useEffect(() => {
+    if (dish) {
+      setSpice(dish.spiceDefault || 'Medium');
+      setQty(1);
+      setSelectedAddons([]);
+      setNotes('');
+    }
+  }, [dish?.id]);
 
   if (!dish) return null;
 

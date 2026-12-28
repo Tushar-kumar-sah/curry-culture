@@ -36,7 +36,7 @@ export default function AboutPage() {
     <div className="bg-[#FDFBF7] min-h-screen">
       <FullPageHero
         videoSrc="/videos/hero-about.mp4"
-        poster="/images/catering-buffet.jpg"
+        poster="/images/hero-catering-full.jpg"
         pageLabel="About Us"
         eyebrow="Ocean City Heritage"
         badgeText="Story Reel"
@@ -52,9 +52,9 @@ export default function AboutPage() {
             <ParallaxWrap offset={22}>
               <div className="rounded-[28px] overflow-hidden shadow-[0_24px_60px_rgba(26,20,18,0.14)] border border-[#ECE2D4]">
                 <img
-                  src="/images/catering-buffet.jpg"
+                  src="/images/hero-catering-full.jpg"
                   alt="The Curry Culture luxury brass banquet and catering display"
-                  className="w-full h-[320px] sm:h-[420px] object-cover object-left"
+                  className="w-full h-[320px] sm:h-[420px] object-cover object-center"
                 />
               </div>
             </ParallaxWrap>
@@ -105,7 +105,7 @@ export default function AboutPage() {
                 genuine Indian hospitality in a calm, inviting coastal dining room.
               </p>
               <p className="mt-3 text-sm sm:text-base text-[#5C4E43] leading-relaxed">
-                Whether you crave mild creamy Butter Chicken, smoky Tandoori Shrimp, hand-pleated
+                Whether you crave mild creamy Butter Chicken, Char-Grilled Tandoori Skewers, hand-pleated
                 Himalayan Chicken Momos, or fiery Goan Lamb Curry customized to your exact heat
                 level, every plate is cooked fresh to order.
               </p>

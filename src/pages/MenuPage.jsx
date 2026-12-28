@@ -12,7 +12,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { MENU_CATEGORIES } from '../data/restaurantData';
-import { FullPageHero } from '../components/ui/HeroVideo';
+import OrbitalMenuShowcase from '../components/OrbitalMenuShowcase';
 import { SpiceFlames, DietaryDot } from '../components/ui/MotionPrimitives';
 
 export default function MenuPage({
@@ -71,27 +71,27 @@ export default function MenuPage({
 
   return (
     <div className="bg-[#FDFBF7] min-h-screen">
-      {/* 1. HD Slider Page Hero */}
-      <FullPageHero
-        videoSrc="/videos/hero-menu.mp4"
-        poster="/images/butter-chicken.jpg"
-        pageLabel="Menu"
-        eyebrow="Ocean City Kitchen • Fresh Daily"
-        titlePrefix="Explore Our"
-        titleHighlight="Menu"
-        subtitle="From smoky clay-oven tandoor skewers to slow-simmered coastal curries and saffron biryanis — customize your exact spice level and add to cart in one tap."
-      >
-        <div className="flex flex-wrap gap-2">
+      {/* 1. Video 2 Interactive Orbital Arc Dish Switcher (Previous Luxury Design) */}
+      <OrbitalMenuShowcase
+        menuItems={menuItems}
+        onOpenFoodModal={onOpenFoodModal}
+        onQuickAdd={onQuickAdd}
+        compact
+      />
+
+      {/* Promo Ribbon */}
+      <div className="bg-[#16100D] text-[#F8E28E] py-3 border-b border-[#D4AF37]/25">
+        <div className="max-w-[1380px] mx-auto px-4 flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold">
           {promos.slice(0, 3).map((p) => (
             <span
               key={p.code}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-[#F3C969]/40 text-xs font-semibold text-[#F8E28E]"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#F3C969]/35"
             >
-              <Tag className="w-3 h-3" /> {p.code}
+              <Tag className="w-3 h-3 text-[#F3C969]" /> {p.code}
             </span>
           ))}
         </div>
-      </FullPageHero>
+      </div>
 
       {/* 2. Full Filterable Menu Grid */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
@@ -154,23 +154,19 @@ export default function MenuPage({
           })}
         </div>
 
-        {/* Floating Circular-Accent Dish Grid with Staggered Scroll Entrance */}
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
-          <AnimatePresence mode="popLayout">
+        {/* Floating Circular-Accent Dish Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
             {filteredItems.map((dish, idx) => {
               const isVeg = dish.dietary.includes('Vegetarian');
               const isSoldOut = !dish.active;
               return (
                 <motion.div
-                  layout
                   key={dish.id}
-                  initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  exit={{ opacity: 0, scale: 0.94, filter: 'blur(4px)' }}
+                  initial={{ opacity: 0.85, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.48,
-                    delay: (idx % 4) * 0.055,
+                    duration: 0.35,
+                    delay: Math.min((idx % 4) * 0.035, 0.14),
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={isSoldOut ? undefined : { y: -8 }}
@@ -192,7 +188,7 @@ export default function MenuPage({
                       <img
                         src={dish.image}
                         alt={dish.name}
-                        loading="lazy"
+                        loading={idx < 8 ? 'eager' : 'lazy'}
                         className="w-full h-full object-cover rounded-full group-hover:scale-112 transition-transform duration-700 ease-out"
                       />
                       {isSoldOut && (
@@ -285,8 +281,7 @@ export default function MenuPage({
                 </motion.div>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+        </div>
 
         {filteredItems.length === 0 && (
           <div className="text-center py-16 bg-white rounded-3xl border border-[#ECE2D4]">

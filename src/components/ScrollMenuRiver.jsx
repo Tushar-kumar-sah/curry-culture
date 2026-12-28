@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Plus, ArrowRight } from 'lucide-react';
-import { DietaryDot, SpiceFlames, EASE_EDITORIAL } from './ui/MotionPrimitives';
+import { Plus, ArrowRight, Sliders } from 'lucide-react';
+import { DietaryDot, SpiceFlames } from './ui/MotionPrimitives';
 
 const RIVER_COURSES = [
   {
@@ -47,16 +47,16 @@ function SpiceDustCluster({ angle }) {
       : '-top-6 -left-8 sm:-left-12';
 
   const dots = [
-    { x: 18, y: 24, s: 2.5, o: 0.55 },
-    { x: 46, y: 12, s: 2, o: 0.35 },
-    { x: 64, y: 38, s: 3, o: 0.45 },
-    { x: 28, y: 58, s: 1.5, o: 0.5 },
-    { x: 82, y: 22, s: 2, o: 0.3 },
-    { x: 96, y: 54, s: 2.5, o: 0.42 },
-    { x: 52, y: 74, s: 2, o: 0.38 },
-    { x: 108, y: 34, s: 1.5, o: 0.28 },
-    { x: 74, y: 84, s: 2.5, o: 0.32 },
-    { x: 38, y: 40, s: 3.5, o: 0.25 },
+    { x: 18, y: 24, s: 2.5, o: 0.65 },
+    { x: 46, y: 12, s: 2, o: 0.42 },
+    { x: 64, y: 38, s: 3, o: 0.5 },
+    { x: 28, y: 58, s: 1.5, o: 0.55 },
+    { x: 82, y: 22, s: 2, o: 0.35 },
+    { x: 96, y: 54, s: 2.5, o: 0.48 },
+    { x: 52, y: 74, s: 2, o: 0.4 },
+    { x: 108, y: 34, s: 1.5, o: 0.32 },
+    { x: 74, y: 84, s: 2.5, o: 0.36 },
+    { x: 38, y: 40, s: 3.5, o: 0.3 },
   ];
 
   return (
@@ -64,7 +64,7 @@ function SpiceDustCluster({ angle }) {
       aria-hidden="true"
       className={`pointer-events-none absolute ${pos} w-32 h-28 hidden sm:block`}
     >
-      <div className="absolute inset-0 rounded-full bg-[#F6F1E9]/10 blur-2xl" />
+      <div className="absolute inset-0 rounded-full bg-[#D4AF37]/16 blur-2xl" />
       {dots.map((d, i) => (
         <span
           key={i}
@@ -75,7 +75,7 @@ function SpiceDustCluster({ angle }) {
             height: `${d.s}px`,
             opacity: d.o,
           }}
-          className="absolute rounded-full bg-[#E9DEC8]"
+          className="absolute rounded-full bg-[#F8E28E]"
         />
       ))}
     </div>
@@ -90,7 +90,7 @@ function AlternatingCourseRow({ dish, meta, onOpenFoodModal, onQuickAdd }) {
   });
 
   const isLeft = meta.side === 'left';
-  // Video 1 signature scroll-linked orbital glide + gentle counter-rotation
+  // Video 1 signature scroll-linked rotation + vertical counter-parallax
   const plateRotate = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
@@ -118,16 +118,16 @@ function AlternatingCourseRow({ dish, meta, onOpenFoodModal, onQuickAdd }) {
         >
           <SpiceDustCluster angle={meta.dustAngle} />
 
-          {/* Ambient contact shadow */}
+          {/* Ambient golden glow & floor shadow */}
           <div
             aria-hidden="true"
-            className="absolute -inset-6 rounded-full bg-black/55 blur-2xl pointer-events-none"
+            className="absolute -inset-6 rounded-full bg-gradient-to-tr from-[#D4AF37]/15 via-black/45 to-[#C4161C]/15 blur-2xl pointer-events-none"
           />
 
           <button
             type="button"
             onClick={() => onOpenFoodModal(dish)}
-            className="relative block w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-full p-2.5 bg-[#1C1917] ring-1 ring-[#F6F1E9]/14 shadow-[0_32px_70px_rgba(0,0,0,0.65)] overflow-hidden group cursor-pointer"
+            className="relative block w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] rounded-full p-2.5 bg-gradient-to-br from-[#F3C969]/35 via-[#1C1613] to-[#C4161C]/35 ring-1 ring-[#D4AF37]/40 shadow-[0_32px_70px_rgba(0,0,0,0.62)] overflow-hidden group cursor-pointer"
             aria-label={`Inspect ${dish.name}`}
           >
             <img
@@ -135,80 +135,71 @@ function AlternatingCourseRow({ dish, meta, onOpenFoodModal, onQuickAdd }) {
               alt={dish.name}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover rounded-full transition-transform duration-700 ease-out group-hover:scale-108"
+              className="w-full h-full object-cover rounded-full transition-transform duration-700 ease-out group-hover:scale-110"
             />
           </button>
+
+          {/* Price Pill tucked crisply outside the circle */}
+          <span className="absolute top-3 right-3 px-3.5 py-1.5 rounded-full bg-[#C4161C] text-white text-xs sm:text-sm font-extrabold shadow-xl ring-2 ring-[#F8E28E]/60">
+            ${dish.price.toFixed(2)}
+          </span>
         </motion.div>
       </div>
 
-      {/* Editorial Copy Column with Opposing Vertical Parallax */}
+      {/* Copy Column with Opposing Vertical Parallax (Previous Great Vibes + Playfair Design) */}
       <motion.div
         style={{ y: textY }}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 'some' }}
-        transition={{ duration: 0.72, ease: EASE_EDITORIAL }}
+        transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
         className={`md:col-span-6 text-center md:text-left ${
-          isLeft ? 'md:order-2 md:pl-4 lg:pl-8' : 'md:order-1 md:pr-4 lg:pr-8 md:text-right'
+          isLeft ? 'md:order-2 md:pl-4 lg:pl-8' : 'md:order-1 md:pr-4 lg:pr-8'
         }`}
       >
-        <div className="space-y-3 max-w-md mx-auto md:mx-0 inline-block text-left md:text-inherit">
-          <div
-            className={`inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.26em] text-[#D6B87A] ${
-              isLeft ? '' : 'md:flex-row-reverse'
-            }`}
-          >
-            <span className="w-6 h-px bg-[#B58E46]" aria-hidden="true" />
-            <span className="font-serif-display italic normal-case tracking-normal text-2xl sm:text-[1.7rem] text-[#D6B87A]">
-              {meta.label}
-            </span>
-          </div>
+        <div className="space-y-3 max-w-md mx-auto md:mx-0">
+          <span className="font-script text-3xl sm:text-4xl text-[#F8E28E] block leading-none">
+            {meta.label}
+          </span>
 
-          <h3 className="font-serif-display text-4xl sm:text-5xl lg:text-[3.2rem] font-normal text-[#F6F1E9] leading-[1.03] tracking-[-0.015em]">
+          <h3 className="font-serif-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-[1.08]">
             <button
               type="button"
               onClick={() => onOpenFoodModal(dish)}
-              className="hover:text-[#D6B87A] transition-colors cursor-pointer"
+              className="hover:text-[#F3C969] transition-colors cursor-pointer text-left"
             >
               {dish.name}
             </button>
           </h3>
 
-          <div
-            className={`flex flex-wrap items-center gap-3 pt-1 text-xs text-stone-400 justify-center md:justify-start ${
-              isLeft ? '' : 'md:justify-end'
-            }`}
-          >
+          <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs text-stone-300 justify-center md:justify-start">
             <DietaryDot isVeg={isVeg} />
-            <SpiceFlames level={dish.spiceDefault} showLabel />
-            <span>·</span>
-            <span className="font-serif-display text-xl text-[#F6F1E9] tabular-nums">
-              ${dish.price.toFixed(2)}
+            <SpiceFlames level={dish.spiceDefault} />
+            <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#F8E28E] font-semibold">
+              {dish.prepTime}
             </span>
           </div>
 
-          <p className="text-sm text-stone-300/80 leading-relaxed pt-1">
+          <p className="text-sm text-stone-300/90 leading-relaxed pt-1">
             {dish.description}
           </p>
 
-          <div
-            className={`pt-4 flex flex-wrap items-center gap-4 justify-center md:justify-start ${
-              isLeft ? '' : 'md:justify-end'
-            }`}
-          >
-            <button
+          <div className="pt-4 flex flex-wrap items-center gap-3 justify-center md:justify-start">
+            <motion.button
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
               type="button"
               onClick={() => onQuickAdd(dish)}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#8C1D22] hover:bg-[#A8242A] text-[#F6F1E9] border border-[#B58E46]/30 text-[11px] uppercase tracking-[0.2em] font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#DC2626] via-[#C4161C] to-[#991B1B] text-white text-xs font-bold shadow-[0_10px_26px_rgba(220,38,38,0.4)] cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5" /> Add to Bag
-            </button>
+              <Plus className="w-3.5 h-3.5" /> Add to Cart
+            </motion.button>
             <button
               type="button"
               onClick={() => onOpenFoodModal(dish)}
-              className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-stone-300 hover:text-[#D6B87A] border-b border-stone-600 hover:border-[#D6B87A] pb-0.5 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#1A1412] text-xs font-semibold border border-white/25 backdrop-blur-md transition-colors cursor-pointer"
             >
-              Customize <ArrowRight className="w-3 h-3" />
+              <Sliders className="w-3.5 h-3.5" /> Customize
             </button>
           </div>
         </div>
@@ -218,9 +209,8 @@ function AlternatingCourseRow({ dish, meta, onOpenFoodModal, onQuickAdd }) {
 }
 
 /**
- * Video 1-inspired dark editorial scrolling showcase:
- * overhead plated dishes alternating left/right with scroll-linked rotation,
- * counter-parallax copy, and subtle spice dust accents.
+ * Video 1-inspired scrolling showcase styled in The Curry Culture's
+ * original warm crimson, gold, Playfair Display & Great Vibes luxury design.
  */
 export default function ScrollMenuRiver({
   menuItems,
@@ -234,50 +224,40 @@ export default function ScrollMenuRiver({
   }).filter(Boolean);
 
   return (
-    <section className="relative bg-[#131110] text-[#F6F1E9] py-20 sm:py-28 overflow-x-clip">
-      {/* Subtle diagonal atmospheric wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 60% 40% at 20% 25%, rgba(181,142,70,0.06), transparent 65%), radial-gradient(ellipse 55% 38% at 85% 75%, rgba(140,29,34,0.08), transparent 65%)',
-        }}
-      />
+    <section className="relative bg-dark-luxury text-white py-18 sm:py-24 overflow-x-clip border-y border-[#D4AF37]/25">
+      <div className="h-[2px] w-full gold-shimmer absolute top-0 inset-x-0" />
 
-      <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Centered Header Row inspired by "Discover Our Menu" */}
+      <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.72, ease: EASE_EDITORIAL }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end pb-10 mb-6 border-b border-[#F6F1E9]/10"
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end pb-8 mb-4 border-b border-white/12"
         >
           <div className="md:col-span-6">
-            <span className="font-serif-display italic text-2xl sm:text-3xl text-[#D6B87A] block mb-1">
+            <span className="font-script text-3xl sm:text-4xl text-[#F8E28E] block leading-none mb-1">
               Discover
             </span>
-            <h2 className="font-serif-display text-4xl sm:text-5xl lg:text-[3.6rem] font-normal leading-none tracking-[-0.015em]">
-              Our <span className="italic">Menu</span>
+            <h2 className="font-serif-display text-4xl sm:text-5xl font-bold leading-tight">
+              Chef’s <span className="italic text-[#EF3B2D]">Signature</span> Courses
             </h2>
           </div>
-          <div className="md:col-span-6 md:pl-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <p className="text-sm text-stone-400 leading-relaxed max-w-sm">
-              Scroll to explore four courses gliding straight from our clay oven and copper handis — each crafted to your exact heat preference.
+          <div className="md:col-span-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <p className="text-sm text-stone-300 leading-relaxed max-w-sm">
+              Scroll through four guest favorites gliding straight from our clay oven and copper handis — customized to your exact spice level.
             </p>
             <button
               type="button"
               onClick={onExploreAll}
-              className="shrink-0 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#D6B87A] hover:text-[#F6F1E9] border-b border-[#D6B87A]/40 pb-1 transition-colors cursor-pointer self-start sm:self-end"
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-[#C4161C] text-[#F8E28E] hover:text-white border border-[#D4AF37]/40 text-xs font-bold transition-all cursor-pointer self-start sm:self-end"
             >
               Full Menu <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </motion.div>
 
-        {/* Alternating Scroll-Parallax Plates */}
-        <div className="divide-y divide-[#F6F1E9]/8">
+        <div className="divide-y divide-white/10">
           {courses.map(({ meta, dish }) => (
             <AlternatingCourseRow
               key={dish.id}
@@ -289,6 +269,7 @@ export default function ScrollMenuRiver({
           ))}
         </div>
       </div>
+      <div className="h-[2px] w-full gold-shimmer absolute bottom-0 inset-x-0" />
     </section>
   );
 }

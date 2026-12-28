@@ -55,12 +55,12 @@ export const RESTAURANT_INFO = {
 };
 
 export const MENU_CATEGORIES = [
-  { id: 'all', name: 'All Dishes', shortName: 'All', image: '/images/biryani-card.jpg' },
+  { id: 'all', name: 'All Dishes', shortName: 'All', image: '/images/hero-biryani-full.jpg' },
   { id: 'starters', name: 'Starters', shortName: 'Starters', image: '/images/samosas.jpg' },
   { id: 'tandoor', name: 'Tandoor & Kebabs', shortName: 'Tandoor', image: '/images/tandoori-chicken.jpg' },
   { id: 'vegetarian', name: 'Vegetarian Specialties', shortName: 'Vegetarian', image: '/images/palak-paneer.jpg' },
   { id: 'curries', name: 'Curries', shortName: 'Curries', image: '/images/butter-chicken.jpg' },
-  { id: 'biryani', name: 'Biryani', shortName: 'Biryani', image: '/images/biryani-card.jpg' },
+  { id: 'biryani', name: 'Biryani', shortName: 'Biryani', image: '/images/hero-biryani-full.jpg' },
   { id: 'breads', name: 'Breads', shortName: 'Breads', image: '/images/garlic-naan.jpg' },
   { id: 'rice', name: 'Rice Specialties', shortName: 'Rice', image: '/images/rice-specialties.jpg' },
   { id: 'desserts', name: 'Desserts', shortName: 'Desserts', image: '/images/gulab-jamun.jpg' },
@@ -245,7 +245,7 @@ export const INITIAL_MENU_ITEMS = [
     prepTime: '22 mins',
     spiceDefault: 'Mild',
     description: 'Delicate tender chicken braised in a silky cashew-almond saffron emulsion scented with green cardamom and rosewater.',
-    image: '/images/butter-chicken.jpg',
+    image: '/images/chicken-korma.jpg',
     dietary: ['Non-Veg', 'Gluten-Free'],
     signature: false,
     active: true,
@@ -630,7 +630,7 @@ export const REVIEWS = [
     date: '3 weeks ago',
     dish: 'Lasooni Gobi & Mango Lassi',
     comment:
-      'Such a refreshing gem along Coastal Highway! Crispy Lasooni Gobi blew us away, the Chana Palak was vibrant and fresh, and the Alphonso Mango Lassi was practically dessert in a glass.',
+      'Such a refreshing gem along Coastal Highway! Crispy Lasooni Gobi blew us away, the Chana Masala was vibrant and fresh, and the Alphonso Mango Lassi was practically dessert in a glass.',
   },
   {
     id: 4,
@@ -678,7 +678,7 @@ export const INITIAL_CUSTOMERS = [
 ];
 
 export const INITIAL_CATERING = [
-  { id: 'CAT-101', title: 'Corporate Lunch — Coastal Tech', date: 'Nov 10, 2026', guests: 50, total: 1250, status: 'Confirmed', image: '/images/catering-buffet.jpg' },
+  { id: 'CAT-101', title: 'Corporate Lunch — Coastal Tech', date: 'Nov 10, 2026', guests: 50, total: 1250, status: 'Confirmed', image: '/images/hero-catering-full.jpg' },
   { id: 'CAT-102', title: 'Birthday Celebration — Sharma Family', date: 'Nov 14, 2026', guests: 30, total: 750, status: 'Upcoming', image: '/images/biryani-card.jpg' },
   { id: 'CAT-103', title: 'Diwali Gala — Bayview Group', date: 'Nov 20, 2026', guests: 100, total: 2400, status: 'Confirmed', image: '/images/tandoori-chicken.jpg' },
   { id: 'CAT-104', title: 'Family Gathering — Reddy Family', date: 'Nov 26, 2026', guests: 40, total: 980, status: 'Upcoming', image: '/images/butter-chicken.jpg' },
@@ -692,10 +692,10 @@ export const STAFF_MEMBERS = [
 ];
 
 export const GALLERY_ITEMS = [
-  { id: 1, title: 'Saffron Chicken Biryani', category: 'Signature Dishes', image: '/images/hero-biryani.jpg', span: 'md:col-span-2 md:row-span-2' },
-  { id: 2, title: 'Sizzling Tandoori Chicken', category: 'Tandoor', image: '/images/tandoori-chicken.jpg', span: '' },
+  { id: 1, title: 'Saffron Chicken Biryani', category: 'Signature Dishes', image: '/images/hero-biryani-full.jpg', span: 'md:col-span-2 md:row-span-2' },
+  { id: 2, title: 'Lamb Seekh Kebab', category: 'Tandoor', image: '/images/lamb-seekh-kebab.jpg', span: '' },
   { id: 3, title: 'Char-Grilled Paneer Tikka', category: 'Tandoor', image: '/images/paneer-tikka.jpg', span: '' },
-  { id: 4, title: 'Royal Catering Presentation', category: 'Ambiance', image: '/images/catering-buffet.jpg', span: 'md:col-span-2' },
+  { id: 4, title: 'Royal Catering Presentation', category: 'Ambiance', image: '/images/hero-catering-full.jpg', span: 'md:col-span-2' },
   { id: 5, title: 'Velvety Butter Chicken', category: 'Signature Dishes', image: '/images/butter-chicken.jpg', span: '' },
   { id: 6, title: 'Crispy Vegetable Samosas', category: 'Starters', image: '/images/samosas.jpg', span: '' },
   { id: 7, title: 'Blistered Garlic Chili Naan', category: 'Tandoor', image: '/images/garlic-naan.jpg', span: '' },

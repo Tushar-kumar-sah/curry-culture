@@ -13,7 +13,7 @@ export default function CurryBotPage({
 
   const capabilities = [
     { icon: Flame, title: 'Spice Matching', desc: 'Ask for Mild, Medium, Spicy, or authentic Indian Hot curries & biryanis.' },
-    { icon: Leaf, title: 'Vegetarian & Vegan', desc: 'Discover Palak Paneer, Chana Palak, Baingan Bharta & samosa pairings.' },
+    { icon: Leaf, title: 'Vegetarian & Vegan', desc: 'Discover Palak Paneer, Chana Masala, Baingan Bharta & samosa pairings.' },
     { icon: Tag, title: 'Active Promo Codes', desc: 'Instantly retrieve BIRYANI10, WEEKEND15 & WELCOME5 checkout codes.' },
     { icon: Clock, title: 'Hours & Closures', desc: 'Always remembers Mon/Tue & Thu–Sun 12–8:45 PM, Closed Wednesdays.' },
     { icon: MapPin, title: 'Live Order Tracking', desc: 'Jump straight from chat into your live Ocean City Coastal Hwy tracker.' },

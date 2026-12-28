@@ -44,19 +44,15 @@ export default function GalleryPage() {
           ))}
         </div>
 
-        <motion.div
-          layout
+        <div
           className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 auto-rows-[190px] sm:auto-rows-[230px]"
         >
-          <AnimatePresence mode="popLayout">
             {filteredGallery.map((item) => (
               <motion.button
-                layout
                 key={item.id}
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={{ opacity: 0.85, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.28 }}
                 onClick={() => setLightboxImg(item)}
                 className={`group relative rounded-[24px] overflow-hidden bg-stone-200 shadow-[0_10px_28px_rgba(26,20,18,0.1)] cursor-pointer text-left ${item.span}`}
               >
@@ -77,8 +73,7 @@ export default function GalleryPage() {
                 </div>
               </motion.button>
             ))}
-          </AnimatePresence>
-        </motion.div>
+        </div>
       </section>
 
       {/* Lightbox */}
