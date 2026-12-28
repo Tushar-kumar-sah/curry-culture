@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Plus, Check, X } from 'lucide-react';
 import { MENU_CATEGORIES } from '../data/restaurantData';
-import { FullPageHero } from '../components/ui/HeroVideo';
+import OrbitalMenuShowcase from '../components/OrbitalMenuShowcase';
 import {
   SpiceFlames,
   DietaryDot,
@@ -69,26 +69,28 @@ export default function MenuPage({
 
   return (
     <div className="bg-[#F6F1E9] min-h-screen">
-      {/* 1. Editorial Page Hero */}
-      <FullPageHero
-        videoSrc="/videos/hero-menu.mp4"
-        poster="/images/hero-butter-full.jpg"
-        pageLabel="Menu"
-        eyebrow="Ocean City Kitchen · Prepared Fresh"
-        titlePrefix="Seasonal"
-        titleHighlight="Menu"
-        subtitle="From 700°F clay-oven plates to slow-simmered coastal curries and saffron biryanis — customize your heat and order directly from our kitchen."
-      >
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-[#D6B87A]">
-          <span className="text-stone-400">Codes:</span>
+      {/* 1. Video 2 Interactive Orbital Arc Menu Switcher */}
+      <OrbitalMenuShowcase
+        menuItems={menuItems}
+        onOpenFoodModal={onOpenFoodModal}
+        onQuickAdd={onQuickAdd}
+        compact
+      />
+
+      {/* Quiet Promo Codes Strip */}
+      <div className="bg-[#120D0A] text-[#D6B87A] py-3 border-b border-[#F6F1E9]/10">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] sm:text-[11px] uppercase tracking-[0.24em]">
+          <span className="text-stone-400">Active Codes</span>
           {promos.slice(0, 3).map((p, idx) => (
-            <span key={p.code} className="inline-flex items-center gap-4">
-              <span className="border-b border-[#B58E46]/50 pb-0.5">{p.code}</span>
-              {idx < 2 && <span className="text-stone-500">·</span>}
+            <span key={p.code} className="inline-flex items-center gap-5">
+              <span>
+                <strong className="text-[#F6F1E9] font-semibold">{p.code}</strong>
+              </span>
+              {idx < 2 && <span className="text-stone-600">·</span>}
             </span>
           ))}
         </div>
-      </FullPageHero>
+      </div>
 
       {/* 2. Sticky Hairline Category Navigation */}
       <div className="sticky top-[56px] sm:top-[60px] z-30 bg-[#F6F1E9]/95 backdrop-blur-md border-b border-[#18120F]/14">

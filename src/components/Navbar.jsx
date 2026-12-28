@@ -68,12 +68,14 @@ export default function Navbar({
     { id: 'contact', label: 'Contact', to: '/contact' },
   ];
 
+  const solidHeader = scrolled || location.pathname === '/menu';
+
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
-          scrolled
-            ? 'bg-[#120D0A]/94 backdrop-blur-md border-b border-[#F6F1E9]/10 py-3'
+          solidHeader
+            ? 'bg-[#120D0A]/96 backdrop-blur-md border-b border-[#F6F1E9]/10 py-3'
             : 'bg-gradient-to-b from-[#120D0A]/78 via-[#120D0A]/30 to-transparent border-b border-transparent py-4 sm:py-5'
         }`}
       >
