@@ -291,12 +291,6 @@ export default function Navbar({
                   {item.label}
                 </NavLink>
               ))}
-              <Link
-                to="/apps"
-                className="block w-full text-left py-2.5 px-3 rounded-xl text-[15px] font-medium text-stone-100 hover:bg-white/10"
-              >
-                Mobile Apps & Ecosystem
-              </Link>
               <div className="pt-3 mt-2 border-t border-white/10 grid grid-cols-2 gap-2">
                 <button
                   onClick={() => {

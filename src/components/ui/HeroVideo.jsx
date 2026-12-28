@@ -13,7 +13,6 @@ const DEFAULT_SLIDES = [
 const SLIDE_DECKS = {
   '/videos/hero-menu.mp4': ['/images/butter-chicken.jpg', '/images/hero-biryani.jpg', '/images/catering-buffet.jpg'],
   '/videos/hero-catering.mp4': ['/images/catering-buffet.jpg', '/images/butter-chicken.jpg', '/images/hero-biryani.jpg'],
-  '/videos/hero-ecosystem.mp4': ['/images/butter-chicken.jpg', '/images/hero-biryani.jpg', '/images/catering-buffet.jpg'],
   '/videos/hero-about.mp4': ['/images/catering-buffet.jpg', '/images/hero-biryani.jpg', '/images/butter-chicken.jpg'],
   '/videos/hero-gallery.mp4': ['/images/hero-biryani.jpg', '/images/butter-chicken.jpg', '/images/catering-buffet.jpg'],
   '/videos/hero-contact.mp4': ['/images/catering-buffet.jpg', '/images/hero-biryani.jpg', '/images/butter-chicken.jpg'],
@@ -87,7 +86,7 @@ export function BackgroundVideo({
 
 /**
  * Full-bleed page hero header with smooth auto-advancing image slider
- * used at the top of every dedicated route page (/menu, /catering, /apps, /about, /gallery, /contact).
+ * used at the top of every dedicated route page (/menu, /catering, /about, /gallery, /contact).
  */
 export function FullPageHero({
   videoSrc,

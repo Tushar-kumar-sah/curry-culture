@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Utensils,
   Bot,
-  Smartphone,
   Camera,
   MapPin,
   Heart,
@@ -133,14 +132,6 @@ export default function HomePage({
       icon: Bot,
       image: '/images/currybot-mascot.jpg',
       badge: 'AI Assistant',
-    },
-    {
-      to: '/apps',
-      title: 'Apps & Admin Demo',
-      desc: 'Preview our iOS & Android ordering apps plus the live restaurant Admin Dashboard.',
-      icon: Smartphone,
-      image: '/images/biryani-card.jpg',
-      badge: 'Digital Suite',
     },
     {
       to: '/about',
@@ -324,7 +315,7 @@ export default function HomePage({
             subtitle="Step inside each dedicated page of The Curry Culture’s complete digital platform."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {pageCards.map((card, idx) => {
               const Icon = card.icon;
               return (

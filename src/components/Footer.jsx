@@ -67,7 +67,6 @@ export default function Footer({ onOpenAdmin, onOpenReserve }) {
               <li><Link to="/menu" className="hover:text-white transition-colors">Order Menu</Link></li>
               <li><Link to="/catering" className="hover:text-white transition-colors">Catering & Events</Link></li>
               <li><Link to="/currybot" className="hover:text-white transition-colors">CurryBot AI</Link></li>
-              <li><Link to="/apps" className="hover:text-white transition-colors">Mobile Apps</Link></li>
               <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>

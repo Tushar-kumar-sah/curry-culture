@@ -27,7 +27,6 @@ import HomePage from './pages/HomePage';
 import MenuPage from './pages/MenuPage';
 import CateringPage from './pages/CateringPage';
 import CurryBotPage from './pages/CurryBotPage';
-import EcosystemPage from './pages/EcosystemPage';
 import AboutPage from './pages/AboutPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
@@ -264,17 +263,6 @@ function AppShell() {
                     latestOrder={orders[0]}
                     onQuickAdd={quickAdd}
                     onOpenTracking={() => setTrackingOpen(true)}
-                  />
-                }
-              />
-              <Route
-                path="/apps"
-                element={
-                  <EcosystemPage
-                    menuItems={menuItems}
-                    latestOrder={orders[0]}
-                    onOpenAdmin={() => navigate('/admin')}
-                    onQuickAdd={quickAdd}
                   />
                 }
               />

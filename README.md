@@ -17,7 +17,6 @@ A responsive, multi-page restaurant website and interactive digital ecosystem de
 | `/menu` | Interactive menu with category tabs (`?category=...`), dietary filters, search, spice customization, add-ons & instant `Added ✓` feedback |
 | `/catering` | Catering packages, interactive guest-count quote estimator & inquiry form |
 | `/currybot` | Interactive **CurryBot** AI ordering assistant with one-tap cart adds, hours/Wednesday closure lookup & promo codes |
-| `/apps` | Interactive iOS & Android mobile app preview + Selflane POS integration status |
 | `/about` | Restaurant story, animated counters & full guest rating breakdown |
 | `/gallery` | Filterable masonry photo gallery with lightbox |
 | `/contact` | Address, hours, phone, Coastal Hwy map card, table reservations & contact form |
