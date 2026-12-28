@@ -1,14 +1,19 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Plus, Check, X } from 'lucide-react';
-import { MENU_CATEGORIES } from '../data/restaurantData';
-import OrbitalMenuShowcase from '../components/OrbitalMenuShowcase';
 import {
-  SpiceFlames,
-  DietaryDot,
-  EASE_EDITORIAL,
-} from '../components/ui/MotionPrimitives';
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+  Star,
+  Clock,
+  Plus,
+  Check,
+  Tag,
+} from 'lucide-react';
+import { MENU_CATEGORIES } from '../data/restaurantData';
+import { FullPageHero } from '../components/ui/HeroVideo';
+import { SpiceFlames, DietaryDot } from '../components/ui/MotionPrimitives';
 
 export default function MenuPage({
   menuItems,
@@ -64,106 +69,57 @@ export default function MenuPage({
     });
   }, [menuItems, selectedCategory, dietFilter, searchQuery]);
 
-  const activeCategoryName =
-    MENU_CATEGORIES.find((c) => c.id === selectedCategory)?.name || 'All Dishes';
-
   return (
-    <div className="bg-[#F6F1E9] min-h-screen">
-      {/* 1. Video 2 Interactive Orbital Arc Menu Switcher */}
-      <OrbitalMenuShowcase
-        menuItems={menuItems}
-        onOpenFoodModal={onOpenFoodModal}
-        onQuickAdd={onQuickAdd}
-        compact
-      />
-
-      {/* Quiet Promo Codes Strip */}
-      <div className="bg-[#120D0A] text-[#D6B87A] py-3 border-b border-[#F6F1E9]/10">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] sm:text-[11px] uppercase tracking-[0.24em]">
-          <span className="text-stone-400">Active Codes</span>
-          {promos.slice(0, 3).map((p, idx) => (
-            <span key={p.code} className="inline-flex items-center gap-5">
-              <span>
-                <strong className="text-[#F6F1E9] font-semibold">{p.code}</strong>
-              </span>
-              {idx < 2 && <span className="text-stone-600">·</span>}
+    <div className="bg-[#FDFBF7] min-h-screen">
+      {/* 1. HD Slider Page Hero */}
+      <FullPageHero
+        videoSrc="/videos/hero-menu.mp4"
+        poster="/images/butter-chicken.jpg"
+        pageLabel="Menu"
+        eyebrow="Ocean City Kitchen • Fresh Daily"
+        titlePrefix="Explore Our"
+        titleHighlight="Menu"
+        subtitle="From smoky clay-oven tandoor skewers to slow-simmered coastal curries and saffron biryanis — customize your exact spice level and add to cart in one tap."
+      >
+        <div className="flex flex-wrap gap-2">
+          {promos.slice(0, 3).map((p) => (
+            <span
+              key={p.code}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-[#F3C969]/40 text-xs font-semibold text-[#F8E28E]"
+            >
+              <Tag className="w-3 h-3" /> {p.code}
             </span>
           ))}
         </div>
-      </div>
+      </FullPageHero>
 
-      {/* 2. Sticky Hairline Category Navigation */}
-      <div className="sticky top-[56px] sm:top-[60px] z-30 bg-[#F6F1E9]/95 backdrop-blur-md border-b border-[#18120F]/14">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar">
-            {MENU_CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => handleCategoryChange(cat.id)}
-                  className={`relative shrink-0 py-4 text-[11px] sm:text-[12px] uppercase tracking-[0.2em] font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                    active ? 'text-[#8C1D22]' : 'text-[#5A4E44] hover:text-[#18120F]'
-                  }`}
-                >
-                  <span>{cat.shortName}</span>
-                  {active && (
-                    <motion.span
-                      layoutId="activeMenuUnderline"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#8C1D22]"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          <span className="hidden md:inline-block text-[11px] uppercase tracking-[0.2em] text-[#75685D] shrink-0 tabular-nums">
-            {filteredItems.length} {filteredItems.length === 1 ? 'Dish' : 'Dishes'}
-          </span>
-        </div>
-      </div>
-
-      {/* 3. Filter Row + Open-Canvas Editorial Dish Grid */}
-      <section className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
-        {/* Minimal Search & Dietary Row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b border-[#18120F]/14">
-          <div className="relative flex-1 max-w-md flex items-center border-b border-[#18120F]/25 focus-within:border-[#8C1D22] transition-colors">
-            <Search className="w-4 h-4 text-[#75685D] shrink-0" strokeWidth={1.6} />
+      {/* 2. Full Filterable Menu Grid */}
+      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+        {/* Search + Dietary Filter Row */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-6">
+          <div className="relative flex-1 max-w-md">
+            <Search className="w-4 h-4 text-[#7D6E62] absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search biryani, tikka, momo, naan..."
-              aria-label="Search menu dishes"
-              className="w-full px-3 py-2.5 bg-transparent text-sm text-[#18120F] placeholder-[#8A7C70] focus:outline-none"
+              className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#E2D6C5] text-sm text-[#1A1412] placeholder-[#8A7B6E] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#C4161C]/30 focus:border-[#C4161C]"
             />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="p-1 text-[#75685D] hover:text-[#18120F] cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
           </div>
 
-          <div className="flex items-center gap-5 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <SlidersHorizontal className="w-4 h-4 text-[#7D6E62] shrink-0 mr-1" />
             {['All', 'Vegetarian', 'Vegan', 'Gluten-Free', "Chef's Special"].map((tag) => {
               const active = dietFilter === tag;
               return (
                 <button
                   key={tag}
-                  type="button"
                   onClick={() => setDietFilter(tag)}
-                  className={`shrink-0 text-[11px] uppercase tracking-[0.2em] pb-1 border-b transition-colors cursor-pointer ${
+                  className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                     active
-                      ? 'text-[#8C1D22] border-[#8C1D22] font-semibold'
-                      : 'text-[#6A5C52] border-transparent hover:text-[#18120F]'
+                      ? 'bg-[#16100D] text-[#E8C96A] border-[#16100D] shadow'
+                      : 'bg-white text-[#4E4239] border-[#E4D8C7] hover:border-[#C4161C] hover:text-[#C4161C]'
                   }`}
                 >
                   {tag}
@@ -173,114 +129,140 @@ export default function MenuPage({
           </div>
         </div>
 
-        {/* Section Chapter Header */}
-        <div className="mb-10 flex items-baseline justify-between gap-4">
-          <h2 className="font-serif-display text-3xl sm:text-4xl font-normal text-[#18120F]">
-            {activeCategoryName}
-          </h2>
-          <span className="md:hidden text-xs text-[#75685D] tabular-nums">
-            {filteredItems.length} {filteredItems.length === 1 ? 'dish' : 'dishes'}
-          </span>
+        {/* Animated Category Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8">
+          {MENU_CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => handleCategoryChange(cat.id)}
+                className={`relative shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  active ? 'text-white' : 'text-[#3A2F28] hover:text-[#C4161C] bg-white border border-[#E7DAC8]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="activeMenuPageTab"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9E1116] shadow-[0_8px_20px_rgba(196,22,28,0.28)]"
+                  />
+                )}
+                <span className="relative z-10">{cat.name}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Editorial 3-Column Open-Canvas Menu Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-9 gap-y-14"
-        >
+        {/* Floating Circular-Accent Dish Grid with Staggered Scroll Entrance */}
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
           <AnimatePresence mode="popLayout">
             {filteredItems.map((dish, idx) => {
               const isVeg = dish.dietary.includes('Vegetarian');
               const isSoldOut = !dish.active;
-              const added = justAddedId === dish.id;
               return (
-                <motion.article
+                <motion.div
                   layout
                   key={dish.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  exit={{ opacity: 0, scale: 0.94, filter: 'blur(4px)' }}
                   transition={{
-                    duration: 0.44,
-                    delay: Math.min((idx % 6) * 0.04, 0.2),
-                    ease: EASE_EDITORIAL,
+                    duration: 0.48,
+                    delay: (idx % 4) * 0.055,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
+                  whileHover={isSoldOut ? undefined : { y: -8 }}
                   onClick={() => !isSoldOut && onOpenFoodModal(dish)}
-                  className={`group flex flex-col ${
-                    isSoldOut ? 'opacity-55 grayscale cursor-not-allowed' : 'cursor-pointer'
+                  className={`relative group bg-white rounded-[28px] overflow-hidden border border-[#ECE2D4] shadow-[0_10px_30px_rgba(26,20,18,0.06)] p-4 flex flex-col transition-shadow ${
+                    isSoldOut
+                      ? 'opacity-60 grayscale cursor-not-allowed'
+                      : 'hover:shadow-[0_22px_48px_rgba(26,20,18,0.14)] cursor-pointer'
                   }`}
                 >
-                  {/* Crisp Borderless Aspect 4:3 Photography */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E8E0D2]">
-                    <img
-                      src={dish.image}
-                      alt={dish.name}
-                      loading={idx < 9 ? 'eager' : 'lazy'}
-                      decoding="auto"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-[#120D0A]/0 group-hover:bg-[#120D0A]/14 transition-colors duration-500" />
-                    {dish.dietary.includes("Chef's Special") && !isSoldOut && (
-                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#120D0A]/80 backdrop-blur-sm text-[#D6B87A] text-[10px] uppercase tracking-[0.2em]">
-                        Chef’s Selection
-                      </span>
-                    )}
-                    {isSoldOut && (
-                      <div className="absolute inset-0 bg-[#120D0A]/60 flex items-center justify-center">
-                        <span className="px-4 py-1.5 bg-[#F6F1E9] text-[#18120F] text-[10px] uppercase tracking-[0.24em] font-semibold">
-                          Sold Out
-                        </span>
-                      </div>
-                    )}
-                  </div>
+                  {/* Diagonal light sheen sweep on hover */}
+                  {!isSoldOut && (
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/45 to-transparent -skew-x-12 z-10" />
+                  )}
 
-                  {/* Editorial Ledger Body */}
-                  <div className="pt-5 pb-4 border-b border-[#18120F]/14 flex flex-col flex-1">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <DietaryDot isVeg={isVeg} />
-                        <h3 className="font-serif-display text-2xl font-medium text-[#18120F] group-hover:text-[#8C1D22] transition-colors truncate">
-                          {dish.name}
-                        </h3>
-                      </div>
-                      <span className="font-serif-display text-xl text-[#18120F] tabular-nums shrink-0">
-                        ${dish.price.toFixed(2)}
-                      </span>
+                  {/* Crisp Elevated Dish Image (smooth zoom, zero spin) */}
+                  <div className="relative flex justify-center pt-1 pb-3">
+                    <div className="relative w-44 h-44 rounded-full p-2 bg-gradient-to-br from-[#FBF6EC] to-[#EFE5D5] shadow-[0_14px_30px_rgba(26,20,18,0.13)] ring-1 ring-[#E7DAC6] group-hover:ring-[#D4AF37] overflow-hidden transition-all duration-300">
+                      <img
+                        src={dish.image}
+                        alt={dish.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover rounded-full group-hover:scale-112 transition-transform duration-700 ease-out"
+                      />
+                      {isSoldOut && (
+                        <div className="absolute inset-0 rounded-full bg-black/55 flex items-center justify-center">
+                          <span className="px-3 py-1 rounded-full bg-white text-[#1A1412] text-[10px] font-bold uppercase">
+                            Unavailable
+                          </span>
+                        </div>
+                      )}
                     </div>
 
-                    <p className="mt-2.5 text-[13px] text-[#5A4E44] leading-relaxed line-clamp-2 flex-1">
+                    {dish.dietary.includes("Chef's Special") && (
+                      <span className="absolute top-1 left-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#16100D]/90 text-[#E8C96A] text-[10px] font-bold uppercase tracking-wider shadow">
+                        <Sparkles className="w-3 h-3" /> Chef’s
+                      </span>
+                    )}
+
+                    <span className="absolute top-1 right-1 px-2.5 py-1 rounded-full bg-white text-[11px] font-bold text-[#1A1412] shadow border border-[#ECE2D4] inline-flex items-center gap-1">
+                      <Star className="w-3 h-3 fill-[#D4AF37] text-[#D4AF37]" />
+                      {dish.rating.toFixed(1)}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col flex-1 text-center pt-1">
+                    <div className="flex items-center justify-center gap-2">
+                      <DietaryDot isVeg={isVeg} />
+                      <h3 className="font-serif-display text-lg font-bold text-[#1A1412] truncate group-hover:text-[#C4161C] transition-colors">
+                        {dish.name}
+                      </h3>
+                    </div>
+
+                    <p className="mt-2 text-xs text-[#665B53] leading-relaxed line-clamp-2 flex-1">
                       {dish.description}
                     </p>
 
-                    <div className="mt-5 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] text-[#75685D]">
-                        <SpiceFlames level={dish.spiceDefault} showLabel />
-                        <span>·</span>
-                        <span className="tabular-nums">{dish.prepTime}</span>
-                      </div>
+                    <div className="mt-3 flex items-center justify-center gap-2.5 text-[11px] text-[#7A6B5F] font-medium">
+                      <SpiceFlames level={dish.spiceDefault} />
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> {dish.prepTime}
+                      </span>
+                    </div>
 
-                      <button
-                        type="button"
+                    <div className="mt-4 pt-3 border-t border-[#F2E9DD] flex items-center justify-between gap-2">
+                      <span className="font-extrabold text-base text-[#C4161C]">
+                        ${dish.price.toFixed(2)}
+                      </span>
+
+                      <motion.button
+                        whileHover={isSoldOut ? undefined : { scale: 1.05 }}
+                        whileTap={isSoldOut ? undefined : { scale: 0.92 }}
                         disabled={isSoldOut}
                         onClick={(e) => {
                           e.stopPropagation();
                           handleQuickAddFeedback(dish);
                         }}
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-[0.18em] font-medium transition-colors min-w-[82px] justify-center ${
+                        className={`inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-bold transition-all min-w-[78px] justify-center ${
                           isSoldOut
-                            ? 'bg-[#DDD5C8] text-[#75685D] cursor-not-allowed'
-                            : added
-                            ? 'bg-[#3E6B24] text-[#F6F1E9] cursor-pointer'
-                            : 'bg-[#18120F] hover:bg-[#8C1D22] text-[#F6F1E9] cursor-pointer'
+                            ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                            : justAddedId === dish.id
+                            ? 'bg-[#4D8C22] text-white cursor-pointer shadow-md'
+                            : 'bg-[#16100D] hover:bg-[#C4161C] text-white cursor-pointer shadow-sm'
                         }`}
                       >
                         <AnimatePresence mode="wait" initial={false}>
-                          {added ? (
+                          {justAddedId === dish.id ? (
                             <motion.span
                               key="added"
-                              initial={{ opacity: 0, y: 4 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -4 }}
+                              initial={{ scale: 0.7, opacity: 0 }}
+                              animate={{ scale: 1, opacity: 1 }}
+                              exit={{ scale: 0.7, opacity: 0 }}
                               className="inline-flex items-center gap-1"
                             >
                               <Check className="w-3.5 h-3.5" /> Added
@@ -288,42 +270,38 @@ export default function MenuPage({
                           ) : (
                             <motion.span
                               key="add"
-                              initial={{ opacity: 0, y: 4 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -4 }}
+                              initial={{ scale: 0.85, opacity: 0 }}
+                              animate={{ scale: 1, opacity: 1 }}
+                              exit={{ scale: 0.85, opacity: 0 }}
                               className="inline-flex items-center gap-1"
                             >
                               <Plus className="w-3.5 h-3.5" /> Add
                             </motion.span>
                           )}
                         </AnimatePresence>
-                      </button>
+                      </motion.button>
                     </div>
                   </div>
-                </motion.article>
+                </motion.div>
               );
             })}
           </AnimatePresence>
         </motion.div>
 
         {filteredItems.length === 0 && (
-          <div className="text-center py-24 border-y border-[#18120F]/14">
-            <p className="font-serif-display text-3xl text-[#18120F]">
-              No dishes match your selection
-            </p>
-            <p className="mt-2 text-sm text-[#6A5C52]">
-              Try clearing your search or choosing another dietary filter.
+          <div className="text-center py-16 bg-white rounded-3xl border border-[#ECE2D4]">
+            <p className="font-serif-display text-xl text-[#1A1412] font-semibold">
+              No dishes match that filter
             </p>
             <button
-              type="button"
               onClick={() => {
                 handleCategoryChange('all');
                 setDietFilter('All');
                 setSearchQuery('');
               }}
-              className="mt-6 px-6 py-3 bg-[#8C1D22] hover:bg-[#A8242A] text-[#F6F1E9] text-[11px] uppercase tracking-[0.2em] font-medium cursor-pointer transition-colors"
+              className="mt-4 px-5 py-2.5 rounded-full bg-[#C4161C] text-white text-sm font-semibold cursor-pointer"
             >
-              Reset Filters
+              Reset Menu Filters
             </button>
           </div>
         )}

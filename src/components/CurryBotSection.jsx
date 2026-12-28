@@ -198,7 +198,7 @@ export default function CurryBotSection({
       className="relative overflow-hidden pt-28 sm:pt-32 pb-16 sm:pb-22 bg-dark-luxury text-white"
     >
       {/* Subtle warm ambient glows matching Image 1 */}
-      <div className="pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#B58E46]/15 blur-[110px]" />
+      <div className="pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#D4AF37]/15 blur-[110px]" />
       <div className="pointer-events-none absolute bottom-0 right-10 w-[420px] h-[420px] rounded-full bg-[#DC2626]/18 blur-[120px]" />
 
       <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -211,7 +211,7 @@ export default function CurryBotSection({
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 relative"
           >
-            <div className="relative h-[380px] sm:h-[480px] lg:h-[520px] rounded-[32px] overflow-hidden border border-[#B58E46]/30 shadow-[0_24px_70px_rgba(0,0,0,0.55)] bg-[#1A120E]">
+            <div className="relative h-[380px] sm:h-[480px] lg:h-[520px] rounded-[32px] overflow-hidden border border-[#D4AF37]/30 shadow-[0_24px_70px_rgba(0,0,0,0.55)] bg-[#1A120E]">
               <motion.img
                 src="/images/currybot-mascot.jpg"
                 alt="CurryBot AI Ordering Assistant for The Curry Culture"
@@ -232,7 +232,7 @@ export default function CurryBotSection({
               </motion.div>
 
               {/* Floating live AI badge */}
-              <div className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16100D]/80 backdrop-blur-md border border-[#B58E46]/40 text-xs font-semibold text-[#F8E28E]">
+              <div className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16100D]/80 backdrop-blur-md border border-[#D4AF37]/40 text-xs font-semibold text-[#F8E28E]">
                 <span className="w-2 h-2 rounded-full bg-[#65A30D] animate-pulse" />
                 CurryBot Online • 24/7 Instant Assistant
               </div>
@@ -260,7 +260,7 @@ export default function CurryBotSection({
               <p className="mt-2 font-serif-display italic text-lg sm:text-xl text-[#F2DFBE]">
                 Your AI Ordering Assistant
               </p>
-              <div className="h-[3px] w-48 mt-1.5 rounded-full bg-gradient-to-r from-[#EF2323] via-[#B58E46] to-transparent" />
+              <div className="h-[3px] w-48 mt-1.5 rounded-full bg-gradient-to-r from-[#EF2323] via-[#D4AF37] to-transparent" />
             </div>
 
             {/* Cream Speech Bubble (Image 1!) */}
@@ -327,7 +327,7 @@ export default function CurryBotSection({
                             </div>
                             <button
                               onClick={() => onQuickAdd(d)}
-                              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#16100D] hover:bg-[#8C1D22] text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#16100D] hover:bg-[#C4161C] text-white text-[11px] font-semibold transition-colors cursor-pointer"
                             >
                               <Plus className="w-3 h-3" /> Add
                             </button>
@@ -339,7 +339,7 @@ export default function CurryBotSection({
                     {msg.action && (
                       <button
                         onClick={msg.action === 'catering' ? onOpenCatering : onOpenTracking}
-                        className="mt-2.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#8C1D22] hover:bg-[#691418] text-white text-xs font-semibold cursor-pointer shadow"
+                        className="mt-2.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#C4161C] hover:bg-[#9F1217] text-white text-xs font-semibold cursor-pointer shadow"
                       >
                         {msg.actionLabel}
                       </button>
@@ -351,7 +351,7 @@ export default function CurryBotSection({
                           <button
                             key={s}
                             onClick={() => sendPrompt(s)}
-                            className="px-2.5 py-1 rounded-full bg-[#EFE5D5] hover:bg-[#B58E46]/30 text-[11px] font-semibold text-[#1A1412] cursor-pointer transition-colors"
+                            className="px-2.5 py-1 rounded-full bg-[#EFE5D5] hover:bg-[#D4AF37]/30 text-[11px] font-semibold text-[#1A1412] cursor-pointer transition-colors"
                           >
                             {s}
                           </button>
@@ -370,7 +370,7 @@ export default function CurryBotSection({
                     <button
                       key={chip}
                       onClick={() => sendPrompt(chip)}
-                      className="px-2.5 py-1 rounded-full bg-[#EFE6D8] hover:bg-[#8C1D22] hover:text-white text-[11px] font-semibold text-[#3B3028] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-full bg-[#EFE6D8] hover:bg-[#C4161C] hover:text-white text-[11px] font-semibold text-[#3B3028] transition-colors cursor-pointer"
                     >
                       {chip}
                     </button>
@@ -392,7 +392,7 @@ export default function CurryBotSection({
                     className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 text-center shadow-lg transition-all cursor-pointer border ${
                       tile.primary
                         ? 'bg-gradient-to-br from-[#D91B22] to-[#990F14] text-white border-[#FF6B6B]/40 hover:shadow-[0_12px_28px_rgba(220,38,38,0.45)]'
-                        : 'bg-gradient-to-br from-[#FFFFFF] to-[#F4EBDC] text-[#1A1412] border-white/70 hover:border-[#B58E46]'
+                        : 'bg-gradient-to-br from-[#FFFFFF] to-[#F4EBDC] text-[#1A1412] border-white/70 hover:border-[#D4AF37]'
                     }`}
                   >
                     <Icon
@@ -412,7 +412,7 @@ export default function CurryBotSection({
                 e.preventDefault();
                 sendPrompt(input);
               }}
-              className="animate-pulse-glow rounded-full p-[2px] bg-gradient-to-r from-[#EF2323] via-[#B58E46] to-[#EF2323]"
+              className="animate-pulse-glow rounded-full p-[2px] bg-gradient-to-r from-[#EF2323] via-[#D4AF37] to-[#EF2323]"
             >
               <div className="flex items-center gap-2.5 bg-[#19120E] rounded-full pl-4 pr-2 py-2">
                 <Sparkles className="w-5 h-5 text-[#F8B14A] shrink-0" />
@@ -483,27 +483,27 @@ export default function CurryBotSection({
 export function FloatingCurryBotButton({ onClick }) {
   return (
     <motion.button
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.9, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      whileTap={{ scale: 0.97 }}
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ delay: 1.2, type: 'spring', stiffness: 260, damping: 20 }}
+      whileHover={{ scale: 1.07, y: -3 }}
+      whileTap={{ scale: 0.94 }}
       onClick={onClick}
-      aria-label="Open CurryBot Concierge"
-      className="fixed bottom-5 right-5 z-30 flex items-center gap-3 p-1.5 sm:pl-2 sm:pr-4 sm:py-2 bg-[#120D0A]/94 backdrop-blur-md text-[#F6F1E9] border border-[#B58E46]/45 hover:border-[#D6B87A] shadow-[0_14px_36px_rgba(0,0,0,0.38)] transition-colors cursor-pointer group"
+      aria-label="Open CurryBot AI Assistant"
+      className="fixed bottom-5 right-5 z-30 flex items-center gap-0 sm:gap-2.5 p-1 sm:pl-2 sm:pr-4 sm:py-2 rounded-full bg-gradient-to-r from-[#16100D] to-[#2B1B15] text-white border border-[#D4AF37]/60 shadow-[0_14px_38px_rgba(0,0,0,0.35)] cursor-pointer group"
     >
-      <span className="relative w-9 h-9 overflow-hidden ring-1 ring-[#B58E46]/40 shrink-0">
+      <span className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#EF2323] shrink-0">
         <img
           src="/images/currybot-mascot.jpg"
           alt="CurryBot"
           className="w-full h-full object-cover object-top"
         />
+        <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#65A30D] ring-2 ring-[#16100D]" />
       </span>
       <span className="text-left leading-tight hidden sm:block">
-        <span className="block text-[9px] uppercase tracking-[0.22em] text-[#D6B87A]">
-          Concierge
-        </span>
-        <span className="block text-xs font-medium tracking-wide text-[#F6F1E9]">
-          Ask CurryBot
+        <span className="block text-[11px] text-[#E8C96A] font-semibold">AI Concierge</span>
+        <span className="block text-xs font-bold flex items-center gap-1">
+          Ask CurryBot <Bot className="w-3 h-3 text-[#EF2323]" />
         </span>
       </span>
     </motion.button>

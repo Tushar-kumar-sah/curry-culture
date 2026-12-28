@@ -4,10 +4,18 @@ import {
   AnimatePresence,
   useScroll,
   useTransform,
+  useMotionValue,
+  useSpring,
 } from 'framer-motion';
-import { ArrowRight, ArrowDown } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarDays,
+  Star,
+  MapPin,
+  Flame,
+  Sparkles,
+} from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
-import { EASE_EDITORIAL } from './ui/MotionPrimitives';
 
 const HERO_SLIDES = [
   {
@@ -15,11 +23,12 @@ const HERO_SLIDES = [
     src: '/images/hero-biryani-full.jpg',
     alt: 'Steaming authentic chicken biryani in a hammered copper handi',
     objectPosition: 'center center',
-    eyebrow: 'Ocean City, Maryland · Coastal Highway',
-    headline: ['Saffron Dum', 'Biryani & Fire.'],
-    tagline:
-      'Slow-simmered Indian classics, hand-roasted whole spices, and clay-tandoor craft prepared fresh daily.',
-    ctaLabel: 'Explore Menu',
+    badge: 'Ocean City’s Premier Indian Kitchen',
+    titleLine1: 'Welcome to',
+    titleLine2: 'The Curry',
+    titleLine3: 'Culture',
+    tagline: 'Saffron-layered dum biryani & slow-simmered recipes crafted with love.',
+    ctaLabel: 'Order Biryani',
     steam: true,
   },
   {
@@ -27,10 +36,11 @@ const HERO_SLIDES = [
     src: '/images/hero-butter-full.jpg',
     alt: 'Velvety butter chicken in a hammered copper kadai with garlic naan',
     objectPosition: 'center 42%',
-    eyebrow: 'House Signature · Slow-Simmered',
-    headline: ['Velvety Makhani,', 'Warm Naan.'],
-    tagline:
-      'Char-grilled chicken folded into heirloom tomato-butter cream scented with toasted kasuri methi.',
+    badge: 'Slow-Simmered House Classic',
+    titleLine1: 'Taste the Royal',
+    titleLine2: 'Velvety',
+    titleLine3: 'Makhani',
+    tagline: 'Char-grilled chicken folded in tomato-butter cream with blistered garlic naan.',
     ctaLabel: 'Order Curries',
     steam: true,
   },
@@ -39,11 +49,12 @@ const HERO_SLIDES = [
     src: '/images/hero-catering-full.jpg',
     alt: 'Royal brass chafing dish Indian catering buffet display',
     objectPosition: 'center 45%',
-    eyebrow: 'Weddings · Corporate · Private Dining',
-    headline: ['Feasts Styled', 'for Gatherings.'],
-    tagline:
-      'Curated coastal catering spreads presented in glowing brass chafing trays for every celebration.',
-    ctaLabel: 'Plan Catering',
+    badge: 'Weddings • Corporate • Celebrations',
+    titleLine1: 'Catering for',
+    titleLine2: 'Every',
+    titleLine3: 'Occasion',
+    tagline: 'Gleaming brass trays, fresh tandoori platters & tailored coastal event menus.',
+    ctaLabel: 'Explore Menu',
     steam: false,
   },
   {
@@ -51,47 +62,81 @@ const HERO_SLIDES = [
     src: '/images/palak-paneer.jpg',
     alt: 'Rich green spinach Palak Paneer in a traditional iron kadai',
     objectPosition: 'center 48%',
-    eyebrow: 'Garden Vegetarian · House Classic',
-    headline: ['Vibrant Spinach,', 'Seared Paneer.'],
-    tagline:
-      'Silky garden greens tempered with golden garlic, roasted cumin, and delicate house-made cheese.',
-    ctaLabel: 'View Veg Plates',
+    badge: 'Vegetarian House Favorite',
+    titleLine1: 'Fresh & Vibrant',
+    titleLine2: 'Palak',
+    titleLine3: 'Paneer',
+    tagline: 'Velvety garden spinach tempered with roasted garlic, cumin & house-seared paneer.',
+    ctaLabel: 'View Veg Menu',
     steam: false,
   },
   {
     id: 'lamb',
     src: '/images/lamb-goan-curry.jpg',
-    alt: 'Slow-braised crimson Lamb Goan Curry in a ceramic bowl',
+    alt: 'Slow-braised crimson Lamb Goan Curry in a white ceramic bowl',
     objectPosition: 'center center',
-    eyebrow: 'Coastal Spice · Chef’s Selection',
-    headline: ['Bold Goan Heat,', 'Deep Aroma.'],
-    tagline:
-      'Tender slow-braised lamb finished with Kashmiri chili, tamarind tang, and fragrant curry leaves.',
-    ctaLabel: 'Taste Specials',
+    badge: 'Bold Coastal Spice',
+    titleLine1: 'Slow-Braised',
+    titleLine2: 'Lamb Goan',
+    titleLine3: 'Curry',
+    tagline: 'Tender bone-in lamb simmered in Kashmiri chili, tamarind & aromatic spices.',
+    ctaLabel: 'Order Spicy',
     steam: false,
   },
 ];
 
-const SLIDE_DURATION = 4400;
+const SLIDE_DURATION = 3500;
 
 export default function HeroSection({ onOrderOnline, onReserveTable }) {
   const sectionRef = useRef(null);
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [[activeSlide, direction], setSlide] = useState([0, 1]);
 
+  // Smooth mouse-driven depth parallax
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const parallaxX = useSpring(useTransform(mouseX, [-0.5, 0.5], [14, -14]), {
+    stiffness: 90,
+    damping: 20,
+  });
+  const parallaxY = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), {
+    stiffness: 90,
+    damping: 20,
+  });
+  const bokehX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-22, 22]), {
+    stiffness: 70,
+    damping: 18,
+  });
+  const bokehY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-16, 16]), {
+    stiffness: 70,
+    damping: 18,
+  });
+
+  // Scroll-linked subtle depth zoom
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const bgScrollY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
+  const bgScrollY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const textScrollY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.15]);
+
+  const handleMouseMove = (e) => {
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
 
   useEffect(() => {
     const id = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      setSlide(([prev]) => [(prev + 1) % HERO_SLIDES.length, 1]);
     }, SLIDE_DURATION);
     return () => clearInterval(id);
   }, []);
+
+  const goTo = (i) => {
+    setSlide(([prev]) => [i, i >= prev ? 1 : -1]);
+  };
 
   const slide = HERO_SLIDES[activeSlide];
 
@@ -99,208 +144,214 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#120D0A] h-[100svh] min-h-[620px] max-h-[900px] flex flex-col justify-between pt-20 sm:pt-24"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => {
+        mouseX.set(0);
+        mouseY.set(0);
+      }}
+      className="relative overflow-hidden bg-[#120C09] min-h-[600px] sm:min-h-[670px] lg:min-h-[730px] pt-20 sm:pt-24 flex items-center"
     >
-      {/* Full-Bleed Cinematic Photography Slider */}
+      {/* 1. Full-Bleed Edge-to-Edge Auto-Sliding Ken Burns Images */}
       <motion.div
-        style={{ y: bgScrollY }}
-        className="absolute inset-0 z-0 pointer-events-none"
+        style={{ y: bgScrollY, x: parallaxX }}
+        className="absolute -inset-6 z-0 pointer-events-none"
       >
-        <AnimatePresence initial={false} mode="sync">
-          <motion.img
+        <AnimatePresence initial={false} custom={direction} mode="sync">
+          <motion.div
             key={slide.id}
-            src={slide.src}
-            alt={slide.alt}
-            fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
-            loading="eager"
-            decoding="async"
-            initial={{ opacity: 0, scale: 1.07 }}
-            animate={{ opacity: 1, scale: 1.0 }}
-            exit={{ opacity: 0, scale: 1.02 }}
-            transition={{
-              opacity: { duration: 1.05, ease: 'easeInOut' },
-              scale: { duration: 5.2, ease: 'easeOut' },
+            custom={direction}
+            initial={{
+              opacity: 0,
+              x: direction > 0 ? '6%' : '-6%',
+              scale: 1.09,
             }}
-            style={{ objectPosition: slide.objectPosition }}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+            animate={{
+              opacity: 1,
+              x: '0%',
+              scale: 1.01,
+            }}
+            exit={{
+              opacity: 0,
+              x: direction > 0 ? '-4%' : '4%',
+              scale: 1.0,
+            }}
+            transition={{
+              opacity: { duration: 0.75, ease: 'easeInOut' },
+              x: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: 3.8, ease: 'easeOut' },
+            }}
+            style={{ y: parallaxY }}
+            className="absolute inset-0"
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className="w-full h-full object-cover"
+              style={{ objectPosition: slide.objectPosition }}
+            />
+          </motion.div>
         </AnimatePresence>
       </motion.div>
 
-      {/* Restrained Cinematic Scrim — keeps food crisp and warm while securing typography */}
+      {/* 2. Rich Editorial Scrims (Crystal-clear food on right, ultra-legible headline on left!) */}
       <div
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(92deg, rgba(14,9,6,0.88) 0%, rgba(14,9,6,0.62) 42%, rgba(14,9,6,0.22) 74%, rgba(14,9,6,0.16) 100%)',
+            'linear-gradient(95deg, rgba(16,10,7,0.92) 0%, rgba(18,12,8,0.78) 38%, rgba(18,12,8,0.34) 66%, rgba(18,12,8,0.18) 100%)',
         }}
       />
       <div
-        className="absolute inset-0 z-10 pointer-events-none"
+        className="absolute inset-0 z-10 pointer-events-none lg:hidden"
         style={{
           background:
-            'linear-gradient(180deg, rgba(14,9,6,0.45) 0%, transparent 28%, transparent 62%, rgba(14,9,6,0.88) 100%)',
+            'linear-gradient(180deg, rgba(16,10,7,0.55) 0%, rgba(16,10,7,0.72) 55%, rgba(16,10,7,0.90) 100%)',
         }}
       />
+      {/* Top hairline warmth & bottom fade */}
+      <div className="absolute inset-x-0 bottom-0 h-28 z-10 pointer-events-none bg-gradient-to-t from-[#16100D] via-[#16100D]/35 to-transparent" />
 
-      {/* Subtle Steam Wisps on Handi Slides */}
+      {/* 3. Ambient Floating Golden Spice Bokeh Orbs */}
+      <motion.div
+        style={{ x: bokehX, y: bokehY }}
+        className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+      >
+        {[
+          { left: '12%', top: '20%', size: 'w-2 h-2', delay: 0 },
+          { left: '42%', top: '16%', size: 'w-3 h-3', delay: 0.9 },
+          { left: '54%', top: '76%', size: 'w-2.5 h-2.5', delay: 1.4 },
+          { left: '84%', top: '24%', size: 'w-2 h-2', delay: 0.4 },
+          { left: '72%', top: '62%', size: 'w-1.5 h-1.5', delay: 1.9 },
+        ].map((p, i) => (
+          <motion.span
+            key={i}
+            style={{ left: p.left, top: p.top }}
+            animate={{ y: [0, -22, 0], opacity: [0.22, 0.72, 0.22], scale: [1, 1.4, 1] }}
+            transition={{ duration: 4.5 + i * 0.8, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
+            className={`absolute ${p.size} rounded-full bg-[#F8CE6B] blur-[1px] shadow-[0_0_12px_rgba(248,206,107,0.8)]`}
+          />
+        ))}
+      </motion.div>
+
+      {/* Subtle Rising Steam Wisps on Biryani Slide */}
       {slide.steam && (
-        <div className="hidden lg:block absolute right-[25%] top-[22%] w-40 h-40 pointer-events-none z-10 opacity-70">
-          <div className="animate-steam-1 absolute bottom-0 left-8 w-16 h-32 rounded-full bg-white/25 blur-2xl" />
-          <div className="animate-steam-2 absolute bottom-2 left-20 w-16 h-36 rounded-full bg-white/20 blur-2xl" />
+        <div className="hidden lg:block absolute right-[24%] top-[18%] w-44 h-44 pointer-events-none z-10">
+          <div className="animate-steam-1 absolute bottom-0 left-8 w-16 h-32 rounded-full bg-white/30 blur-2xl" />
+          <div className="animate-steam-2 absolute bottom-2 left-20 w-18 h-36 rounded-full bg-white/25 blur-2xl" />
         </div>
       )}
 
-      {/* Center Editorial Content */}
-      <div className="relative z-20 flex-1 flex items-center w-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
-        <motion.div
-          style={{ y: contentY, opacity: contentOpacity }}
-          className="max-w-2xl"
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={slide.id}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
-            >
-              {/* Eyebrow */}
+      {/* 4. Main Content Stage */}
+      <div className="relative z-20 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-16 lg:py-20">
+        <div className="max-w-3xl">
+          {/* Left Editorial Headline */}
+          <motion.div style={{ y: textScrollY, opacity: textOpacity }}>
+            <AnimatePresence mode="wait">
               <motion.div
+                key={`badge-${slide.id}`}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
-                className="flex items-center gap-3 mb-5"
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.38 }}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#F3C969]/40 shadow-lg mb-5"
               >
-                <span className="w-8 h-px bg-[#B58E46]" aria-hidden="true" />
-                <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#D6B87A]">
-                  {slide.eyebrow}
+                <Sparkles className="w-3.5 h-3.5 text-[#F3C969]" />
+                <span className="text-[11px] sm:text-xs font-bold tracking-[0.14em] text-[#F8E28E] uppercase">
+                  {slide.badge}
                 </span>
               </motion.div>
+            </AnimatePresence>
 
-              {/* Masked Staggered Display Headline */}
-              <h1 className="font-serif-display font-normal text-[#F6F1E9] tracking-[-0.02em] leading-[0.98]">
-                <span className="block overflow-hidden">
-                  <motion.span
-                    initial={{ y: '100%' }}
-                    animate={{ y: '0%' }}
-                    transition={{ duration: 0.72, ease: EASE_EDITORIAL }}
-                    className="block text-[3.1rem] sm:text-[4.6rem] lg:text-[5.5rem]"
-                  >
-                    {slide.headline[0]}
-                  </motion.span>
-                </span>
-                <span className="block overflow-hidden">
-                  <motion.span
-                    initial={{ y: '100%' }}
-                    animate={{ y: '0%' }}
-                    transition={{ duration: 0.72, delay: 0.09, ease: EASE_EDITORIAL }}
-                    className="block italic text-[#E7CFA0] text-[3.1rem] sm:text-[4.6rem] lg:text-[5.5rem]"
-                  >
-                    {slide.headline[1]}
-                  </motion.span>
-                </span>
-              </h1>
-
-              {/* Subcopy */}
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.18, ease: EASE_EDITORIAL }}
-                className="mt-6 text-[15px] sm:text-[17px] text-[#E6DED3]/90 leading-relaxed max-w-lg font-normal"
-              >
-                {slide.tagline}
-              </motion.p>
-
-              {/* Primary Actions synced with slide */}
+            <AnimatePresence mode="wait">
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.24, ease: EASE_EDITORIAL }}
-                className="mt-8 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4"
+                key={`head-${slide.id}`}
+                initial={{ opacity: 0, y: 26, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               >
-                <button
-                  type="button"
-                  onClick={onOrderOnline}
-                  className="group relative overflow-hidden inline-flex items-center gap-3 px-5 sm:px-7 py-3.5 sm:py-4 bg-[#8C1D22] hover:bg-[#A8242A] text-[#F6F1E9] border border-[#B58E46]/35 text-[11px] sm:text-[12px] uppercase tracking-[0.2em] font-medium transition-colors duration-300 cursor-pointer"
-                >
-                  <span className="relative z-10">{slide.ctaLabel}</span>
-                  <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/18 to-transparent"
-                  />
-                </button>
+                <p className="font-script text-4xl sm:text-5xl md:text-[3.5rem] text-[#F8E28E] leading-none mb-1 drop-shadow">
+                  {slide.titleLine1}
+                </p>
 
-                <button
-                  type="button"
-                  onClick={onReserveTable}
-                  className="inline-flex items-center gap-2.5 px-5 sm:px-7 py-3.5 sm:py-4 bg-transparent hover:bg-[#F6F1E9] text-[#F6F1E9] hover:text-[#18120F] border border-[#F6F1E9]/45 text-[11px] sm:text-[12px] uppercase tracking-[0.2em] font-medium transition-all duration-300 cursor-pointer"
-                >
-                  <span>Reserve a Table</span>
-                </button>
+                <h1 className="font-serif-display font-extrabold tracking-tight leading-[0.98] drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
+                  <span className="block text-[3.1rem] sm:text-[4.2rem] lg:text-[5rem] text-white">
+                    {slide.titleLine2}{' '}
+                    <span className="italic font-semibold text-[#EF3B2D]">{slide.titleLine3}</span>
+                  </span>
+                </h1>
+
+                <p className="mt-4 text-sm sm:text-base lg:text-lg text-stone-200/95 leading-relaxed max-w-xl font-normal">
+                  {slide.tagline}
+                </p>
               </motion.div>
-            </motion.div>
-          </AnimatePresence>
-        </motion.div>
-      </div>
+            </AnimatePresence>
 
-      {/* Architectural Bottom Hero Anchor Strip */}
-      <div className="relative z-20 w-full border-t border-[#F6F1E9]/14 bg-[#120D0A]/35 backdrop-blur-[2px]">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 sm:pr-48 lg:pr-52 py-4 flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#E6DED3]/85">
-          {/* Location & Hours */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 uppercase tracking-[0.16em]">
-            <span>{RESTAURANT_INFO.shortAddress}</span>
-            <span className="hidden sm:inline text-[#B58E46]">·</span>
-            <span className="tabular-nums">
-              {RESTAURANT_INFO.rating} ★ ({RESTAURANT_INFO.reviewCount}+ Reviews)
-            </span>
-            <span className="hidden md:inline text-[#B58E46]">·</span>
-            <span className="hidden md:inline">Mon–Tue &amp; Thu–Sun, 12–8:45 PM · Wed Closed</span>
-          </div>
+            {/* Primary CTA Buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <motion.button
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={onOrderOnline}
+                className="relative overflow-hidden inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#DC2626] via-[#C4161C] to-[#991B1B] text-white font-bold text-sm sm:text-[15px] shadow-[0_12px_32px_rgba(220,38,38,0.45)] hover:shadow-[0_16px_42px_rgba(220,38,38,0.6)] transition-all cursor-pointer group"
+              >
+                <span className="relative z-10">{slide.ctaLabel}</span>
+                <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12" />
+              </motion.button>
 
-          {/* Slide Progress & Scroll Cue */}
-          <div className="flex items-center gap-5 ml-auto">
-            <div className="flex items-center gap-2" role="tablist" aria-label="Hero slides">
-              <span className="text-[11px] tabular-nums text-[#D6B87A] mr-1">
-                {String(activeSlide + 1).padStart(2, '0')}
-              </span>
-              {HERO_SLIDES.map((s, i) => {
-                const isAct = i === activeSlide;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isAct}
-                    aria-label={`Slide ${i + 1}: ${s.headline.join(' ')}`}
-                    onClick={() => setActiveSlide(i)}
-                    className="py-2 cursor-pointer group"
-                  >
-                    <span
-                      className={`block h-[1.5px] transition-all duration-500 ${
-                        isAct ? 'w-8 bg-[#D6B87A]' : 'w-3 bg-[#F6F1E9]/35 group-hover:bg-[#F6F1E9]/70'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-              <span className="text-[11px] tabular-nums text-stone-400 ml-1">
-                0{HERO_SLIDES.length}
-              </span>
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={onReserveTable}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/12 hover:bg-white text-white hover:text-[#1A1412] font-semibold text-sm sm:text-[15px] border border-white/35 backdrop-blur-md shadow-lg transition-all cursor-pointer"
+              >
+                <CalendarDays className="w-4 h-4 text-[#F3C969]" />
+                <span>Reserve a Table</span>
+              </motion.button>
             </div>
 
-            <a
-              href="#explore-menu"
-              aria-label="Scroll to explore menu"
-              className="hidden sm:inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#D6B87A] hover:text-[#F6F1E9] transition-colors"
-            >
-              <span>Scroll</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
-          </div>
+            {/* Clean Single-Row Proof Strip */}
+            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs text-stone-200 font-medium">
+              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
+                <Star className="w-3.5 h-3.5 fill-[#F3C969] text-[#F3C969]" />
+                <strong className="text-white">{RESTAURANT_INFO.rating}</strong> ({RESTAURANT_INFO.reviewCount}+ Reviews)
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
+                <MapPin className="w-3.5 h-3.5 text-[#EF4444]" />
+                13707 Coastal Hwy, OC MD
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-black/35 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
+                <Flame className="w-3.5 h-3.5 text-[#F59E0B]" />
+                Clay Oven Fresh Daily
+              </span>
+            </div>
+          </motion.div>
         </div>
       </div>
+
+      {/* Subtle Minimal Bottom Slide Dots */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+        {HERO_SLIDES.map((s, i) => {
+          const isAct = i === activeSlide;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Show slide ${i + 1}: ${s.titleLine2} ${s.titleLine3}`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                isAct
+                  ? 'w-7 bg-gradient-to-r from-[#EF3B2D] to-[#F3C969] shadow-[0_0_10px_rgba(243,201,105,0.6)]'
+                  : 'w-2 bg-white/45 hover:bg-white/85'
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      {/* Bottom Gold Shimmer Hairline merging into Spice Marquee */}
+      <div className="absolute bottom-0 inset-x-0 h-[2px] z-30 gold-shimmer" />
     </section>
   );
 }

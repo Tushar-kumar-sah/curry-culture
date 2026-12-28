@@ -3,17 +3,15 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
-  ShoppingBag,
+  ShoppingCart,
   User,
   ChevronDown,
+  Menu as MenuIcon,
   X,
-  Phone,
-  MapPin,
-  Clock,
-  ArrowUpRight,
+  LayoutDashboard,
+  Bot,
 } from 'lucide-react';
-import { MENU_CATEGORIES, RESTAURANT_INFO } from '../data/restaurantData';
-import { EASE_EDITORIAL } from './ui/MotionPrimitives';
+import { MENU_CATEGORIES } from '../data/restaurantData';
 
 export default function Navbar({
   cartCount,
@@ -31,7 +29,7 @@ export default function Navbar({
   const navigate = useNavigate();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -41,13 +39,6 @@ export default function Navbar({
     setMobileOpen(false);
     setMenuDropdownOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileOpen]);
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -62,338 +53,274 @@ export default function Navbar({
   const navItems = [
     { id: 'home', label: 'Home', to: '/' },
     { id: 'menu', label: 'Menu', to: '/menu', hasDropdown: true },
-    { id: 'about', label: 'Story', to: '/about' },
+    { id: 'about', label: 'About Us', to: '/about' },
     { id: 'catering', label: 'Catering', to: '/catering' },
     { id: 'gallery', label: 'Gallery', to: '/gallery' },
     { id: 'contact', label: 'Contact', to: '/contact' },
   ];
 
-  const solidHeader = scrolled || location.pathname === '/menu';
-
   return (
-    <>
-      <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
-          solidHeader
-            ? 'bg-[#120D0A]/96 backdrop-blur-md border-b border-[#F6F1E9]/10 py-3'
-            : 'bg-gradient-to-b from-[#120D0A]/78 via-[#120D0A]/30 to-transparent border-b border-transparent py-4 sm:py-5'
-        }`}
-      >
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-6">
-          {/* Brand Mark */}
-          <Link
-            to="/"
-            className="flex items-center gap-3 shrink-0 group focus:outline-none"
-            aria-label="The Curry Culture Home"
+    <header
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-400 ${
+        scrolled
+          ? 'bg-[#120C09]/92 backdrop-blur-xl border-b border-[#D4AF37]/25 shadow-[0_14px_38px_rgba(0,0,0,0.42)] py-2'
+          : 'bg-gradient-to-b from-[#120C09]/88 via-[#120C09]/48 to-transparent border-b border-transparent py-3'
+      }`}
+    >
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        {/* Official Brand Crest — seamlessly framed for dark luxury headers */}
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
+          aria-label="The Curry Culture Home"
+        >
+          <span
+            className={`inline-flex items-center justify-center rounded-full bg-[#FDFBF7] shadow-[0_6px_22px_rgba(0,0,0,0.35)] ring-1 ring-[#D4AF37]/55 transition-all duration-300 group-hover:scale-[1.04] ${
+              scrolled ? 'h-11 w-11 p-1' : 'h-13 w-13 sm:h-14 sm:w-14 p-1.5'
+            }`}
           >
-            <span
-              className={`inline-flex items-center justify-center rounded-full bg-[#F6F1E9] ring-1 ring-[#B58E46]/50 transition-all duration-300 ${
-                scrolled ? 'h-9 w-9 p-1' : 'h-11 w-11 p-1.5'
-              }`}
-            >
-              <img
-                src="/images/logo-transparent.png"
-                alt="The Curry Culture"
-                className="w-full h-full object-contain"
-              />
+            <img
+              src="/images/logo-transparent.png"
+              alt="The Curry Culture"
+              className="w-full h-full object-contain"
+            />
+          </span>
+          <span className="hidden sm:flex flex-col leading-none">
+            <span className="font-serif-display text-base md:text-lg font-bold tracking-wide text-white">
+              The Curry <span className="italic text-[#F3C969]">Culture</span>
             </span>
-            <span className="hidden sm:flex flex-col leading-none">
-              <span className="font-serif-display text-lg lg:text-[1.28rem] font-medium tracking-[0.02em] text-[#F6F1E9]">
-                The Curry <span className="italic text-[#D6B87A]">Culture</span>
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.28em] text-stone-300/80 mt-1">
-                Ocean City, MD
-              </span>
+            <span className="text-[10px] tracking-[0.2em] uppercase text-stone-300/85 mt-0.5">
+              Ocean City, MD
             </span>
+          </span>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-7 xl:gap-8" aria-label="Primary Navigation">
+          {navItems.map((item) => {
+            const isActive =
+              item.to === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(item.to);
+
+            if (item.hasDropdown) {
+              return (
+                <div
+                  key={item.id}
+                  ref={dropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setMenuDropdownOpen(true)}
+                  onMouseLeave={() => setMenuDropdownOpen(false)}
+                >
+                  <NavLink
+                    to={item.to}
+                    className={`relative py-2 inline-flex items-center gap-1 text-[15px] font-medium transition-colors ${
+                      isActive ? 'text-[#F3C969]' : 'text-stone-100 hover:text-[#F3C969]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        menuDropdownOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                    {isActive && (
+                      <motion.span
+                        layoutId="navUnderline"
+                        className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#EF3B2D] to-[#F3C969]"
+                      />
+                    )}
+                  </NavLink>
+
+                  <AnimatePresence>
+                    {menuDropdownOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[440px]"
+                      >
+                        <div className="bg-[#18110D]/98 backdrop-blur-xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] border border-[#D4AF37]/30 p-4 grid grid-cols-2 gap-1.5">
+                          {MENU_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => (
+                            <button
+                              key={cat.id}
+                              onClick={() => {
+                                onSelectCategory(cat.id);
+                                setMenuDropdownOpen(false);
+                                navigate(`/menu?category=${cat.id}`);
+                              }}
+                              className="flex items-center gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors text-left group/cat cursor-pointer"
+                            >
+                              <img
+                                src={cat.image}
+                                alt={cat.name}
+                                className="w-10 h-10 rounded-lg object-cover ring-1 ring-[#D4AF37]/30 group-hover/cat:scale-105 transition-transform"
+                              />
+                              <span className="text-[13px] font-semibold text-stone-100 group-hover/cat:text-[#F3C969]">
+                                {cat.name}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            }
+
+            return (
+              <NavLink
+                key={item.id}
+                to={item.to}
+                end={item.to === '/'}
+                className={`relative py-2 text-[15px] font-medium transition-colors ${
+                  isActive ? 'text-[#F3C969]' : 'text-stone-100 hover:text-[#F3C969]'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="navUnderline"
+                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#EF3B2D] to-[#F3C969]"
+                  />
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        {/* Right Action Controls */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            onClick={onOpenSearch}
+            aria-label="Search Menu"
+            className="p-2 rounded-full text-stone-100 hover:bg-white/12 hover:text-[#F3C969] transition-colors cursor-pointer"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+
+          <Link
+            to="/currybot"
+            title="Open CurryBot AI Assistant"
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border text-xs font-semibold transition-all backdrop-blur-md ${
+              location.pathname === '/currybot'
+                ? 'bg-[#D4AF37] text-[#120C09] border-[#D4AF37]'
+                : 'bg-white/10 text-stone-100 hover:bg-white/20 border-white/20'
+            }`}
+          >
+            <Bot className="w-4 h-4 text-[#F3C969]" />
+            <span className="hidden xl:inline">CurryBot</span>
           </Link>
 
-          {/* Primary Navigation — clean editorial hairline underlines */}
-          <nav
-            className="hidden lg:flex items-center gap-8 xl:gap-9"
-            aria-label="Primary Navigation"
+          <button
+            onClick={onOpenSignIn}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-[14px] font-medium text-stone-100 hover:bg-white/12 hover:text-[#F3C969] transition-colors cursor-pointer"
           >
-            {navItems.map((item) => {
-              const isActive =
-                item.to === '/'
-                  ? location.pathname === '/'
-                  : location.pathname.startsWith(item.to);
+            <User className="w-4 h-4" />
+            <span>{user ? user.name.split(' ')[0] : 'Sign In'}</span>
+          </button>
 
-              if (item.hasDropdown) {
-                return (
-                  <div
-                    key={item.id}
-                    ref={dropdownRef}
-                    className="relative"
-                    onMouseEnter={() => setMenuDropdownOpen(true)}
-                    onMouseLeave={() => setMenuDropdownOpen(false)}
-                  >
-                    <NavLink
-                      to={item.to}
-                      data-active={isActive}
-                      className={`nav-hairline py-1.5 inline-flex items-center gap-1 text-[12px] uppercase tracking-[0.18em] font-medium transition-colors ${
-                        isActive
-                          ? 'text-[#D6B87A]'
-                          : 'text-[#F6F1E9]/88 hover:text-[#F6F1E9]'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={`w-3 h-3 transition-transform duration-300 ${
-                          menuDropdownOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </NavLink>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={onOpenCart}
+            className="relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-[#DC2626] via-[#C4161C] to-[#991B1B] hover:from-[#EF4444] hover:to-[#B91C1C] text-white font-semibold text-sm shadow-[0_8px_24px_rgba(220,38,38,0.4)] transition-all cursor-pointer"
+          >
+            <ShoppingCart className="w-4 h-4" />
+            <span className="hidden sm:inline">Order Online</span>
+            <span className="sm:hidden">Cart</span>
+            <AnimatePresence mode="popLayout">
+              {cartCount > 0 && (
+                <motion.span
+                  key={cartCount}
+                  initial={{ scale: 0.35, opacity: 0, rotate: -12 }}
+                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                  exit={{ scale: 0.35, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 460, damping: 18 }}
+                  className="relative ml-0.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#F3C969] text-[#120E0C] text-[11px] font-extrabold shadow"
+                >
+                  <motion.span
+                    key={`ping-${cartCount}`}
+                    initial={{ scale: 1, opacity: 0.75 }}
+                    animate={{ scale: 2.1, opacity: 0 }}
+                    transition={{ duration: 0.55, ease: 'easeOut' }}
+                    className="absolute inset-0 rounded-full bg-[#F3C969] pointer-events-none"
+                  />
+                  <span className="relative z-10">{cartCount}</span>
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.button>
 
-                    <AnimatePresence>
-                      {menuDropdownOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 6 }}
-                          transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-[430px]"
-                        >
-                          <div className="bg-[#150F0C]/98 backdrop-blur-xl border border-[#F6F1E9]/12 shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-5">
-                            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#F6F1E9]/10">
-                              <span className="text-[10px] uppercase tracking-[0.24em] text-[#D6B87A]">
-                                Kitchen Chapters
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  onSelectCategory('all');
-                                  setMenuDropdownOpen(false);
-                                  navigate('/menu');
-                                }}
-                                className="text-[11px] text-stone-300 hover:text-[#D6B87A] inline-flex items-center gap-1 cursor-pointer"
-                              >
-                                Full Menu <ArrowUpRight className="w-3 h-3" />
-                              </button>
-                            </div>
-                            <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                              {MENU_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => (
-                                <button
-                                  key={cat.id}
-                                  type="button"
-                                  onClick={() => {
-                                    onSelectCategory(cat.id);
-                                    setMenuDropdownOpen(false);
-                                    navigate(`/menu?category=${cat.id}`);
-                                  }}
-                                  className="flex items-center gap-3 py-2 text-left group/cat cursor-pointer border-b border-transparent hover:border-[#D6B87A]/30 transition-colors"
-                                >
-                                  <img
-                                    src={cat.image}
-                                    alt=""
-                                    className="w-9 h-9 object-cover shrink-0 opacity-90 group-hover/cat:opacity-100 transition-opacity"
-                                  />
-                                  <span className="text-[13px] text-[#F6F1E9]/85 group-hover/cat:text-[#D6B87A] transition-colors">
-                                    {cat.shortName}
-                                  </span>
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              }
+          <button
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle Menu"
+            className="lg:hidden p-2 rounded-full text-white hover:bg-white/15 transition-colors cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
 
-              return (
+      {/* Mobile Dark Luxury Slide-Down Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden overflow-hidden bg-[#140E0B]/98 backdrop-blur-xl border-t border-[#D4AF37]/25"
+          >
+            <div className="px-5 py-4 space-y-1">
+              {navItems.map((item) => (
                 <NavLink
                   key={item.id}
                   to={item.to}
                   end={item.to === '/'}
-                  data-active={isActive}
-                  className={`nav-hairline py-1.5 text-[12px] uppercase tracking-[0.18em] font-medium transition-colors ${
-                    isActive
-                      ? 'text-[#D6B87A]'
-                      : 'text-[#F6F1E9]/88 hover:text-[#F6F1E9]'
-                  }`}
+                  className={({ isActive }) =>
+                    `block w-full text-left py-2.5 px-3 rounded-xl text-[15px] font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[#D4AF37]/20 text-[#F3C969]'
+                        : 'text-stone-100 hover:bg-white/10'
+                    }`
+                  }
                 >
                   {item.label}
                 </NavLink>
-              );
-            })}
-          </nav>
-
-          {/* Right Action Bar */}
-          <div className="flex items-center gap-2 sm:gap-3.5">
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              aria-label="Search Menu"
-              className="p-2 text-[#F6F1E9]/85 hover:text-[#D6B87A] transition-colors cursor-pointer"
-            >
-              <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenSignIn}
-              aria-label="Sign in"
-              className="hidden sm:inline-flex items-center gap-1.5 p-2 text-[#F6F1E9]/85 hover:text-[#D6B87A] text-[12px] uppercase tracking-[0.14em] transition-colors cursor-pointer"
-            >
-              <User className="w-[17px] h-[17px]" strokeWidth={1.6} />
-              {user && <span className="hidden xl:inline">{user.name.split(' ')[0]}</span>}
-            </button>
-
-            {/* Refined Architectural Order Button */}
-            <button
-              type="button"
-              onClick={onOpenCart}
-              className="group relative inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 bg-[#8C1D22] hover:bg-[#A8242A] text-[#F6F1E9] border border-[#B58E46]/35 text-[11px] sm:text-[12px] uppercase tracking-[0.18em] font-medium transition-all duration-300 cursor-pointer"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" strokeWidth={1.7} />
-              <span className="hidden sm:inline">Order Online</span>
-              <span className="sm:hidden">Bag</span>
-              <AnimatePresence mode="popLayout">
-                {cartCount > 0 && (
-                  <motion.span
-                    key={cartCount}
-                    initial={{ scale: 0.4, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.4, opacity: 0 }}
-                    transition={{ type: 'spring', stiffness: 450, damping: 22 }}
-                    className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 bg-[#F6F1E9] text-[#18120F] text-[10px] font-bold tabular-nums"
-                  >
-                    {cartCount}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </button>
-
-            {/* Minimal 2-bar Menu Trigger */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
-              className="lg:hidden p-2 flex flex-col items-end justify-center gap-1.5 text-[#F6F1E9] cursor-pointer"
-            >
-              <span className="w-6 h-[1.5px] bg-[#F6F1E9] block" />
-              <span className="w-4 h-[1.5px] bg-[#D6B87A] block" />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Full-Height Art-Directed Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-50 lg:hidden bg-[#120D0A]/70 backdrop-blur-sm"
-            onClick={() => setMobileOpen(false)}
-          >
-            <motion.aside
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.42, ease: EASE_EDITORIAL }}
-              onClick={(e) => e.stopPropagation()}
-              className="ml-auto h-full w-full max-w-sm bg-[#120D0A] text-[#F6F1E9] border-l border-[#F6F1E9]/10 flex flex-col justify-between p-7 overflow-y-auto"
-            >
-              <div>
-                <div className="flex items-center justify-between pb-6 border-b border-[#F6F1E9]/10">
-                  <span className="font-serif-display text-xl text-[#F6F1E9]">
-                    The Curry <span className="italic text-[#D6B87A]">Culture</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setMobileOpen(false)}
-                    aria-label="Close navigation menu"
-                    className="p-1.5 text-stone-300 hover:text-[#D6B87A] cursor-pointer"
-                  >
-                    <X className="w-6 h-6" strokeWidth={1.4} />
-                  </button>
-                </div>
-
-                <nav className="mt-8 flex flex-col" aria-label="Mobile Navigation">
-                  {[...navItems, { id: 'currybot', label: 'CurryBot AI', to: '/currybot' }].map(
-                    (item, i) => (
-                      <motion.div
-                        key={item.id}
-                        initial={{ opacity: 0, x: 18 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.08 + i * 0.045, duration: 0.4, ease: EASE_EDITORIAL }}
-                      >
-                        <NavLink
-                          to={item.to}
-                          end={item.to === '/'}
-                          className={({ isActive }) =>
-                            `flex items-center justify-between py-3.5 border-b border-[#F6F1E9]/8 font-serif-display text-3xl font-normal transition-colors ${
-                              isActive ? 'text-[#D6B87A] italic' : 'text-[#F6F1E9] hover:text-[#D6B87A]'
-                            }`
-                          }
-                        >
-                          <span>{item.label}</span>
-                          <span className="font-sans text-[10px] tracking-[0.2em] text-stone-500 tabular-nums">
-                            0{i + 1}
-                          </span>
-                        </NavLink>
-                      </motion.div>
-                    )
-                  )}
-                </nav>
-              </div>
-
-              <div className="pt-8 space-y-4">
-                <div className="space-y-2 text-xs text-stone-400">
-                  <div className="flex items-start gap-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#D6B87A] shrink-0 mt-0.5" />
-                    <span>{RESTAURANT_INFO.address}</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Phone className="w-3.5 h-3.5 text-[#D6B87A] shrink-0" />
-                    <a href={RESTAURANT_INFO.phoneHref} className="text-[#F6F1E9]">
-                      {RESTAURANT_INFO.phone}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Clock className="w-3.5 h-3.5 text-[#D6B87A] shrink-0" />
-                    <span>Mon/Tue &amp; Thu–Sun 12–8:45 PM · Wed Closed</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenSignIn();
-                    }}
-                    className="py-3 border border-[#F6F1E9]/20 text-[11px] uppercase tracking-[0.18em] font-medium text-[#F6F1E9] cursor-pointer"
-                  >
-                    {user ? user.name.split(' ')[0] : 'Sign In'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenCart();
-                    }}
-                    className="py-3 bg-[#8C1D22] text-[11px] uppercase tracking-[0.18em] font-medium text-[#F6F1E9] cursor-pointer"
-                  >
-                    View Bag ({cartCount})
-                  </button>
-                </div>
-
-                <Link
-                  to="/admin"
-                  className="block text-center text-[10px] uppercase tracking-[0.22em] text-stone-500 hover:text-[#D6B87A] pt-1"
+              ))}
+              <div className="pt-3 mt-2 border-t border-white/10 grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenSignIn();
+                  }}
+                  className="flex items-center justify-center gap-2 py-2.5 rounded-xl border border-white/20 text-sm font-semibold text-white"
                 >
-                  Staff Admin Console
+                  <User className="w-4 h-4" />
+                  {user ? user.name.split(' ')[0] : 'Sign In'}
+                </button>
+                <Link
+                  to="/currybot"
+                  className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#D4AF37] text-[#120C09] text-sm font-bold"
+                >
+                  <Bot className="w-4 h-4" />
+                  Ask CurryBot
                 </Link>
               </div>
-            </motion.aside>
+              <Link
+                to="/admin"
+                className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/10 text-[#F3C969] text-sm font-semibold"
+              >
+                <LayoutDashboard className="w-4 h-4" />
+                Open /admin Dashboard
+              </Link>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

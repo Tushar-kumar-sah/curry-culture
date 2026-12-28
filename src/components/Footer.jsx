@@ -1,16 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import {
-  MapPin,
-  Phone,
-  Mail,
-  ArrowRight,
-  ArrowUpRight,
-  Instagram,
-  Facebook,
-  Check,
-} from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, Instagram, Facebook, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
 export default function Footer({ onOpenAdmin, onOpenReserve }) {
@@ -25,211 +16,162 @@ export default function Footer({ onOpenAdmin, onOpenReserve }) {
   };
 
   return (
-    <footer className="bg-[#120D0A] text-[#F6F1E9] border-t border-[#F6F1E9]/10">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-18 sm:pt-24 pb-10">
-        {/* Top Masthead Band */}
-        <div className="pb-14 border-b border-[#F6F1E9]/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="max-w-xl">
-            <div className="flex items-center gap-3.5 mb-5">
-              <span className="h-12 w-12 rounded-full bg-[#F6F1E9] p-1.5 inline-flex items-center justify-center ring-1 ring-[#B58E46]/45 shrink-0">
-                <img
-                  src="/images/logo-transparent.png"
-                  alt="The Curry Culture"
-                  className="w-full h-full object-contain"
-                />
-              </span>
-              <span className="text-[11px] uppercase tracking-[0.26em] text-[#D6B87A]">
-                Ocean City, Maryland
+    <footer className="bg-dark-luxury text-[#F5EDE1] border-t border-[#D4AF37]/25 relative overflow-hidden">
+      <div className="h-[2px] w-full gold-shimmer" />
+
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link to="/" className="inline-flex items-center bg-white rounded-2xl p-2.5 shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
+              <img
+                src="/images/logo-transparent.png"
+                alt="The Curry Culture"
+                className="h-14 w-auto object-contain"
+              />
+            </Link>
+            <p className="text-sm text-stone-300 leading-relaxed max-w-sm">
+              Authentic Indian cuisine crafted with freshly roasted spices, clay-oven artistry, and warm coastal hospitality in Ocean City, Maryland.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={RESTAURANT_INFO.selflaneUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C4161C] border border-white/15 flex items-center justify-center transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={RESTAURANT_INFO.selflaneUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C4161C] border border-white/15 flex items-center justify-center transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#E8C96A] text-xs font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Selflane POS Ecosystem Ready
               </span>
             </div>
-            <h2 className="font-serif-display text-4xl sm:text-5xl lg:text-[3.5rem] font-normal leading-[1.03] tracking-[-0.015em]">
-              Gather around slow-simmered{' '}
-              <span className="italic text-[#D6B87A]">heritage</span> &amp; fire.
-            </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/menu"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#8C1D22] hover:bg-[#A8242A] text-[#F6F1E9] text-[11px] uppercase tracking-[0.2em] font-medium transition-colors"
-            >
-              Order Online <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <button
-              type="button"
-              onClick={onOpenReserve}
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#F6F1E9]/25 hover:border-[#D6B87A] hover:text-[#D6B87A] text-[#F6F1E9] text-[11px] uppercase tracking-[0.2em] font-medium transition-colors cursor-pointer"
-            >
-              Reserve a Table
-            </button>
-          </div>
-        </div>
-
-        {/* Main 4-Column Hairline Directory */}
-        <div className="py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Navigation */}
+          {/* Pages Links */}
           <div className="lg:col-span-2">
-            <h4 className="text-[10px] uppercase tracking-[0.26em] text-[#D6B87A] mb-5">
-              Navigation
-            </h4>
-            <ul className="space-y-2.5 text-sm text-stone-300/90">
-              {[
-                { label: 'Home', to: '/' },
-                { label: 'Menu', to: '/menu' },
-                { label: 'Our Story', to: '/about' },
-                { label: 'Catering', to: '/catering' },
-                { label: 'Gallery', to: '/gallery' },
-                { label: 'CurryBot AI', to: '/currybot' },
-                { label: 'Contact', to: '/contact' },
-              ].map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="hover:text-[#D6B87A] transition-colors inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+            <h4 className="font-serif-display text-lg font-bold text-[#E8C96A] mb-4">Pages</h4>
+            <ul className="space-y-2.5 text-sm text-stone-300">
+              <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li><Link to="/menu" className="hover:text-white transition-colors">Order Menu</Link></li>
+              <li><Link to="/catering" className="hover:text-white transition-colors">Catering & Events</Link></li>
+              <li><Link to="/currybot" className="hover:text-white transition-colors">CurryBot AI</Link></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
+              <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
+              <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+              <li>
+                <button onClick={onOpenReserve} className="hover:text-white transition-colors cursor-pointer">
+                  Reserve a Table
+                </button>
+              </li>
+              <li>
+                <button onClick={onOpenAdmin} className="text-[#E8C96A] hover:text-white font-semibold transition-colors cursor-pointer">
+                  Admin Dashboard Demo
+                </button>
+              </li>
             </ul>
           </div>
 
-          {/* Visit & Directions */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-[10px] uppercase tracking-[0.26em] text-[#D6B87A] mb-5">
-              Visit &amp; Contact
-            </h4>
-            <div className="space-y-3 text-sm text-stone-300/90">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#B58E46] shrink-0 mt-0.5" strokeWidth={1.6} />
-                <div>
-                  <p>{RESTAURANT_INFO.address}</p>
-                  <a
-                    href="https://maps.google.com/?q=13707+Coastal+Hwy+Ocean+City+MD+21842"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-[#D6B87A] hover:underline"
-                  >
-                    Get Directions <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#B58E46] shrink-0" strokeWidth={1.6} />
-                <a href={RESTAURANT_INFO.phoneHref} className="hover:text-[#F6F1E9] transition-colors">
-                  {RESTAURANT_INFO.phone}
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#B58E46] shrink-0" strokeWidth={1.6} />
-                <a
-                  href={`mailto:${RESTAURANT_INFO.email}`}
-                  className="hover:text-[#F6F1E9] transition-colors"
-                >
-                  {RESTAURANT_INFO.email}
-                </a>
-              </div>
+          {/* Visit & Hours */}
+          <div className="lg:col-span-3 space-y-3 text-sm text-stone-300">
+            <h4 className="font-serif-display text-lg font-bold text-[#E8C96A] mb-4">Visit Us</h4>
+            <div className="flex items-start gap-2.5">
+              <MapPin className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+              <span>{RESTAURANT_INFO.address}</span>
             </div>
-          </div>
-
-          {/* Hours */}
-          <div className="lg:col-span-3">
-            <h4 className="text-[10px] uppercase tracking-[0.26em] text-[#D6B87A] mb-5">
-              Dining Hours
-            </h4>
-            <div className="space-y-2 text-sm">
-              <div className="flex items-baseline justify-between border-b border-[#F6F1E9]/10 pb-2">
-                <span className="text-stone-300">Mon, Tue &amp; Thu–Sun</span>
-                <span className="text-[#F6F1E9] tabular-nums">12:00 – 8:45 PM</span>
-              </div>
-              <div className="flex items-baseline justify-between border-b border-[#F6F1E9]/10 pb-2">
-                <span className="text-stone-300">Wednesday</span>
-                <span className="text-[#D6A4A6]">Closed</span>
-              </div>
+            <div className="flex items-center gap-2.5">
+              <Phone className="w-4 h-4 text-[#DC2626] shrink-0" />
+              <a href={RESTAURANT_INFO.phoneHref} className="hover:text-white transition-colors">
+                {RESTAURANT_INFO.phone}
+              </a>
             </div>
-            <div className="mt-5 flex items-center gap-3">
-              <a
-                href={RESTAURANT_INFO.selflaneUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="w-9 h-9 border border-[#F6F1E9]/18 hover:border-[#D6B87A] hover:text-[#D6B87A] flex items-center justify-center transition-colors"
-              >
-                <Instagram className="w-4 h-4" strokeWidth={1.6} />
+            <div className="flex items-center gap-2.5">
+              <Mail className="w-4 h-4 text-[#DC2626] shrink-0" />
+              <a href={`mailto:${RESTAURANT_INFO.email}`} className="hover:text-white transition-colors">
+                {RESTAURANT_INFO.email}
               </a>
-              <a
-                href={RESTAURANT_INFO.selflaneUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="w-9 h-9 border border-[#F6F1E9]/18 hover:border-[#D6B87A] hover:text-[#D6B87A] flex items-center justify-center transition-colors"
-              >
-                <Facebook className="w-4 h-4" strokeWidth={1.6} />
-              </a>
+            </div>
+            <div className="flex items-start gap-2.5 pt-1">
+              <Clock className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+              <div className="text-xs space-y-1 text-stone-300">
+                <p>Mon, Tue, Thu–Sun: <span className="text-white font-medium">12:00 PM – 8:45 PM</span></p>
+                <p className="text-[#FCA5A5] font-medium">Wednesday: Closed</p>
+              </div>
             </div>
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-4">
-            <h4 className="text-[10px] uppercase tracking-[0.26em] text-[#D6B87A] mb-5">
-              Seasonal Table Notes
+          <div className="lg:col-span-3">
+            <h4 className="font-serif-display text-lg font-bold text-[#E8C96A] mb-4">
+              Seasonal Feasts & Offers
             </h4>
-            <p className="text-sm text-stone-300/85 leading-relaxed mb-5 max-w-sm">
-              Receive tasting menu invitations, festive Diwali spreads, and occasional offers including{' '}
-              <span className="text-[#D6B87A]">BIRYANI10</span>.
+            <p className="text-xs text-stone-300 leading-relaxed mb-4">
+              Join our coastal table for Diwali tasting menus, promo codes like{' '}
+              <span className="text-[#E8C96A] font-semibold">BIRYANI10</span>, and catering perks.
             </p>
             {subscribed ? (
               <motion.div
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2.5 py-3 border-b border-[#568536] text-sm text-[#A5CE84]"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="flex items-center gap-2 p-3.5 rounded-2xl bg-[#4D8C22]/20 border border-[#65A30D]/40 text-xs text-lime-200 font-medium"
               >
-                <Check className="w-4 h-4 shrink-0" />
-                <span>Thank you — you’re on the guest list.</span>
+                <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
+                Welcome to the table! Watch your inbox for exclusive perks.
               </motion.div>
             ) : (
-              <form onSubmit={handleSubscribe} className="relative flex items-center border-b border-[#F6F1E9]/30 focus-within:border-[#D6B87A] transition-colors">
+              <form onSubmit={handleSubscribe} className="relative">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  aria-label="Email address for newsletter"
-                  className="w-full py-3 bg-transparent text-sm text-[#F6F1E9] placeholder-stone-500 focus:outline-none pr-10"
+                  placeholder="Enter your email"
+                  className="w-full pl-4 pr-12 py-3 rounded-full bg-white/10 border border-white/20 text-sm text-white placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50"
                 />
                 <button
                   type="submit"
-                  aria-label="Subscribe to newsletter"
-                  className="p-2 text-[#D6B87A] hover:text-[#F6F1E9] transition-colors cursor-pointer"
+                  aria-label="Subscribe"
+                  className="absolute right-1.5 top-1.5 w-9 h-9 rounded-full bg-[#C4161C] hover:bg-[#DC2626] flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <ArrowRight className="w-4 h-4" />
+                  <Send className="w-4 h-4" />
                 </button>
               </form>
             )}
+
+            <div className="mt-5 flex flex-wrap gap-1.5 text-[10px] font-semibold text-stone-300">
+              {['Visa', 'Mastercard', 'Apple Pay', 'Google Pay', 'Stripe'].map((badge) => (
+                <span key={badge} className="px-2.5 py-1 rounded-md bg-white/10 border border-white/10">
+                  {badge}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Quiet Legal Bar */}
-        <div className="pt-6 border-t border-[#F6F1E9]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-stone-500">
-          <p>© {new Date().getFullYear()} The Curry Culture · Ocean City, Maryland</p>
-          <div className="flex flex-wrap items-center gap-5">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400">
+          <p>© {new Date().getFullYear()} The Curry Culture • Ocean City, Maryland. All rights reserved.</p>
+          <p>
+            Official Ordering Portal:{' '}
             <a
               href={RESTAURANT_INFO.selflaneUrl}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#D6B87A] transition-colors"
+              className="text-[#E8C96A] hover:underline"
             >
-              Selflane Partner Portal
+              Selflane Partner Link
             </a>
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="hover:text-[#D6B87A] transition-colors cursor-pointer"
-            >
-              Admin Console
-            </button>
-          </div>
+          </p>
         </div>
       </div>
     </footer>

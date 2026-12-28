@@ -161,7 +161,7 @@ function AppShell() {
 
   const addCateringBooking = ({ title, date, guests, total }) => {
     setCateringBookings((prev) => [
-      { id: `CAT-${Date.now()}`, title, date, guests, total, status: 'Upcoming', image: '/images/hero-catering-full.jpg' },
+      { id: `CAT-${Date.now()}`, title, date, guests, total, status: 'Upcoming', image: '/images/catering-buffet.jpg' },
       ...prev,
     ]);
     showToast('Catering inquiry added to live Admin Dashboard!');
@@ -170,7 +170,7 @@ function AppShell() {
   const cartCount = cart.reduce((s, i) => s + i.qty, 0);
 
   return (
-    <div className="min-h-screen bg-[#F6F1E9] text-[#18120F] flex flex-col">
+    <div className="min-h-screen bg-[#FDFBF7] text-[#1A1412] flex flex-col">
       <ScrollToTop />
       <PageCurtain triggerKey={location.pathname} />
 
@@ -178,7 +178,7 @@ function AppShell() {
       {!isAdminRoute && (
         <motion.div
           style={{ scaleX, transformOrigin: '0%' }}
-          className="fixed top-0 inset-x-0 h-[2px] z-50 bg-[#B58E46]"
+          className="fixed top-0 inset-x-0 h-[3px] z-50 bg-gradient-to-r from-[#C4161C] via-[#D4AF37] to-[#4D8C22]"
         />
       )}
 
@@ -298,9 +298,9 @@ function AppShell() {
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 bg-[#120D0A] text-[#F6F1E9] border border-[#B58E46]/45 shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 whitespace-nowrap"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#16100D] text-white border border-[#D4AF37]/50 shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#D6B87A] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
             {toast}
           </motion.div>
         )}
