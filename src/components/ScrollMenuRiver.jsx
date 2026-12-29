@@ -140,7 +140,7 @@ function AlternatingCourseRow({ dish, meta, onOpenFoodModal, onQuickAdd }) {
           </button>
 
           {/* Price Pill tucked crisply outside the circle */}
-          <span className="absolute top-3 right-3 px-3.5 py-1.5 rounded-full bg-[#C4161C] text-white text-xs sm:text-sm font-extrabold shadow-xl ring-2 ring-[#F8E28E]/60">
+          <span className="absolute top-1 right-1 sm:top-3 sm:right-3 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#C4161C] text-white text-xs sm:text-sm font-extrabold shadow-xl ring-2 ring-[#F8E28E]/60">
             ${dish.price.toFixed(2)}
           </span>
         </motion.div>
@@ -224,7 +224,7 @@ export default function ScrollMenuRiver({
   }).filter(Boolean);
 
   return (
-    <section className="relative bg-dark-luxury text-white py-18 sm:py-24 overflow-x-clip border-y border-[#D4AF37]/25">
+    <section className="relative bg-dark-luxury text-white py-14 sm:py-24 overflow-x-clip border-y border-[#D4AF37]/25">
       <div className="h-[2px] w-full gold-shimmer absolute top-0 inset-x-0" />
 
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -233,24 +233,24 @@ export default function ScrollMenuRiver({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end pb-8 mb-4 border-b border-white/12"
+          className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-end pb-8 mb-4 border-b border-white/12 text-center md:text-left"
         >
           <div className="md:col-span-6">
             <span className="font-script text-3xl sm:text-4xl text-[#F8E28E] block leading-none mb-1">
               Discover
             </span>
-            <h2 className="font-serif-display text-4xl sm:text-5xl font-bold leading-tight">
+            <h2 className="font-serif-display text-3xl sm:text-5xl font-bold leading-tight">
               Chef’s <span className="italic text-[#EF3B2D]">Signature</span> Courses
             </h2>
           </div>
-          <div className="md:col-span-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <p className="text-sm text-stone-300 leading-relaxed max-w-sm">
+          <div className="md:col-span-6 flex flex-col sm:flex-row md:items-end justify-between items-center gap-4">
+            <p className="text-sm text-stone-300 leading-relaxed max-w-sm mx-auto md:mx-0">
               Scroll through four guest favorites gliding straight from our clay oven and copper handis — customized to your exact spice level.
             </p>
             <button
               type="button"
               onClick={onExploreAll}
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-[#C4161C] text-[#F8E28E] hover:text-white border border-[#D4AF37]/40 text-xs font-bold transition-all cursor-pointer self-start sm:self-end"
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-[#C4161C] text-[#F8E28E] hover:text-white border border-[#D4AF37]/40 text-xs font-bold transition-all cursor-pointer"
             >
               Full Menu <ArrowRight className="w-3.5 h-3.5" />
             </button>

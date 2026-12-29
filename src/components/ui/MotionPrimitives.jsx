@@ -41,12 +41,12 @@ export const SectionHeading = ({ prefix, highlight, suffix, subtitle, light = fa
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 'some' }}
     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-    className={`mb-10 ${center ? 'text-center' : 'text-left'}`}
+    className={`mb-7 sm:mb-10 px-1 ${center ? 'text-center' : 'text-left'}`}
   >
-    <div className={`inline-flex items-center gap-3 md:gap-4 ${center ? 'justify-center' : ''}`}>
-      <LeafAccent className="w-8 md:w-10 h-4 shrink-0" />
+    <div className={`inline-flex items-center gap-2 sm:gap-3 md:gap-4 max-w-full ${center ? 'justify-center' : ''}`}>
+      <LeafAccent className="w-5 sm:w-8 md:w-10 h-3 sm:h-4 shrink-0" />
       <h2
-        className={`font-serif-display text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight leading-tight ${
+        className={`font-serif-display text-[1.85rem] sm:text-4xl md:text-[2.75rem] font-bold tracking-tight leading-tight ${
           light ? 'text-white' : 'text-[#1A1412]'
         }`}
       >
@@ -56,7 +56,7 @@ export const SectionHeading = ({ prefix, highlight, suffix, subtitle, light = fa
         </span>{' '}
         {suffix}
       </h2>
-      <LeafAccent className="w-8 md:w-10 h-4 shrink-0" flip />
+      <LeafAccent className="w-5 sm:w-8 md:w-10 h-3 sm:h-4 shrink-0" flip />
     </div>
     {subtitle && (
       <p

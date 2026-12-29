@@ -490,13 +490,13 @@ export function FloatingCurryBotButton({ onClick }) {
       whileTap={{ scale: 0.94 }}
       onClick={onClick}
       aria-label="Open CurryBot AI Assistant"
-      className="fixed bottom-5 right-5 z-30 flex items-center gap-0 sm:gap-2.5 p-1 sm:pl-2 sm:pr-4 sm:py-2 rounded-full bg-gradient-to-r from-[#16100D] to-[#2B1B15] text-white border border-[#D4AF37]/60 shadow-[0_14px_38px_rgba(0,0,0,0.35)] cursor-pointer group"
+      className="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-30 flex items-center gap-0 sm:gap-2.5 p-0.5 sm:pl-2 sm:pr-4 sm:py-2 rounded-full bg-gradient-to-r from-[#16100D] to-[#2B1B15] text-white border border-[#D4AF37]/60 shadow-[0_12px_32px_rgba(0,0,0,0.35)] cursor-pointer group"
     >
-      <span className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#EF2323] shrink-0">
+      <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden ring-2 ring-[#EF2323] shrink-0">
         <img
           src="/images/currybot-mascot.jpg"
           alt="CurryBot"
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-[center_32%]"
         />
         <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#65A30D] ring-2 ring-[#16100D]" />
       </span>

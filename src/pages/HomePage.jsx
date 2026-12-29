@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
+import IngredientBallet from '../components/IngredientBallet';
 import OrbitalCategoryExplorer from '../components/OrbitalCategoryExplorer';
 import ScrollMenuRiver from '../components/ScrollMenuRiver';
 import RotatingReviewShowcase from '../components/RotatingReviewShowcase';
@@ -34,7 +35,7 @@ function FloatingPlateTrio({ menuItems, onOpenFoodModal }) {
   const trio = trioIds.map((id) => menuItems.find((m) => m.id === id)).filter(Boolean);
 
   return (
-    <section ref={ref} className="py-18 sm:py-24 bg-[#FDFBF7] overflow-hidden">
+    <section ref={ref} className="py-14 sm:py-22 bg-[#FDFBF7] overflow-hidden">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           prefix="What’s on Our"
@@ -123,6 +124,7 @@ export default function HomePage({
       desc: 'Chat with our 24/7 ordering assistant for spice advice, promos & instant cart adds.',
       icon: Bot,
       image: '/images/currybot-mascot.jpg',
+      objectPosition: 'center 32%',
       badge: 'AI Assistant',
     },
     {
@@ -131,6 +133,7 @@ export default function HomePage({
       desc: 'Discover our Coastal Highway heritage, clay tandoor craft & 4.9★ food ratings.',
       icon: Heart,
       image: '/images/lamb-goan-curry.jpg',
+      objectPosition: 'center center',
       badge: 'Heritage',
     },
     {
@@ -139,6 +142,7 @@ export default function HomePage({
       desc: 'Browse high-resolution dishes, glowing copper handis & catering displays.',
       icon: Camera,
       image: '/images/butter-chicken.jpg',
+      objectPosition: 'center center',
       badge: 'Showcase',
     },
     {
@@ -147,6 +151,7 @@ export default function HomePage({
       desc: 'Find hours (Closed Wednesdays), directions on Coastal Hwy & table reservations.',
       icon: MapPin,
       image: '/images/lamb-seekh-kebab.jpg',
+      objectPosition: 'center center',
       badge: 'Ocean City, MD',
     },
   ];
@@ -171,7 +176,13 @@ export default function HomePage({
         </div>
       </div>
 
-      {/* 3. Explore Our Menu — Interactive Orbital Arc Category Switcher */}
+      {/* 3. Scroll-Linked "Ingredient Ballet" Convergence Showcase (just below Hero!) */}
+      <IngredientBallet
+        onReserveTable={onReserveTable}
+        onExploreMenu={() => navigate('/menu?category=biryani')}
+      />
+
+      {/* 4. Explore Our Menu — Interactive Orbital Arc Category Switcher */}
       <OrbitalCategoryExplorer
         menuItems={menuItems}
         onNavigateCategory={(catId) => navigate(`/menu?category=${catId}`)}
@@ -205,10 +216,10 @@ export default function HomePage({
                 <div className="lg:hidden absolute inset-x-0 bottom-0 h-16 z-10 pointer-events-none bg-gradient-to-t from-white to-transparent" />
               </div>
 
-              <div className="lg:col-span-5 px-6 sm:px-8 py-6 lg:py-8 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
-                <div className="flex items-center gap-4 shrink-0">
-                  <div className="w-14 h-14 rounded-2xl bg-[#B91C1C]/8 border border-[#B91C1C]/20 flex items-center justify-center">
-                    <Utensils className="w-7 h-7 text-[#C4161C]" />
+              <div className="lg:col-span-5 px-5 sm:px-8 py-6 lg:py-8 flex flex-col sm:flex-row items-center gap-5 sm:gap-7 text-center sm:text-left">
+                <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 shrink-0">
+                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#B91C1C]/8 border border-[#B91C1C]/20 flex items-center justify-center">
+                    <Utensils className="w-6 h-6 sm:w-7 sm:h-7 text-[#C4161C]" />
                   </div>
                   <div>
                     <h3 className="font-serif-display text-2xl sm:text-[1.75rem] font-bold text-[#1A1412] leading-tight">
@@ -220,7 +231,7 @@ export default function HomePage({
                   </div>
                 </div>
                 <div className="hidden sm:block w-px h-20 bg-[#E6DAC8]" />
-                <ul className="space-y-2 text-sm text-[#352B25] font-medium">
+                <ul className="space-y-2 text-sm text-[#352B25] font-medium text-left mx-auto sm:mx-0">
                   {['Family Gatherings', 'Corporate Events', 'Birthdays & Celebrations', 'Special Occasions'].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-[#4D8C22] shrink-0" />
@@ -230,10 +241,10 @@ export default function HomePage({
                 </ul>
               </div>
 
-              <div className="lg:col-span-3 px-6 pb-7 lg:py-8 lg:pr-10 flex lg:justify-end">
+              <div className="lg:col-span-3 px-5 sm:px-6 pb-7 lg:py-8 lg:pr-10 flex justify-center lg:justify-end">
                 <Link
                   to="/catering"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white font-semibold text-sm shadow-[0_10px_28px_rgba(196,22,28,0.3)] hover:shadow-[0_14px_34px_rgba(196,22,28,0.42)] hover:-translate-y-0.5 transition-all group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#C4161C] to-[#9F1217] text-white font-semibold text-sm shadow-[0_10px_28px_rgba(196,22,28,0.3)] hover:shadow-[0_14px_34px_rgba(196,22,28,0.42)] hover:-translate-y-0.5 transition-all group"
                 >
                   <span>Explore Catering</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -266,12 +277,13 @@ export default function HomePage({
                     to={card.to}
                     className="group h-full flex flex-col bg-white rounded-[24px] overflow-hidden border border-[#ECE2D4] shadow-[0_8px_28px_rgba(26,20,18,0.06)] hover:shadow-[0_18px_40px_rgba(26,20,18,0.14)] hover:-translate-y-1.5 transition-all"
                   >
-                    <div className="relative h-36 overflow-hidden">
+                    <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#F6F0E4]">
                       <img
                         src={card.image}
                         alt={card.title}
                         loading="lazy"
-                        className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700"
+                        style={{ objectPosition: card.objectPosition || 'center center' }}
+                        className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                       <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#16100D]/80 text-[#E8C96A] text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">

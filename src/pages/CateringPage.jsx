@@ -170,7 +170,7 @@ export default function CateringPage({ onSubmitCatering }) {
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-[32px] border border-[#ECE2D4] shadow-[0_20px_50px_rgba(26,20,18,0.1)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             {/* Left Summary Panel */}
-            <div className="lg:col-span-5 bg-dark-luxury text-white p-7 sm:p-9 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-dark-luxury text-white p-5 sm:p-9 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#E8C96A] text-xs font-bold mb-4">
                   <Sparkles className="w-3.5 h-3.5" /> Instant Quote Estimator
@@ -211,7 +211,7 @@ export default function CateringPage({ onSubmitCatering }) {
             </div>
 
             {/* Right Form */}
-            <div className="lg:col-span-7 p-7 sm:p-9">
+            <div className="lg:col-span-7 p-5 sm:p-9">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.94 }}

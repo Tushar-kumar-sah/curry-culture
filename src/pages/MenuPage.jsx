@@ -96,8 +96,8 @@ export default function MenuPage({
       {/* 2. Full Filterable Menu Grid */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
         {/* Search + Dietary Filter Row */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-6">
-          <div className="relative flex-1 max-w-md">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-5 sm:mb-6">
+          <div className="relative flex-1 md:max-w-md">
             <Search className="w-4 h-4 text-[#7D6E62] absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"

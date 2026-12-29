@@ -62,7 +62,7 @@ export default function Footer({ onOpenAdmin, onOpenReserve }) {
           {/* Pages Links */}
           <div className="lg:col-span-2">
             <h4 className="font-serif-display text-lg font-bold text-[#E8C96A] mb-4">Pages</h4>
-            <ul className="space-y-2.5 text-sm text-stone-300">
+            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2.5 text-sm text-stone-300">
               <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
               <li><Link to="/menu" className="hover:text-white transition-colors">Order Menu</Link></li>
               <li><Link to="/catering" className="hover:text-white transition-colors">Catering & Events</Link></li>
@@ -159,7 +159,7 @@ export default function Footer({ onOpenAdmin, onOpenReserve }) {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-stone-400">
           <p>© {new Date().getFullYear()} The Curry Culture • Ocean City, Maryland. All rights reserved.</p>
           <p>
             Official Ordering Portal:{' '}

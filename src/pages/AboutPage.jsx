@@ -135,7 +135,7 @@ export default function AboutPage() {
                 })}
               </div>
 
-              <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#E6DAC8]">
+              <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#E6DAC8] text-center sm:text-left">
                 {[
                   { value: 4.9, decimals: 1, suffix: '★', label: 'Food Rating' },
                   { value: 428, decimals: 0, suffix: '+', label: 'Happy Reviews' },

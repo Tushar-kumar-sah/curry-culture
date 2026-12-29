@@ -149,7 +149,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
         mouseX.set(0);
         mouseY.set(0);
       }}
-      className="relative overflow-hidden bg-[#120C09] min-h-[540px] sm:min-h-[650px] lg:min-h-[730px] pt-20 sm:pt-24 pb-10 sm:pb-0 flex items-center"
+      className="relative overflow-hidden bg-[#120C09] min-h-[100svh] sm:min-h-[650px] lg:min-h-[730px] pt-24 pb-16 sm:pb-0 flex items-center"
     >
       {/* 1. Full-Bleed Edge-to-Edge Auto-Sliding Ken Burns Images */}
       <motion.div
@@ -205,7 +205,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
         className="absolute inset-0 z-10 pointer-events-none lg:hidden"
         style={{
           background:
-            'linear-gradient(180deg, rgba(16,10,7,0.55) 0%, rgba(16,10,7,0.72) 55%, rgba(16,10,7,0.90) 100%)',
+            'linear-gradient(180deg, rgba(16,10,7,0.46) 0%, rgba(16,10,7,0.58) 52%, rgba(16,10,7,0.86) 100%)',
         }}
       />
       {/* Top hairline warmth & bottom fade */}
@@ -331,7 +331,7 @@ export default function HeroSection({ onOrderOnline, onReserveTable }) {
       </div>
 
       {/* Subtle Minimal Bottom Slide Dots */}
-      <div className="absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+      <div className="absolute bottom-6 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
         {HERO_SLIDES.map((s, i) => {
           const isAct = i === activeSlide;
           return (

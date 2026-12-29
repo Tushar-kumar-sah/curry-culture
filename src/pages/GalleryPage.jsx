@@ -45,7 +45,7 @@ export default function GalleryPage() {
         </div>
 
         <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 auto-rows-[190px] sm:auto-rows-[230px]"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 auto-rows-[160px] sm:auto-rows-[230px]"
         >
             {filteredGallery.map((item) => (
               <motion.button

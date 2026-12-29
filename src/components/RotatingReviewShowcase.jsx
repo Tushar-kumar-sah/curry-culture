@@ -30,7 +30,7 @@ export default function RotatingReviewShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden py-18 sm:py-26 bg-gradient-to-b from-[#FDFBF7] via-[#F9F4EA] to-[#FDFBF7]"
+      className="relative overflow-hidden py-14 sm:py-24 bg-gradient-to-b from-[#FDFBF7] via-[#F9F4EA] to-[#FDFBF7]"
     >
       {/* Floating Parallax Botanical Leaves */}
       <motion.div
@@ -76,7 +76,7 @@ export default function RotatingReviewShowcase() {
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute bottom-2 right-3 sm:right-14 bg-white px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-xl border border-[#E7DAC6] flex items-center gap-1.5"
+              className="absolute -bottom-3 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-14 lg:bottom-2 bg-white px-4 py-2 rounded-full shadow-xl border border-[#E7DAC6] flex items-center gap-1.5 whitespace-nowrap"
             >
               <Star className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />
               <span className="font-extrabold text-sm text-[#1A1412]">{RESTAURANT_INFO.rating}</span>
@@ -85,14 +85,16 @@ export default function RotatingReviewShowcase() {
           </div>
 
           {/* Right: Editorial Review Switcher */}
-          <div className="lg:col-span-6 space-y-5">
-            <span className="font-script text-3xl sm:text-4xl text-[#C4161C] block">
-              Guest Stories
-            </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#1A1412] leading-tight">
-              Let’s See What{' '}
-              <span className="italic text-[#C4161C]">Ocean City</span> Says
-            </h2>
+          <div className="lg:col-span-6 space-y-5 mt-4 lg:mt-0">
+            <div className="text-center lg:text-left">
+              <span className="font-script text-3xl sm:text-4xl text-[#C4161C] block">
+                Guest Stories
+              </span>
+              <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#1A1412] leading-tight">
+                Let’s See What{' '}
+                <span className="italic text-[#C4161C]">Ocean City</span> Says
+              </h2>
+            </div>
 
             <div className="relative bg-white rounded-[28px] p-6 sm:p-8 border border-[#ECE2D4] shadow-[0_14px_40px_rgba(26,20,18,0.08)] min-h-[210px] flex flex-col justify-between">
               <Quote className="w-10 h-10 text-[#D4AF37]/30 absolute top-5 right-6" />
@@ -127,7 +129,7 @@ export default function RotatingReviewShowcase() {
             </div>
 
             {/* Circular Selector Dots / Guest Avatars */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
               {REVIEWS.map((r, i) => {
                 const isAct = i === activeIdx;
                 return (

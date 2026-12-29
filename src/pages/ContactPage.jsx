@@ -47,7 +47,7 @@ export default function ContactPage({ onOpenReserve }) {
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <Reveal className="lg:col-span-6 space-y-5">
-            <div className="rounded-[28px] bg-white border border-[#ECE2D4] p-6 sm:p-8 shadow-[0_12px_36px_rgba(26,20,18,0.08)]">
+            <div className="rounded-[28px] bg-white border border-[#ECE2D4] p-5 sm:p-8 shadow-[0_12px_36px_rgba(26,20,18,0.08)]">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
@@ -132,7 +132,7 @@ export default function ContactPage({ onOpenReserve }) {
           </Reveal>
 
           <Reveal delay={0.12} className="lg:col-span-6">
-            <div className="h-full rounded-[28px] bg-white border border-[#ECE2D4] p-6 sm:p-8 shadow-[0_12px_36px_rgba(26,20,18,0.08)] flex flex-col justify-between">
+            <div className="h-full rounded-[28px] bg-white border border-[#ECE2D4] p-5 sm:p-8 shadow-[0_12px_36px_rgba(26,20,18,0.08)] flex flex-col justify-between">
               <div>
                 <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#1A1412]">
                   Send Us a Message
